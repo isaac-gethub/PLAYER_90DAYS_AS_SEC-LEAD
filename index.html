@@ -107,6 +107,8 @@ div.day{opacity:.62}
 .speaker b{font-family:var(--display);font-size:1.15rem}
 .speaker .role{font-size:.85rem;color:var(--muted)}
 .to{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--muted);vertical-align:middle}
+#stageLine{background:var(--hl);border-color:var(--accent)}
+#stageLine .word{background:var(--surface)}
 .caption{font-size:clamp(1.15rem,2.9vw,1.45rem);line-height:1.4;margin:14px 0 0;max-width:34em}
 .term{background:var(--mark);border:0;border-bottom:2px solid var(--accent);border-radius:4px 4px 0 0;padding:0 3px;font:inherit;color:inherit}
 .words{display:grid;gap:8px;margin-top:14px}
@@ -339,6 +341,9 @@ const mins = s => { const m = Math.max(1, Math.round(s / 60)); return m + (m ===
 const audio = new Audio();
 let prior = new Set();
 let part = null, curKey = null, lines = [], idx = 0, playing = false, ended = false, heldAt = -1;
+const GAP_MS = 6000;   // quiet time after each line before the next one is read
+let gapT = null, gapPaused = false;
+function clearGap(){ if (gapT){ clearTimeout(gapT); gapT = null; } gapPaused = false; }
 let seenWords = [], seenDocs = [], docId = null, blank = false, shownWords = [], freshWords = [];
 
 // Fetch the week's audio in the background and play it from memory, so jumping
@@ -384,7 +389,7 @@ function openPart(key, autoplay){
       wk[k].scenes.forEach(s => s.lines.forEach(l => termIds(l.text).forEach(t => prior.add(t))));
     }
   }
-  seenWords = []; seenDocs = []; docId = null; blank = false;
+  seenWords = []; seenDocs = []; docId = null; blank = false; heldAt = -1;
   part.scenes.forEach((s, si) => s.lines.forEach(l => lines.push(Object.assign({si}, l))));
   $('viewWeek').hidden = true; $('viewPlayer').hidden = false; $('controls').hidden = false;
   $('pTitle').textContent = part.title;
@@ -395,13 +400,14 @@ function openPart(key, autoplay){
 }
 function closePlayer(){
   if (!USER) return;
-  audio.pause(); playing = false;
+  clearGap(); audio.pause(); playing = false; heldAt = -1;
   $('viewPlayer').hidden = true; $('viewRef').hidden = true; $('controls').hidden = true; $('viewWeek').hidden = false;
   if (location.hash) history.replaceState(null, '', location.pathname);
   scrollTo(0, 0);
 }
 function show(i, autoplay, seek){
-  idx = Math.max(0, Math.min(lines.length - 1, i)); ended = false;
+  clearGap();
+  idx = Math.max(0, Math.min(lines.length - 1, i)); ended = false; if (heldAt !== idx) heldAt = -1;
   const l = lines[idx], c = H.cast[l.who], sc = part.scenes[l.si];
   $('check').hidden = true; $('stageLine').hidden = false;
   avatar(l.who, $('sAv'));
@@ -458,7 +464,7 @@ function advance(auto){
 function nextKey(){ const order = partKeys(W); return order[order.indexOf(curKey) + 1] || null; }
 function nextWeek(){ return weekNums[weekNums.indexOf(W.n) + 1] || null; }
 function finish(){
-  audio.pause(); setPlaying(false); ended = true;
+  clearGap(); audio.pause(); setPlaying(false); ended = true;
   const nk = nextKey(), nw = nextWeek(), label = nk ? 'Start Day ' + nk.slice(3) : nw ? 'Go to Week ' + nw : 'Back to week';
   // Show the answers in an order that differs from day to day.
   const ord = part.check ? part.check.options.map((_, n) => n).sort((a, b) => (a + part.title.length) % 3 - (b + part.title.length) % 3) : [];
@@ -475,15 +481,26 @@ function finish(){
 }
 // Playback runs straight through the part's audio; the screen follows the clock.
 function lineEnded(){
-  const fresh = $('lineWords').querySelector('.new');
-  if ($('pauseWords').checked && fresh && heldAt !== idx){
-    heldAt = idx; audio.pause(); setPlaying(false);
-    $('hint').textContent = 'Read the new words, then press Next.'; $('hint').hidden = false;
-    return;
-  }
-  if (idx < lines.length - 1) show(idx + 1, true, false); else finish();
+  const l = lines[idx], last = idx === lines.length - 1;
+  if (heldAt !== idx){
+    // The first time a document appears, stop so the trainee can study it.
+    const firstDoc = l.doc && !lines.slice(0, idx).some(x => x.doc === l.doc);
+    const fresh = $('pauseWords').checked && $('lineWords').querySelector('.new');
+    if (firstDoc || fresh){
+      heldAt = idx; audio.pause(); setPlaying(false);
+      $('hint').textContent = firstDoc ? 'Review the document, then press Continue.' : 'Read the new words, then press Continue.';
+      $('hint').hidden = false; $('next').textContent = last ? 'Finish' : 'Continue';
+      if (firstDoc) showTab('doc');
+      return;
+    }
+  } else { if (!last) show(idx + 1, true, false); else finish(); return; }
+  if (last){ finish(); return; }
+  // Hold the line on screen for a few seconds before the next one is read.
+  audio.pause();
+  $('hint').textContent = 'Next line in ' + (GAP_MS / 1000) + ' seconds. Press Next to move on now.'; $('hint').hidden = false;
+  gapT = setTimeout(() => { gapT = null; show(idx + 1, true, false); }, GAP_MS);
 }
-function sync(){ if (playing && part && !ended && audio.currentTime >= lines[idx].t[1] - 0.02) lineEnded(); }
+function sync(){ if (playing && part && !ended && !gapT && audio.currentTime >= lines[idx].t[1] - 0.02) lineEnded(); }
 audio.addEventListener('timeupdate', sync);
 audio.addEventListener('ended', () => { if (part && !ended && playing) finish(); });
 (function tick(){ sync(); requestAnimationFrame(tick); })();
@@ -547,7 +564,12 @@ $('next').onclick = () => {
   if (nw) W = WEEKS[nw].week;
   closePlayer(); renderWeek();
 };
-$('toggle').onclick = () => { if (playing){ audio.pause(); setPlaying(false); } else if (ended){ show(0, true); } else play(); };
+$('toggle').onclick = () => {
+  if (playing){ if (gapT){ clearGap(); gapPaused = true; } audio.pause(); setPlaying(false); $('hint').hidden = true; }
+  else if (ended){ show(0, true); }
+  else if (gapPaused){ advance(true); }
+  else play();
+};
 $('tabDoc').onclick = () => showTab('doc');
 $('tabWords').onclick = () => showTab('words');
 $('script').onclick = e => { const b = e.target.closest('[data-line]'); if (b) show(+b.dataset.line, true); };
