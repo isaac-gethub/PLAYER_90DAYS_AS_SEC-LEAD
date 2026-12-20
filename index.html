@@ -240,6 +240,41 @@ th{font-size:.76rem}
 }
 @media (max-width:600px){ .player{padding-block:8px 120px} }
 .btns button.cue{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 0 0 3px var(--mark)}
+
+/* Document waiting for review */
+#docHint{margin:0 0 8px;padding:6px 10px;background:var(--hl);border-left:4px solid var(--accent);border-radius:0 8px 8px 0}
+#paneDoc.review .dochead h2{color:var(--accent)}
+/* Pause length field */
+#gapSec{width:3.2em;font:inherit;padding:2px 4px;border:0;border-radius:6px;text-align:center;background:#fff;color:#1f3864}
+/* Compact week screen */
+.top .wrap{min-height:0;padding-block:8px}
+.brand{font-size:1.1rem}
+.brand small{font-size:.8rem;margin-top:1px}
+.top .opt{font-size:.82rem}
+.week{padding-block:12px 40px;gap:12px}
+.weeks{gap:5px}
+.weeks button{padding:3px 11px;font-size:.8rem}
+.eyebrow{font-size:.7rem}
+.week h1{font-size:clamp(1.15rem,2.4vw,1.45rem);margin-top:2px}
+.week .sum{font-size:.9rem;margin-top:4px;max-width:90ch}
+.week h2{font-size:1.02rem}
+.week .panel{padding:10px 14px}
+.overview p{font-size:.86rem;margin-top:2px}
+.go{padding:8px 14px;font-size:.9rem}
+.cols{gap:16px}
+.days{gap:5px;margin-top:6px}
+.day{padding:5px 12px;gap:10px;border-radius:8px}
+.day .num{font-size:1rem}
+.day .dow{font-size:.66rem}
+.day .ttl{font-size:.9rem}
+.day .tag{font-size:.74rem}
+.people{gap:5px;margin-top:6px}
+.person .av{width:28px;height:28px;font-size:.68rem}
+.person b{font-size:.86rem;display:inline}
+.person div span{font-size:.76rem}
+.person div span::before{content:" · "}
+.offl p{font-size:.84rem}
+@media (max-width:600px){ .week{padding-block:10px 40px} .person b{display:block} .person div span::before{content:""} }
 </style>
 </head>
 <body>
@@ -248,6 +283,7 @@ th{font-size:.76rem}
   <div class="wrap">
     <button class="brand" id="home" type="button">Ninety Days at the Helm<small>GRC and Security Lead watch-along</small></button>
     <label class="opt" for="pauseWords"><input type="checkbox" id="pauseWords"> Pause on new words</label>
+    <label class="opt" for="gapSec">Pause between lines <input type="number" id="gapSec" min="1" max="6" step="1" value="2" inputmode="numeric"> seconds</label>
     <span class="opt" id="who"></span>
   </div>
 </header>
@@ -338,6 +374,7 @@ th{font-size:.76rem}
         <button type="button" role="tab" id="tabDoc" aria-selected="true">Document</button>
         <button type="button" role="tab" id="tabWords" aria-selected="false">Words so far</button>
       </div>
+      <p class="hint" id="docHint" hidden>Review the displayed document, then press Continue to go on to the next sentence.</p>
       <div id="paneDoc"></div>
       <div id="paneWords" hidden></div>
     </aside>
@@ -389,7 +426,7 @@ const mins = s => { const m = Math.max(1, Math.round(s / 60)); return m + (m ===
 const audio = new Audio();
 let prior = new Set();
 let part = null, curKey = null, lines = [], idx = 0, playing = false, ended = false, heldAt = -1;
-const GAP_MS = 3000;   // quiet time after each line before the next one is read
+let GAP_S = 2;   // quiet seconds after each line before the next one is read; the trainee can set 1 to 6
 let gapT = null, gapPaused = false;
 function clearGap(){ if (gapT){ clearTimeout(gapT); gapT = null; } gapPaused = false; }
 let seenWords = [], seenDocs = [], docId = null, blank = false, shownWords = [], freshWords = [];
@@ -489,7 +526,7 @@ function show(i, autoplay, seek){
   $('prog').style.width = ((idx + 1) / lines.length * 100) + '%';
   $('prev').disabled = idx === 0;
   $('next').textContent = idx === lines.length - 1 ? 'Finish' : 'Next';
-  $('hint').hidden = true;
+  $('hint').hidden = true; $('docHint').hidden = true; $('paneDoc').classList.remove('review');
   // One audio file per part: jump to this line's start unless playback simply ran on into it.
   if (seek !== false){ try { audio.currentTime = l.t[0]; } catch (e) {} }
   if (autoplay){ if (audio.paused) play(); else setPlaying(true); } else { audio.pause(); setPlaying(false); }
@@ -542,7 +579,8 @@ function lineEnded(){
     const fresh = $('pauseWords').checked && $('lineWords').querySelector('.new');
     if (firstDoc || fresh){
       heldAt = idx; audio.pause(); setPlaying(false);
-      $('hint').textContent = firstDoc ? 'Review the document, then press Continue.' : 'Read the new words, then press Continue.';
+      $('hint').textContent = firstDoc ? 'Review the displayed document, then press Continue to go on to the next sentence.' : 'Read the new words, then press Continue.';
+      $('docHint').hidden = !firstDoc; $('paneDoc').classList.toggle('review', !!firstDoc);
       $('hint').hidden = false; $('next').textContent = last ? 'Finish' : 'Continue';
       if (firstDoc) showTab('doc');
       return;
@@ -551,8 +589,8 @@ function lineEnded(){
   if (last){ finish(); return; }
   // Hold the line on screen for a few seconds before the next one is read.
   audio.pause();
-  $('hint').textContent = 'Next line in ' + (GAP_MS / 1000) + ' seconds. Press Next to move on now.'; $('hint').hidden = false;
-  gapT = setTimeout(() => { gapT = null; show(idx + 1, true, false); }, GAP_MS);
+  $('hint').textContent = 'Next line in ' + GAP_S + (GAP_S === 1 ? ' second' : ' seconds') + '. Press Next to move on now.'; $('hint').hidden = false;
+  gapT = setTimeout(() => { gapT = null; show(idx + 1, true, false); }, GAP_S * 1000);
 }
 function sync(){ if (playing && part && !ended && !gapT && audio.currentTime >= lines[idx].t[1] - 0.02) lineEnded(); }
 audio.addEventListener('timeupdate', sync);
@@ -651,6 +689,13 @@ addEventListener('keydown', e => {
   if (e.key === ' '){ e.preventDefault(); $('toggle').click(); }
 });
 try { $('pauseWords').checked = localStorage.getItem('helm.pauseWords') === '1'; } catch (e) {}
+function setGap(v, save){
+  v = Math.round(+v); if (!(v >= 1)) v = 2; v = Math.max(1, Math.min(6, v));
+  GAP_S = v; $('gapSec').value = v;
+  if (save){ try { localStorage.setItem('helm.gap', String(v)); } catch (x) {} }
+}
+try { setGap(localStorage.getItem('helm.gap') || 2); } catch (e) { setGap(2); }
+$('gapSec').onchange = e => setGap(e.target.value, true);
 $('pauseWords').onchange = e => { try { localStorage.setItem('helm.pauseWords', e.target.checked ? '1' : '0'); } catch (x) {} };
 
 /* ---------- Sign in (TIB standard: shared Supabase email and password accounts) ---------- */
