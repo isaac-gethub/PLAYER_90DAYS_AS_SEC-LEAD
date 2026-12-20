@@ -192,6 +192,54 @@ tr.red td:last-child{background:var(--bad-bg);color:var(--bad);font-weight:600}
   th,td{padding:6px 7px}
   td:first-child{white-space:normal}
 }
+
+/* Compact player: the line being read and the document lead; everything else stays quiet */
+body:has(#viewPlayer:not([hidden])) .top .wrap,body:has(#viewRef:not([hidden])) .top .wrap{min-height:0;padding-block:6px}
+body:has(#viewPlayer:not([hidden])) .brand,body:has(#viewRef:not([hidden])) .brand{font-size:1rem}
+body:has(#viewPlayer:not([hidden])) .brand small,body:has(#viewRef:not([hidden])) .brand small{display:none}
+body:has(#viewPlayer:not([hidden])) .top .opt{font-size:.8rem}
+body:has(#viewPlayer:not([hidden])) #who button{padding:3px 10px;font-size:.8rem}
+.week h1{font-size:clamp(1.35rem,3.2vw,1.9rem)}
+.player{padding-block:10px 84px;gap:8px}
+.crumb{gap:8px}
+.crumb h1{font-size:1.05rem}
+.back{font-size:.85rem}
+.scene{font-size:.8rem;margin:0}
+.grid{gap:10px}
+.player .panel{padding:12px 14px}
+.speaker{gap:10px}
+.speaker .av{width:34px;height:34px;font-size:.8rem}
+.speaker b{font-size:.95rem}
+.speaker .role{font-size:.78rem}
+.caption{font-size:clamp(1.05rem,2vw,1.22rem);line-height:1.4;margin-top:8px}
+.words{gap:6px;margin-top:8px}
+.word{padding:5px 10px}
+.word b{font-size:.88rem}
+.word p{font-size:.84rem;line-height:1.35}
+.hint{margin-top:8px;font-size:.84rem}
+.h3{font-size:.7rem;margin-bottom:4px}
+.script button{padding:3px 6px;font-size:.8rem;line-height:1.35}
+.tabs{margin-bottom:8px}
+.tabs button{padding:3px 11px;font-size:.78rem}
+.kind{font-size:.68rem}
+.dochead h2{font-size:1.05rem}
+.blank{padding:3px 9px;font-size:.76rem}
+.note{font-size:.82rem;margin:3px 0 6px}
+table{font-size:.86rem}
+th,td{padding:4px 8px}
+th{font-size:.76rem}
+.sample{font-size:.72rem;margin-top:6px}
+.chips{margin-top:8px;gap:5px}
+.chips button{padding:2px 8px;font-size:.76rem}
+.controls .wrap{padding-block:6px}
+.count{font-size:.8rem}
+.btns button{padding:7px 14px;min-width:76px;font-size:.9rem}
+@media (min-width:880px){
+  .desk{top:8px;max-height:calc(100vh - 72px);overflow:auto}
+  .desk .chips{position:sticky;bottom:-12px;background:var(--surface);padding:6px 0 12px;margin-bottom:-12px;border-top:1px solid var(--line)}
+}
+@media (max-width:600px){ .player{padding-block:8px 120px} }
+.btns button.cue{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 0 0 3px var(--mark)}
 </style>
 </head>
 <body>
@@ -341,7 +389,7 @@ const mins = s => { const m = Math.max(1, Math.round(s / 60)); return m + (m ===
 const audio = new Audio();
 let prior = new Set();
 let part = null, curKey = null, lines = [], idx = 0, playing = false, ended = false, heldAt = -1;
-const GAP_MS = 6000;   // quiet time after each line before the next one is read
+const GAP_MS = 3000;   // quiet time after each line before the next one is read
 let gapT = null, gapPaused = false;
 function clearGap(){ if (gapT){ clearTimeout(gapT); gapT = null; } gapPaused = false; }
 let seenWords = [], seenDocs = [], docId = null, blank = false, shownWords = [], freshWords = [];
@@ -452,7 +500,13 @@ function renderLineWords(fresh){
     return '<div class="word"><b>' + esc(g.term) + (fresh && fresh.includes(id) ? (prior.has(id) ? '<span class="again">Reminder</span>' : '<span class="new">New word</span>') : '') + '</b><p>' + esc(g.def) + '</p></div>';
   }).join('');
 }
-function setPlaying(p){ playing = p; $('toggle').textContent = p ? 'Pause' : 'Play'; }
+function setPlaying(p){ playing = p; $('toggle').textContent = p ? 'Pause' : 'Play'; cue(); }
+// Mark the one button the trainee should press now.
+function cue(){
+  const onNext = ended || (heldAt === idx && !playing && !gapPaused);
+  $('next').classList.toggle('cue', onNext);
+  $('toggle').classList.toggle('cue', !onNext && !playing);
+}
 function play(){
   const p = audio.play(); setPlaying(true);
   if (p && p.catch) p.catch(() => { setPlaying(false); $('hint').textContent = 'Press Play to hear this line.'; $('hint').hidden = false; });
@@ -464,7 +518,7 @@ function advance(auto){
 function nextKey(){ const order = partKeys(W); return order[order.indexOf(curKey) + 1] || null; }
 function nextWeek(){ return weekNums[weekNums.indexOf(W.n) + 1] || null; }
 function finish(){
-  clearGap(); audio.pause(); setPlaying(false); ended = true;
+  clearGap(); audio.pause(); setPlaying(false); ended = true; cue();
   const nk = nextKey(), nw = nextWeek(), label = nk ? 'Start Day ' + nk.slice(3) : nw ? 'Go to Week ' + nw : 'Back to week';
   // Show the answers in an order that differs from day to day.
   const ord = part.check ? part.check.options.map((_, n) => n).sort((a, b) => (a + part.title.length) % 3 - (b + part.title.length) % 3) : [];
