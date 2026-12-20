@@ -1,0 +1,338 @@
+{
+  "cast": {
+    "kenji": {"name": "Kenji Sato", "role": "SAP project manager, warehouse program", "org": "Meridian Global Foods", "voice": "en_GB-alan-medium", "hue": 120}
+  },
+  "glossary": {
+    "sampling": {"term": "Sampling", "def": "Checking a small, regular selection of the work instead of all of it. Here: five closed tickets per person each week."},
+    "rubric": {"term": "Rubric", "def": "A short written list of what good work must contain, used to grade every sample the same way."},
+    "drift": {"term": "Drift", "def": "Standards slipping slowly and quietly because nobody is checking. It is not misconduct."},
+    "self-scoring": {"term": "Self-scoring", "def": "Each person grades some of their own work against the rubric before the lead samples it."},
+    "rollback": {"term": "Rollback", "def": "The named way to undo a change if it causes trouble in production."},
+    "su24": {"term": "SU24", "def": "The SAP transaction that records which authorization checks belong to each transaction. A role change should be verified against it."},
+    "config-change": {"term": "Config change", "def": "A change to how the system is set up, as opposed to a change to a user's access."},
+    "go-live": {"term": "Go-live", "def": "The moment a new system or change starts being used for real work."},
+    "roi": {"term": "ROI", "def": "Return on investment: what you get back compared with what it costs."},
+    "reason-code": {"term": "Reason code", "def": "The recorded reason a person gave for taking emergency access."},
+    "out-of-scope": {"term": "Out-of-scope", "def": "Something done during an emergency session that was outside what the session was approved for."},
+    "ffid": {"term": "FFID", "def": "Firefighter ID: the powerful emergency account a person checks out for a short, logged session."},
+    "standing-assignment": {"term": "Standing assignment", "def": "A firefighter ID left permanently assigned to a person. Emergency access should be given per incident, then removed."},
+    "cutover": {"term": "Cutover", "def": "The planned switch from an old system or setup to a new one, usually over a weekend."},
+    "uar": {"term": "User access review (UAR)", "def": "The periodic campaign in which managers confirm or reject the access each of their people holds. Also called recertification."},
+    "rejection": {"term": "Rejection", "def": "A manager's decision in an access review that a person should lose a piece of access."},
+    "capacity": {"term": "Capacity", "def": "How much work the team can actually process in a given time."},
+    "surge-rota": {"term": "Surge rota", "def": "A temporary schedule that adds people for a short peak of work."},
+    "exemption-list": {"term": "Exemption list", "def": "The agreed, written list of users a campaign rule will not apply to, with the reason, approved in advance."},
+    "escalation-ladder": {"term": "Escalation ladder", "def": "The published steps that follow, in order, when someone does not respond."},
+    "skip-level": {"term": "Skip-level escalation", "def": "Taking the matter to the manager's own manager."},
+    "suspension": {"term": "Suspension", "def": "Access that was not reviewed by the deadline is switched off until it is confirmed."},
+    "flp": {"term": "FLP", "def": "Fiori launchpad: the home page of tiles a user sees in SAP Fiori."},
+    "personalization": {"term": "Personalization", "def": "A user's own saved layout and settings on the launchpad."},
+    "cache": {"term": "Cache", "def": "A stored copy kept so a page loads fast. If it is not refreshed after a change, users see old or broken content."},
+    "evidence-chain": {"term": "Evidence chain", "def": "The linked proof in a ticket: the symptom, the method used, the verification and the prevention."},
+    "odata": {"term": "OData", "def": "The technical service a Fiori app uses to fetch data from the SAP backend."},
+    "spof": {"term": "Single point of failure", "def": "One person or part that everything depends on. If it fails, the work stops."},
+    "change-freeze": {"term": "Change freeze", "def": "A period when no changes go to production, usually around month-end or year-end."},
+    "service-review": {"term": "Service review", "def": "The regular meeting where the provider reports results to the client."},
+    "succession": {"term": "Succession", "def": "Preparing someone to take over a role."},
+    "follow-the-sun": {"term": "Follow-the-sun", "def": "Teams in different time zones hand work to each other so the queue is covered around the clock."},
+    "automation-backlog": {"term": "Automation backlog", "def": "The list of repetitive tasks waiting to be automated."},
+    "baseline-report": {"term": "Baseline report", "def": "The first report of where every measure stands, against which later progress is judged."},
+    "managing-up": {"term": "Managing up", "def": "Keeping your own manager informed and aligned."}
+  },
+  "docs": {
+    "rubric": {"title": "Ticket quality rubric", "kind": "One page, pinned in the team channel", "note": "Every sampled ticket is graded against the same five parts.",
+      "sample": "The five parts and the weekly practice are from the story. The descriptions are from the Thirty Days notes.",
+      "table": {"cols": ["Part", "What a complete ticket shows"], "rows": [
+        {"k": "r1", "c": ["1. Symptoms", "What the user saw"]},
+        {"k": "r2", "c": ["2. Root cause", "Why it happened, in plain words"]},
+        {"k": "r3", "c": ["3. Fix", "What was done"]},
+        {"k": "r4", "c": ["4. Where applied", "System, client and transport number if any"]},
+        {"k": "r5", "c": ["5. KB tag", "A knowledge-base tag so the next person can find it"]},
+        {"k": "practice", "c": ["Weekly practice", "Each consultant self-scores two tickets; the lead samples five per person"], "fixed": true}]}},
+    "sample8": {"title": "Ticket sample, first week", "kind": "Sampling results", "note": "Five closed tickets per person, graded against the rubric.",
+      "sample": "All results are from the story.",
+      "table": {"cols": ["Person", "Result of five tickets"], "rows": [
+        {"k": "dan", "c": ["Dan Reyes", "Flawless; root causes a non-engineer could follow"]},
+        {"k": "chloe", "c": ["Chloe Bennett", "Strong; two tickets missing KB tags"]},
+        {"k": "jordan", "c": ["Jordan Ellis", "Textbook"]},
+        {"k": "dev", "c": ["Dev Patel", "Two of five had no root cause; one closed as resolved without the user confirming"]}]}},
+    "trb2": {"title": "Transport review board", "kind": "Tuesday, 4 p.m., thirty minutes", "note": "Adrian in the chair, with Markus and Dan. Every production-bound transport.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Transport", "Decision", "Reason"], "rows": [
+        {"k": "questions", "c": ["Asked of every transport", "Five questions", "What, why, risk, rollback, who is verifying in production"], "fixed": true},
+        {"k": "wh", "c": ["Warehouse project role change", "Sent back", "No SU24 verification"]},
+        {"k": "cfg", "c": ["Config change", "Sent back", "No rollback named"]},
+        {"k": "rest", "c": ["Seven other transports", "Passed", ""]}]}},
+    "gateopt": {"title": "Reply to Kenji: two options", "kind": "Email, vetted by Priya", "note": "The gate is the service.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Option", "Result"], "rows": [
+        {"k": "o1", "c": ["Pre-review on Mondays", "Thursday releases without delay"]},
+        {"k": "o2", "c": ["Send unticketed transports", "Rolled back in incident mode, slower for everyone"]},
+        {"k": "choice", "c": ["Kenji's choice", "The Monday slot"]}]}},
+    "eamq": {"title": "Emergency access, last quarter", "kind": "EAM governance review", "note": "Numbers pulled by the lead himself, not taken from the report.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Measure", "Last quarter"], "rows": [
+        {"k": "sessions", "c": ["Emergency access sessions", "23"]},
+        {"k": "reason", "c": ["Sessions with a reason code", "All 23"]},
+        {"k": "avg", "c": ["Average duration", "41 minutes"]},
+        {"k": "review", "c": ["Log reviews signed", "Within 24 hours"]},
+        {"k": "scope", "c": ["Out-of-scope activity", "One four-minute read. Flagged by the reviewer and self-reported; the request form now has a scope-certification line"]},
+        {"k": "standing", "c": ["Firefighter IDs with standing assignments", "3 found. One was Dan's from last year's cutover; he removed it and reported it"]},
+        {"k": "raw", "c": ["Raw session logs read by the lead", "4, end to end"]}]}},
+    "uarcap": {"title": "Access review: capacity model", "kind": "Campaign pre-read", "note": "Campaigns are capacity problems before they are compliance problems.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Measure", "Value"], "rows": [
+        {"k": "users", "c": ["Users in the review", "1,900"]},
+        {"k": "rej", "c": ["Projected rejections", "60, mostly contractors (year-end temps) and transfers"]},
+        {"k": "window", "c": ["Window", "Two weeks"]},
+        {"k": "std", "c": ["Standard", "Same-day removal, each one verified"]},
+        {"k": "peak", "c": ["Peak load", "About 6 removals a day"]},
+        {"k": "planb", "c": ["If the projection doubles", "Plan B: a temporary surge rota"]}]}},
+    "exempt": {"title": "Exemption list, draft", "kind": "Agreed before launch", "note": "No exceptions at the deadline only works if the legitimate ones were documented weeks earlier.",
+      "sample": "The entries are from the story. The reason shown for the quarter-close team is sample text.",
+      "table": {"cols": ["Who", "Why exempt"], "rows": [
+        {"k": "e1", "c": ["The quarter-close team", "Needed to close the quarter during the campaign"]},
+        {"k": "e2", "c": ["Three named users", "Their managers are on leave"]},
+        {"k": "approved", "c": ["Approval", "Laura Kim approved the draft in one email"], "fixed": true}]}},
+    "uarladder": {"title": "Escalation ladder for managers who do not respond", "kind": "Published in the launch mail", "note": "Announced, not sprung.",
+      "sample": "All four steps are from the story.",
+      "table": {"cols": ["When", "Step"], "rows": [
+        {"k": "s1", "c": ["Week 1", "Automatic reminders"]},
+        {"k": "s2", "c": ["Week 2", "The lead's personal email to laggards"]},
+        {"k": "s3", "c": ["Week 3", "Skip-level escalation, with names attached"]},
+        {"k": "s4", "c": ["Deadline", "Suspension, by published policy"]}]}},
+    "evidence": {"title": "Evidence chain check", "kind": "Ticket review by a non-specialist", "note": "Review the structure of the proof, not the engineering.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Check", "Sofia's ticket"], "rows": [
+        {"k": "c1", "c": ["Symptom class stated", "Cascading launchpad failures, more than 30 users"]},
+        {"k": "c2", "c": ["Method documented", "Four debugging gates, in order"]},
+        {"k": "c3", "c": ["Fix verified with users", "Two affected users confirmed by phone before close"]},
+        {"k": "c4", "c": ["Prevention added", "Added to the migration runbook"]},
+        {"k": "c5", "c": ["Knowledge captured", "KB article written and tagged"]}]}},
+    "backup": {"title": "Fiori backup plan", "kind": "Key-person risk: next steps", "note": "The only wrong response is hoping.",
+      "sample": "Both actions are from the story.",
+      "table": {"cols": ["Action", "Detail"], "rows": [
+        {"k": "b1", "c": ["Chloe shadows Fiori incidents", "Two a week, for six weeks"]},
+        {"k": "b2", "c": ["Sofia documents the four-gate walk", "As a laminated card"]}]}},
+    "punesync": {"title": "Pune sync: findings and fixes", "kind": "Quarterly offshore review", "note": "Pune's honest read of the onshore team, and what changed.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["What Pune said", "What changed"], "rows": [
+        {"k": "f1", "c": ["Watch items in handoff notes are sometimes ambiguous", "Watch items now carry an owner and a date"]},
+        {"k": "f2", "c": ["Change freezes are visible too late", "Freeze calendar shared two weeks ahead"]},
+        {"k": "f3", "c": ["Offshore work goes uncredited in client reviews", "Arjun's two catches named in the next service review; he is on the agenda monthly"]},
+        {"k": "growth", "c": ["Arjun wants lead experience", "He chairs Pune's triage and presents one item a month to Laura's team"]},
+        {"k": "value", "c": ["Value of overnight coverage", "About 6 issues a month caught before the U.S. day starts, at a fraction of one U.S. on-call hire"]}]}},
+    "notebook2": {"title": "Sunday notebook, week two", "kind": "Weekly review", "note": "The same five questions every week.",
+      "sample": "Answers are from the story, which records three of the five questions this week.",
+      "table": {"cols": ["Question", "This week"], "rows": [
+        {"k": "q1", "c": ["What did I learn?", "Queue economics; KPI tree baselined; quality rubric live; transport board running; EAM verified raw; access review pre-wired; Sofia's succession started; Pune credited"]},
+        {"k": "q4", "c": ["What did I defer?", "Three items, one now scheduled"]},
+        {"k": "q5", "c": ["Next week's one big thing", "The first-month baseline report to Priya, with Laura seeing it the same hour"]}]}},
+    "deferred2": {"title": "Deferred list, week two", "kind": "Deferral audit", "note": "Things consciously not done yet, each with a time limit.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Item", "Status"], "rows": [
+        {"k": "d1", "c": ["Dev's drift", "Formally scheduled for Day 19"]},
+        {"k": "d2", "c": ["KB audit", "Still deferred"]},
+        {"k": "d3", "c": ["Automation backlog", "Still deferred"]},
+        {"k": "rule", "c": ["Rule", "Nothing sits here more than three weeks without a decision"], "fixed": true}]}}
+  },
+  "week": {
+    "n": 2,
+    "part": "Part One: Taking Ownership (Days 1 to 30)",
+    "title": "Quality Lives in the Review, Not the Intention",
+    "summary": "Adrian turns good intentions into fixed reviews: a ticket rubric, a transport board, raw firefighter logs, an early plan for the access review, and an honest read from Pune.",
+    "meet": ["adrian", "sam", "dan", "markus", "kenji", "tom", "sofia", "arjun"],
+    "days": [
+      {"n": 8, "dow": "Monday", "title": "Reading Dan's Tickets Like a Quality Auditor", "ready": true},
+      {"n": 9, "dow": "Tuesday", "title": "The Transport Review Board I Promised Markus", "ready": true},
+      {"n": 10, "dow": "Wednesday", "title": "EAM Governance: Reading Logs I Didn't Write", "ready": true},
+      {"n": 11, "dow": "Thursday", "title": "The Recertification Numbers, Pre-Read", "ready": true},
+      {"n": 12, "dow": "Friday", "title": "Reviewing Sofia's Fiori Fix", "ready": true},
+      {"n": 13, "dow": "Saturday", "title": "Pune Sync: Follow-the-Sun as One Team", "ready": true},
+      {"n": 14, "dow": "Sunday", "title": "Week Two Review", "ready": true}
+    ],
+    "intro": {"id": "w2-intro", "title": "Week 2 overview", "scenes": [
+      {"title": "What this week is for", "lines": [
+        {"who": "adrian", "text": "Week two, Sam. The theme: quality lives in the review, not the intention."},
+        {"who": "adrian", "text": "Last week I only watched. This week I start reading the work: tickets, [[transports|transport]], [[firefighter|firefighter]] logs, and one fix I could not have made myself."},
+        {"who": "sam", "text": "You are not a security engineer. How do you review their work?"},
+        {"who": "adrian", "text": "By reading evidence, not engineering. A written [[rubric|rubric]], a short review board, and raw logs. You will see each one."},
+        {"who": "adrian", "text": "We also get ahead of the access review campaign, and I ask Pune for their honest read of us. Monday first."}
+      ]}]},
+    "day8": {"id": "w2-d8", "title": "Day 8, Monday: Reading Dan's Tickets Like a Quality Auditor", "scenes": [
+      {"title": "Five tickets a week", "lines": [
+        {"who": "adrian", "text": "Today I started the practice I'll keep all quarter: [[sampling|sampling]] five closed tickets a week per person, graded against a simple [[rubric|rubric]].", "doc": "rubric"},
+        {"who": "adrian", "text": "Five parts: symptoms, [[root cause|root-cause]], fix, where applied, and [[KB|kb]] tag. It's the five-part anatomy from Dan's own journal.", "doc": "rubric", "hl": "r1,r2,r3,r4,r5"},
+        {"who": "sam", "text": "And how did the first sample come out?"},
+        {"who": "adrian", "text": "Dan's five: flawless, with root causes even I could follow.", "doc": "sample8", "hl": "dan"},
+        {"who": "adrian", "text": "Chloe's: strong, with two tickets missing KB tags. Jordan's: textbook. That training program works.", "doc": "sample8", "hl": "chloe,jordan"},
+        {"who": "adrian", "text": "Dev's sample stopped me. Two of five had no root cause, and one was closed as resolved with a comment suggesting the user never confirmed.", "doc": "sample8", "hl": "dev"},
+        {"who": "adrian", "text": "Not misconduct. [[Drift|drift]]. Standards slip silently when nobody reads the work."}
+      ]},
+      {"title": "Making the read permanent", "lines": [
+        {"who": "adrian", "text": "So I institutionalized the read. Every consultant [[self-scores|self-scoring]] two tickets weekly. I sample five per person. The rubric is one page, pinned in the team channel.", "doc": "rubric", "hl": "practice"},
+        {"who": "adrian", "to": "the team", "text": "I'm not checking up on you. I'm making your work visible, because invisible good work gets cut in budget season."},
+        {"who": "dan", "to": "the team", "text": "Good. Grade mine publicly. Sets the bar."},
+        {"who": "adrian", "text": "That was the senior consultant's reaction. Leaders of technical teams: that's the moment you know the culture is saveable."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Quality control in a knowledge workstream means sampling against a written rubric, weekly, every person, with results discussed, not filed."},
+        {"who": "coach", "text": "Self-scoring plus leader sampling catches drift within weeks instead of quarters."},
+        {"who": "coach", "text": "And always publish the real reason: visible work is defensible work."}
+      ]}],
+      "check": {"q": "How does Adrian check ticket quality each week?", "options": ["He samples five closed tickets per person against a one-page rubric.", "He reads every ticket the team closes.", "He asks the client to rate each consultant."], "answer": 0, "why": "Sampling against a written rubric, every week, for every person."}
+    },
+    "day9": {"id": "w2-d9", "title": "Day 9, Tuesday: The Transport Review Board", "scenes": [
+      {"title": "Tuesday, four p.m.", "lines": [
+        {"who": "adrian", "text": "Thirty minutes, Tuesday at four p.m.: me, Markus and Dan. Every production-bound transport, from the project teams and from our own queue.", "doc": "trb2"},
+        {"who": "adrian", "text": "The same questions for each one: what, why, risk, [[rollback|rollback]], and who's verifying in production.", "doc": "trb2", "hl": "questions"},
+        {"who": "markus", "to": "the board", "text": "Nine transports today. This one is a warehouse project role change, and there is no [[SU24|su24]] verification.", "doc": "trb2", "hl": "wh"},
+        {"who": "adrian", "to": "the board", "text": "Then it goes back."},
+        {"who": "dan", "to": "the board", "text": "Same for this [[config change|config-change]]. Nobody has named a rollback.", "doc": "trb2", "hl": "cfg"},
+        {"who": "adrian", "text": "Two sent back out of nine. They took ten minutes to fix, and they'll come back Thursday properly dressed.", "doc": "trb2", "hl": "wh,cfg,rest"}
+      ]},
+      {"title": "Kenji pushes back", "lines": [
+        {"who": "adrian", "text": "Kenji Sato pushed back by email."},
+        {"who": "kenji", "to": "Adrian, by email", "text": "This gate slows my [[go-live|go-live]]."},
+        {"who": "adrian", "text": "My reply, vetted by Priya first.", "doc": "gateopt"},
+        {"who": "adrian", "to": "Kenji, by email", "text": "The gate is the service. Two options. Pre-review on Mondays gets you Thursday releases without delay.", "doc": "gateopt", "hl": "o1"},
+        {"who": "adrian", "to": "Kenji, by email", "text": "Or send unticketed transports, and we'll roll them back in incident mode, which is slower for everyone.", "doc": "gateopt", "hl": "o2"},
+        {"who": "adrian", "text": "He took the Monday slot. Friction converted into a schedule.", "doc": "gateopt", "hl": "choice"}
+      ]},
+      {"title": "What the board returns", "lines": [
+        {"who": "adrian", "text": "The board costs us ninety minutes a week, and by my count, by Day 90, it has prevented four production incidents. That's the best [[ROI|roi]] meeting in the workstream."},
+        {"who": "adrian", "text": "A thirty-minute weekly review beats a quarterly quality crisis every time."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Every recurring failure class deserves a recurring, short, chaired review board with send-back authority."},
+        {"who": "coach", "text": "The board's power is procedural: what, why, risk, rollback, verifier. It is not technical."},
+        {"who": "coach", "text": "A PM can chair it on day ten of a new domain, which is exactly what Adrian is doing."}
+      ]}],
+      "check": {"q": "A transport arrives with no rollback named. What does the board do?", "options": ["Sends it back to be fixed before it can go to production.", "Lets it through and logs a risk.", "Asks the client CIO to decide."], "answer": 0, "why": "The board has send-back authority, and every transport must answer all five questions."}
+    },
+    "day10": {"id": "w2-d10", "title": "Day 10, Wednesday: EAM Governance", "scenes": [
+      {"title": "The quarter's numbers", "lines": [
+        {"who": "adrian", "text": "Firefighting governance day. EAM, [[emergency access|firefighter]], is the highest-risk thing we operate: broad temporary power, fully logged."},
+        {"who": "adrian", "text": "I pulled the last quarter's numbers myself, rather than taking the report.", "doc": "eamq"},
+        {"who": "adrian", "text": "Twenty-three sessions, all with [[reason codes|reason-code]]. Average duration, forty-one minutes. Log reviews signed within twenty-four hours. The discipline is genuinely good.", "doc": "eamq", "hl": "sessions,reason,avg,review"},
+        {"who": "adrian", "text": "One session had a four-minute [[out-of-scope|out-of-scope]] read. The reviewer had flagged it and self-reported, and the request form now carries a scope-certification line.", "doc": "eamq", "hl": "scope"},
+        {"who": "adrian", "text": "Self-identified, corrected, evidenced. As a leader, you can't ask for better than that."}
+      ]},
+      {"title": "The gap, and Dan", "lines": [
+        {"who": "adrian", "text": "But the audit found the gap I cared about. Three [[FFIDs|ffid]] had [[standing assignments|standing-assignment]].", "doc": "eamq", "hl": "standing"},
+        {"who": "dan", "to": "Adrian", "text": "One of them was mine, from last year's [[cutover|cutover]]. I flagged it, removed it, and put it in the report.", "doc": "eamq", "hl": "standing"},
+        {"who": "adrian", "text": "He had done all of that before I found it. I made sure Laura knew both facts: the gap, and the self-removal."},
+        {"who": "adrian", "text": "How you handle your best person's dirty laundry teaches the whole team what's safe to admit."}
+      ]},
+      {"title": "Raw logs", "lines": [
+        {"who": "adrian", "text": "I also did the thing only a lead can do. I read four raw [[session logs|firefighter-log]] end to end, myself.", "doc": "eamq", "hl": "raw"},
+        {"who": "sam", "text": "Why not trust the summary?"},
+        {"who": "adrian", "text": "Leaders who only read summaries eventually can't tell a good summary from a polite one."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "For your highest-risk control, read raw evidence periodically, not just dashboards."},
+        {"who": "coach", "text": "And when your best person self-reports a finding, the visible behavior you reward is the finding, not the flaw. That's how you buy the next early warning."}
+      ]}],
+      "check": {"q": "Dan reported his own standing firefighter assignment. What did Adrian tell Laura?", "options": ["Both facts: the gap, and that Dan had removed it himself.", "Nothing, because it was already fixed.", "Only that a gap existed, without saying who fixed it."], "answer": 0, "why": "Rewarding the self-report is how a leader buys the next early warning."}
+    },
+    "day11": {"id": "w2-d11", "title": "Day 11, Thursday: The Recertification Numbers, Pre-Read", "scenes": [
+      {"title": "The data work starts now", "lines": [
+        {"who": "adrian", "text": "The semi-annual [[user access review|uar]] campaign launches in week twelve. But the data work starts now."},
+        {"who": "adrian", "text": "Dan's team pre-ran the risk analysis to find what the campaign will surface."},
+        {"who": "dan", "to": "Adrian", "text": "Nineteen hundred users. The projected [[rejections|rejection]] are concentrated in contractors, the year-end temps, and in transfers.", "doc": "uarcap", "hl": "users,rej"},
+        {"who": "adrian", "text": "I asked the question PMs must ask: what's our processing [[capacity|capacity]] for rejections?", "doc": "uarcap"},
+        {"who": "adrian", "text": "Same-day removal is the standard. So sixty projected rejections, landing in a two-week window, is about six removals a day at peak, each needing verification.", "doc": "uarcap", "hl": "std,rej,window,peak"},
+        {"who": "tom", "to": "Adrian", "text": "Six a day, I can absorb.", "doc": "uarcap", "hl": "peak"},
+        {"who": "adrian", "text": "If the projection doubles, we need a plan B: a temporary [[surge rota|surge-rota]].", "doc": "uarcap", "hl": "planb"}
+      ]},
+      {"title": "Exceptions, documented early", "lines": [
+        {"who": "adrian", "text": "We also built the [[exemption list|exemption-list]] draft: the quarter-close team, and three named users whose managers are on leave.", "doc": "exempt", "hl": "e1,e2"},
+        {"who": "adrian", "text": "No exceptions at deadline only works if the legitimate exceptions were documented weeks earlier.", "doc": "exempt"},
+        {"who": "adrian", "text": "Laura approved the draft in one email. The campaign's hardest day should never contain a surprise.", "doc": "exempt", "hl": "approved"}
+      ]},
+      {"title": "The ladder", "lines": [
+        {"who": "adrian", "text": "Finally, the [[escalation ladder|escalation-ladder]] for non-responsive managers went into the launch mail. Announced, not sprung.", "doc": "uarladder"},
+        {"who": "adrian", "text": "Week one: automatic reminders. Week two: my personal email to laggards.", "doc": "uarladder", "hl": "s1,s2"},
+        {"who": "adrian", "text": "Week three: [[skip-level|skip-level]] escalation, with names attached. And at the deadline: [[suspension|suspension]], by published policy.", "doc": "uarladder", "hl": "s3,s4"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Campaigns are capacity problems before they're compliance problems."},
+        {"who": "coach", "text": "Model the peak load in rejections per day, pre-agree the exemptions, publish the escalation ladder in the launch communication, and get stakeholder sign-off on the consequence before it fires."},
+        {"who": "coach", "text": "Every one of those is a PM move, not a security skill."}
+      ]}],
+      "check": {"q": "Sixty rejections in a two-week window means what peak load?", "options": ["About six removals a day, each needing verification.", "Sixty removals on the final day.", "One removal a week until the next campaign."], "answer": 0, "why": "Same-day removal is the standard, so the load arrives as the rejections do: about six a day."}
+    },
+    "day12": {"id": "w2-d12", "title": "Day 12, Friday: Reviewing Sofia's Fiori Fix", "scenes": [
+      {"title": "A fix I couldn't have made", "lines": [
+        {"who": "adrian", "text": "A P2 landed Thursday: cascading [[FLP|flp]] failures after a [[personalization|personalization]] glitch. More than thirty users had blank launchpads."},
+        {"who": "sofia", "to": "Adrian", "text": "It was corrupted personalization records, plus a missing [[cache|cache]] step. It's fixed, and it's written up."},
+        {"who": "adrian", "text": "Today I reviewed her ticket and her KB article as quality, not content.", "doc": "evidence"},
+        {"who": "sam", "text": "Could you have reproduced her fix?"},
+        {"who": "adrian", "text": "No. But could I verify the [[evidence chain|evidence-chain]]? Yes.", "doc": "evidence"},
+        {"who": "adrian", "text": "Symptom class stated. Four debugging gates documented in order. Two affected users verified by phone before close. Prevention added to the migration runbook. KB tagged.", "doc": "evidence", "hl": "c1,c2,c3,c4,c5"},
+        {"who": "adrian", "text": "That's a complete ticket, whether or not I understand [[OData|odata]]."}
+      ]},
+      {"title": "Sofia needs a backup", "lines": [
+        {"who": "adrian", "to": "Sofia", "text": "Two things. The ticket was model-grade. And you need a backup. You're a [[single point of failure|spof]] on Fiori."},
+        {"who": "adrian", "text": "We sketched a plan.", "doc": "backup"},
+        {"who": "sofia", "to": "Adrian", "text": "Chloe shadows two Fiori incidents a week, for six weeks. And I document the four-gate walk as a laminated card.", "doc": "backup", "hl": "b1,b2"},
+        {"who": "adrian", "text": "[[Key-person risk|key-person-risk]] is a leadership problem, not an individual flaw. The only wrong response is hoping."}
+      ]},
+      {"title": "The lesson for Sam", "lines": [
+        {"who": "adrian", "text": "Then I logged the real lesson for you, Sam. In specialist teams, the lead reviews evidence chains, not engineering."},
+        {"who": "adrian", "text": "Learn to spot a complete ticket the way a judge spots a complete contract: structure, signatures, timestamps. Then you can quality-control any technical domain you'll ever manage."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "You don't need to understand the fix to review the work."},
+        {"who": "coach", "text": "Look for the evidence chain: symptom, method, verification, prevention. Add written user confirmation, and knowledge captured."},
+        {"who": "coach", "text": "Use that rubric and you can run quality on any specialist team, security included."}
+      ]}],
+      "check": {"q": "What does a lead review in a specialist's ticket?", "options": ["The evidence chain: symptom, method, verification and prevention.", "Whether the lead could have made the fix personally.", "How long the specialist took compared with others."], "answer": 0, "why": "You can check the structure of the proof without understanding the engineering."}
+    },
+    "day13": {"id": "w2-d13", "title": "Day 13, Saturday: Pune Sync", "scenes": [
+      {"title": "Pune's honest read", "lines": [
+        {"who": "adrian", "text": "The quarterly sync with Arjun's team, extended because I wanted their honest read of us.", "doc": "punesync"},
+        {"who": "arjun", "to": "Adrian", "text": "Your [[handoff notes|handoff-note]] are strong, but the watch items are sometimes ambiguous.", "doc": "punesync", "hl": "f1"},
+        {"who": "adrian", "text": "Fixed: watch items now have an owner and a date.", "doc": "punesync", "hl": "f1"},
+        {"who": "arjun", "to": "Adrian", "text": "We want earlier visibility into [[change freezes|change-freeze]].", "doc": "punesync", "hl": "f2"},
+        {"who": "adrian", "text": "Fixed: the freeze calendar is shared two weeks ahead.", "doc": "punesync", "hl": "f2"},
+        {"who": "arjun", "to": "Adrian", "text": "And offshore contributions go uncredited in client-facing reviews.", "doc": "punesync", "hl": "f3"},
+        {"who": "adrian", "text": "Fixed immediately. I went back through the month and named Arjun's two catches in the next [[service review|service-review]]. He's now on the agenda monthly.", "doc": "punesync", "hl": "f3"}
+      ]},
+      {"title": "Growth", "lines": [
+        {"who": "arjun", "to": "Adrian", "text": "I want lead experience.", "doc": "punesync", "hl": "growth"},
+        {"who": "adrian", "text": "We built it deliberately. He now chairs Pune's [[triage|triage]], and presents one item a month to Laura's team.", "doc": "punesync", "hl": "growth"},
+        {"who": "adrian", "text": "[[Succession|succession]] isn't a document. It's delegated moments with a safety net."}
+      ]},
+      {"title": "The cost math", "lines": [
+        {"who": "adrian", "text": "The cost math of [[follow-the-sun|follow-the-sun]] is worth your attention, Sam."},
+        {"who": "adrian", "text": "Pune's overnight coverage catches about six issues a month before we wake. Incidents that would otherwise start our day at P2.", "doc": "punesync", "hl": "value"},
+        {"who": "adrian", "text": "That coverage costs a fraction of one U.S. on-call hire. When budget season comes, that sentence defends the offshore line better than any sentiment.", "doc": "punesync", "hl": "value"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Distributed teams fail on credit and context, not competence."},
+        {"who": "coach", "text": "Fix credit publicly and fast. Fix context with shared calendars and dated watch items."},
+        {"who": "coach", "text": "And quantify the value of time-zone coverage in incidents prevented per month. It's your strongest budget defense."}
+      ]}],
+      "check": {"q": "How does Adrian defend the cost of the offshore team?", "options": ["With a number: about six issues a month caught overnight before they become P2 incidents.", "By saying the Pune team works very hard.", "By pointing out that offshore staff are cheaper per hour."], "answer": 0, "why": "Incidents prevented per month is the strongest budget defense."}
+    },
+    "day14": {"id": "w2-d14", "title": "Day 14, Sunday: Week Two Review", "scenes": [
+      {"title": "Week two, in the notebook", "lines": [
+        {"who": "adrian", "text": "Sunday again. The notebook.", "doc": "notebook2"},
+        {"who": "adrian", "text": "Learned: queue economics, the KPI tree baselined, the quality rubric live, the transport board running.", "doc": "notebook2", "hl": "q1"},
+        {"who": "adrian", "text": "EAM verified raw, the access review pre-wired, Sofia's succession started, Pune credited.", "doc": "notebook2", "hl": "q1"},
+        {"who": "sam", "text": "And the deferred list?"},
+        {"who": "adrian", "text": "Dev's drift, now formally scheduled for Day 19. The KB audit. And the [[automation backlog|automation-backlog]].", "doc": "deferred2", "hl": "d1,d2,d3"}
+      ]},
+      {"title": "One big thing", "lines": [
+        {"who": "adrian", "text": "The one big thing for week three: the first-month [[baseline report|baseline-report]] to Priya.", "doc": "notebook2", "hl": "q5"},
+        {"who": "adrian", "text": "I want Laura to see it the same hour Priya does. [[Managing up|managing-up]] is also managing sideways.", "doc": "notebook2", "hl": "q5"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "End every week knowing next week's one big thing. Not five. One."},
+        {"who": "coach", "text": "The discipline of single-threading your own leadership attention is what keeps everything else from decaying."}
+      ]}],
+      "check": {"q": "How many big things does Adrian set for the coming week?", "options": ["One.", "Three, one for each branch of the KPI tree.", "Five, one for each working day."], "answer": 0, "why": "Single-threading your leadership attention keeps everything else from decaying."}
+    }
+  }
+}

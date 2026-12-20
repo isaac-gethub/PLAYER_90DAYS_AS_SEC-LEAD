@@ -1,0 +1,224 @@
+{
+  "cast": {},
+  "glossary": {
+    "ruleset": {"term": "Ruleset", "def": "The GRC rulebook that defines which combinations of access count as a segregation of duties conflict."},
+    "work-zone": {"term": "BTP Work Zone", "def": "SAP Build Work Zone: SAP's cloud launchpad service, running on BTP."},
+    "latency": {"term": "Latency", "def": "The delay between a click and the system's response."},
+    "fes": {"term": "Front-end server (FES)", "def": "The on-premise server that runs the Fiori launchpad."},
+    "red-team": {"term": "Red-team review", "def": "Named people deliberately attack a proposal to find its weaknesses before it is approved."},
+    "ips": {"term": "IPS", "def": "SAP Identity Provisioning Service: it copies user accounts between systems on a schedule."},
+    "leaver": {"term": "Leaver", "def": "A person who has left the company and whose access must be removed."},
+    "pre-read": {"term": "Pre-read", "def": "A short preparatory study done before the full analysis starts."},
+    "grcac": {"term": "C_GRCAC_12", "def": "SAP's certification exam for GRC Access Control."},
+    "vendor-scorecard": {"term": "Vendor scorecard", "def": "A written rating of a supplier against fixed criteria."},
+    "re-platform": {"term": "Re-platform", "def": "Move to a different tool or vendor."}
+  },
+  "docs": {
+    "m2score": {"title": "Month-two scorecard", "kind": "Against the Day 5 baseline", "note": "A number without its baseline is an anecdote. With it, it is a trend.",
+      "sample": "All entries are from the story. A dash means the story gives no figure.",
+      "table": {"cols": ["Measure", "Baseline", "Month two", "Why"], "rows": [
+        {"k": "volume", "c": ["Ticket volume", "410 a month", "Down 9%", "Preventive work"]},
+        {"k": "sla", "c": ["First-response SLA", "96.8%", "98.9%", "-"]},
+        {"k": "reopen", "c": ["Reopen rate", "4.2%", "2.1%", "-"]},
+        {"k": "sod", "c": ["SoD violations", "412", "Down 12%", "Recert and ruleset hygiene"]},
+        {"k": "audit", "c": ["Audit findings", "-", "Zero", "-"]},
+        {"k": "auto", "c": ["Automation", "-", "11 hours a month", "-"]},
+        {"k": "team", "c": ["Team", "-", "Zero resignations, one promotion, one plan closed", "-"]},
+        {"k": "line", "c": ["In one line", "Cheaper", "Safer", "Calmer, all at once"], "fixed": true}]}},
+    "btpmemo": {"title": "BTP evaluation memo", "kind": "Dan's recommendation", "note": "Success criteria locked before the pilot starts.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Item", "Detail"], "rows": [
+        {"k": "prop", "c": ["Proposal", "Pilot one plant's launchpad on BTP Work Zone for 60 days"]},
+        {"k": "c1", "c": ["Success criterion", "Identity SLA: 60 minutes or less"]},
+        {"k": "c2", "c": ["Success criterion", "Latency: 2 seconds or less at the two weakest sites"]},
+        {"k": "c3", "c": ["Success criterion", "Ticket delta: zero or less"]},
+        {"k": "fb", "c": ["Fallback", "On-premise front-end server kept during the pilot"]}]}},
+    "redteam": {"title": "Red-team review of the memo", "kind": "Named people attack named layers", "note": "Every attack becomes a test criterion.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Who", "Layer attacked", "What it added"], "rows": [
+        {"k": "sofia", "c": ["Sofia", "Identity path", "An assumption about IPS sync frequency; added as a measured criterion"]},
+        {"k": "markus", "c": ["Markus", "Connectivity", "The Mexico satellite sites get a pre-pilot latency test"]},
+        {"k": "laura", "c": ["Laura", "Deprovisioning", "Test: a leaver cut off within the hour, end to end, including cloud"]},
+        {"k": "sign", "c": ["Sent to steering", "Under the client's name", "Laura's signature above our logo"], "fixed": true}]}},
+    "iagtrig": {"title": "IAG: deferred with a trigger", "kind": "Not yet, here is when and who", "note": "Deferred with a trigger beats decided vaguely.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Question", "Answer"], "rows": [
+        {"k": "q", "c": ["Should we evaluate SAP IAG now?", "Not this quarter"]},
+        {"k": "why", "c": ["Why not", "Mid-pilot on BTP, mid-campaign and mid-audit. The evaluation is a six-week analysis that needs an empty runway"]},
+        {"k": "when", "c": ["When", "Next quarter"]},
+        {"k": "trig", "c": ["Trigger", "The BTP pilot outcome, plus two free weeks"]},
+        {"k": "who", "c": ["Who", "Arjun does a scoped pre-read"]}]}},
+    "budget": {"title": "Next quarter's budget ask", "kind": "Built like a business case", "note": "Every line has a consumer and a metric.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Line", "The argument"], "rows": [
+        {"k": "b1", "c": ["1. Keep offshore coverage", "The Day 13 math: incidents caught before the U.S. wakes"]},
+        {"k": "b2", "c": ["2. Fund Grace Liu's seat", "Change-order momentum already proven"]},
+        {"k": "b3", "c": ["3. Power BI license", "Ellen is now using the dashboard. Consumption is the funding argument"]},
+        {"k": "b4", "c": ["4. Training", "Two C_GRCAC_12 exams, plus the Fiori certification path for Chloe"]},
+        {"k": "test", "c": ["Test for every line", "Who will notice this is gone in 90 days?"], "fixed": true}]}},
+    "vendors": {"title": "Tooling vendor review", "kind": "Semiannual scorecard", "note": "Boring on purpose.",
+      "sample": "The three vendors, the criteria and the one finding are from the story. A dash means no finding is given.",
+      "table": {"cols": ["Vendor", "Finding"], "rows": [
+        {"k": "crit", "c": ["Scored on", "Incidents caused against incidents caught; cost; responsiveness; roadmap fit"], "fixed": true},
+        {"k": "v1", "c": ["ITSM platform", "-"]},
+        {"k": "v2", "c": ["Monitoring suite", "SAP database coverage is weak: a HANA visibility gap. Feature conversation opened; re-evaluation trigger set"]},
+        {"k": "v3", "c": ["GRC support package maintenance", "-"]}]}},
+    "roadmap": {"title": "Next quarter's roadmap, sketched", "kind": "Drawn on paper, on a thinking day", "note": "A first draft, not a commitment.",
+      "sample": "All four items are from the story.",
+      "table": {"cols": ["Item", "Note"], "rows": [
+        {"k": "r1", "c": ["IAG evaluation", "Waiting on its trigger"]},
+        {"k": "r2", "c": ["HANA security assessment pilot", ""]},
+        {"k": "r3", "c": ["BTP pilot results", ""]},
+        {"k": "r4", "c": ["Access review automation", "Using IAG's campaign tooling"]}]}},
+    "notebook9": {"title": "Sunday notebook, week nine", "kind": "Weekly review", "note": "The same five questions every week.",
+      "sample": "Answers are from the story, which records two of the five questions this week.",
+      "table": {"cols": ["Question", "This week"], "rows": [
+        {"k": "q1", "c": ["What did I learn?", "BTP memo signed; IAG deferred with a trigger; budget drafted; vendors scored; roadmap sketched"]},
+        {"k": "q5", "c": ["Next week's one big thing", "The month-two service review, plus the half-way health check with Priya"]}]}}
+  },
+  "week": {
+    "n": 9,
+    "part": "Month two closes, month three begins (Days 59 to 65)",
+    "title": "Money, Strategy, and the Month-Two Close",
+    "summary": "With the machine running and improving, Adrian aims it: the month's numbers, Dan's cloud memo and its red-team review, an honest not-yet on IAG, next quarter's budget, a vendor review and a day kept for thinking.",
+    "meet": ["adrian", "sam", "dan", "sofia", "markus", "laura", "priya"],
+    "days": [
+      {"n": 59, "dow": "Monday", "title": "Month Two, By the Numbers", "ready": true},
+      {"n": 60, "dow": "Tuesday", "title": "The BTP Memo Lands", "ready": true},
+      {"n": 61, "dow": "Wednesday", "title": "IAG Question, Deferred Honestly", "ready": true},
+      {"n": 62, "dow": "Thursday", "title": "Budget Season: The Ask, Built Like a Business Case", "ready": true},
+      {"n": 63, "dow": "Friday", "title": "Vendor Performance Review", "ready": true},
+      {"n": 64, "dow": "Saturday", "title": "Quiet, On Purpose", "ready": true},
+      {"n": 65, "dow": "Sunday", "title": "Week Nine Review", "ready": true}
+    ],
+    "intro": {"id": "w9-intro", "title": "Week 9 overview", "scenes": [
+      {"title": "What this week is for", "lines": [
+        {"who": "adrian", "text": "Week nine, Sam: money, strategy, and the month-two close."},
+        {"who": "adrian", "text": "The machine runs, and it is improving. Now I aim it: the month's numbers, Dan's cloud memo, a question from Priya that I answer with not yet, and next quarter's budget."},
+        {"who": "sam", "text": "How do you decide what to say yes to?"},
+        {"who": "adrian", "text": "By asking what conditions make it a yes, and who will notice if it is gone. You will hear both tests this week."},
+        {"who": "adrian", "text": "Monday: the numbers."}
+      ]}]},
+    "day59": {"id": "w9-d59", "title": "Day 59, Monday: Month Two, By the Numbers", "scenes": [
+      {"title": "The scorecard", "lines": [
+        {"who": "adrian", "text": "The month-two [[scorecard|scorecard]], against the Day 5 baseline.", "doc": "m2score"},
+        {"who": "adrian", "text": "Ticket volume: down nine percent, from preventive work. First-response SLA: 98.9%, from 96.8%.", "doc": "m2score", "hl": "volume,sla"},
+        {"who": "adrian", "text": "Reopen rate: 2.1%, from 4.2%. SoD violations: down twelve percent, from recert and [[ruleset|ruleset]] hygiene.", "doc": "m2score", "hl": "reopen,sod"},
+        {"who": "adrian", "text": "Audit findings: zero. Automation: eleven hours a month. And the team: zero resignations, one promotion, one plan closed.", "doc": "m2score", "hl": "audit,auto,team"},
+        {"who": "adrian", "text": "The narrative, in one line, for Laura's deck.", "doc": "m2score", "hl": "line"},
+        {"who": "adrian", "to": "Laura's deck", "text": "The workstream is getting cheaper, safer, and calmer simultaneously. That's what preventive investment looks like.", "doc": "m2score", "hl": "line"}
+      ]},
+      {"title": "Baseline plus delta", "lines": [
+        {"who": "sam", "text": "Why always show the old number beside the new one?"},
+        {"who": "adrian", "text": "Deltas against baseline, never raw numbers alone. A number without its baseline is an anecdote. With it, it's a trend."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Monthly reporting is baseline-plus-delta storytelling."},
+        {"who": "coach", "text": "Down nine percent, because we removed two ticket classes, teaches the client what they're buying. Four hundred and ten tickets teaches them nothing."}
+      ]}],
+      "check": {"q": "How should a monthly number be reported?", "options": ["With its baseline, the change since, and the reason.", "As the raw number alone.", "Only if it improved."], "answer": 0, "why": "A number without its baseline is an anecdote. With it, it is a trend."}
+    },
+    "day60": {"id": "w9-d60", "title": "Day 60, Tuesday: The BTP Memo Lands", "scenes": [
+      {"title": "The memo", "lines": [
+        {"who": "adrian", "text": "Dan delivered the evaluation memo.", "doc": "btpmemo"},
+        {"who": "dan", "to": "Adrian", "text": "Pilot one plant's launchpad on BTP [[Work Zone|work-zone]], for sixty days.", "doc": "btpmemo", "hl": "prop"},
+        {"who": "dan", "to": "Adrian", "text": "Success criteria, locked in advance. Identity SLA: sixty minutes or less. [[Latency|latency]]: two seconds or less at the two weakest sites. Ticket delta: zero or less.", "doc": "btpmemo", "hl": "c1,c2,c3"},
+        {"who": "dan", "to": "Adrian", "text": "And the on-premise [[front-end server|fes]] stays as fallback during the pilot.", "doc": "btpmemo", "hl": "fb"}
+      ]},
+      {"title": "The red team", "lines": [
+        {"who": "adrian", "text": "My value-add as lead: I ran the [[red-team|red-team]] review.", "doc": "redteam"},
+        {"who": "sofia", "to": "the review", "text": "I attacked the identity path, and found one. We are assuming how often [[IPS|ips]] syncs.", "doc": "redteam", "hl": "sofia"},
+        {"who": "adrian", "text": "Added as a measured criterion.", "doc": "redteam", "hl": "sofia"},
+        {"who": "markus", "to": "the review", "text": "I attacked connectivity. The Mexico satellite sites need a latency test before the pilot.", "doc": "redteam", "hl": "markus"},
+        {"who": "laura", "to": "the review", "text": "My test is deprovisioning. A [[leaver|leaver]] is cut off within the hour, end to end, including cloud.", "doc": "redteam", "hl": "laura"}
+      ]},
+      {"title": "Whose signature", "lines": [
+        {"who": "adrian", "text": "The memo went to Ellen's steering with Laura's signature above our logo.", "doc": "redteam", "hl": "sign"},
+        {"who": "adrian", "text": "Recommendation quality gets decisions made. Stakeholder authorship gets them implemented. Dan's analysis made it correct. Laura's signature made it happen."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "For any architecture recommendation, run a formal red-team review, where named people attack specific layers: identity, network, process."},
+        {"who": "coach", "text": "Convert every attack into a test criterion, and ship the memo under your stakeholder's signature."},
+        {"who": "coach", "text": "Correct, plus signed, equals implemented."}
+      ]}],
+      "check": {"q": "What happens to each weakness the red team finds?", "options": ["It becomes a test criterion for the pilot.", "It is removed from the memo.", "It cancels the pilot."], "answer": 0, "why": "Convert every attack into a test criterion."}
+    },
+    "day61": {"id": "w9-d61", "title": "Day 61, Wednesday: IAG Question, Deferred Honestly", "scenes": [
+      {"title": "Not yet, here is when and who", "lines": [
+        {"who": "priya", "to": "Adrian", "text": "Should we evaluate SAP IAG now?", "doc": "iagtrig", "hl": "q"},
+        {"who": "adrian", "text": "The honest answer, delivered: not this quarter.", "doc": "iagtrig", "hl": "q"},
+        {"who": "adrian", "to": "Priya", "text": "We're mid-pilot on BTP, mid-campaign, and mid-audit. An IAG evaluation is a six-week analysis, and it deserves an empty runway.", "doc": "iagtrig", "hl": "why"},
+        {"who": "adrian", "text": "Instead we booked it for next quarter, with a defined trigger: the BTP pilot outcome, plus two free weeks.", "doc": "iagtrig", "hl": "when,trig"},
+        {"who": "adrian", "text": "And I assigned Arjun a scoped [[pre-read|pre-read]]. His growth path intersects the IAG world. Pune would likely operate it.", "doc": "iagtrig", "hl": "who"},
+        {"who": "adrian", "text": "Saying, not yet, here's when and who, is a strategy. Saying, great idea, someday, is a shrug."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Evaluate should-we-adopt questions with a trigger model: what conditions, what date, who owns the analysis, and what else must be quiet."},
+        {"who": "coach", "text": "Deferred with a trigger beats decided vaguely, every time."}
+      ]}],
+      "check": {"q": "How did Adrian answer the IAG question?", "options": ["Not this quarter, with a trigger, a date and an owner.", "Yes, start immediately.", "Great idea, someday."], "answer": 0, "why": "Not yet, with when and who, is a strategy. Someday is a shrug."}
+    },
+    "day62": {"id": "w9-d62", "title": "Day 62, Thursday: Budget Season", "scenes": [
+      {"title": "Four lines", "lines": [
+        {"who": "adrian", "text": "I drafted next quarter's budget ask with Priya.", "doc": "budget"},
+        {"who": "adrian", "text": "One: keep offshore coverage. Defended with the Day 13 math: incidents caught before the U.S. wakes.", "doc": "budget", "hl": "b1"},
+        {"who": "adrian", "text": "Two: fund Grace Liu's seat. The change-order momentum is already proven.", "doc": "budget", "hl": "b2"},
+        {"who": "adrian", "text": "Three: the Power BI license line. Ellen is now using the dashboard. Consumption is the funding argument.", "doc": "budget", "hl": "b3"},
+        {"who": "adrian", "text": "Four: the training budget. Two [[C_GRCAC_12|grcac]] exams, plus the Fiori certification path for Chloe.", "doc": "budget", "hl": "b4"},
+        {"who": "adrian", "text": "Every line has a consumer and a metric.", "doc": "budget"}
+      ]},
+      {"title": "The line I almost cut", "lines": [
+        {"who": "adrian", "text": "The one I almost cut, training, is the one Priya defended hardest.", "doc": "budget", "hl": "b4"},
+        {"who": "priya", "to": "Adrian", "text": "Certifications are how the client prices us. Training is revenue-shaped.", "doc": "budget", "hl": "b4"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Budget lines that survive have a named consumer, a metric they move, and a revenue or risk connection."},
+        {"who": "coach", "text": "Cut by asking: who will notice this is gone in ninety days? If the answer is nobody, cut bravely. If it's the CIO, defend loudly."}
+      ]}],
+      "check": {"q": "What question decides whether to cut a budget line?", "options": ["Who will notice this is gone in 90 days?", "Which line is the largest?", "Which line is the newest?"], "answer": 0, "why": "If nobody will notice, cut bravely. If the CIO will, defend loudly."}
+    },
+    "day63": {"id": "w9-d63", "title": "Day 63, Friday: Vendor Performance Review", "scenes": [
+      {"title": "Our own vendors", "lines": [
+        {"who": "adrian", "text": "The semiannual review of our own tooling vendors: the ITSM platform, the monitoring suite, and the GRC support package maintenance.", "doc": "vendors", "hl": "v1,v2,v3"},
+        {"who": "adrian", "text": "The standard [[scorecard|vendor-scorecard]]: incidents caused against incidents caught, cost, responsiveness, and roadmap fit.", "doc": "vendors", "hl": "crit"},
+        {"who": "adrian", "text": "The finding: the monitoring suite's SAP database coverage is weak. A HANA visibility gap.", "doc": "vendors", "hl": "v2"},
+        {"who": "adrian", "text": "I opened a feature conversation with their product team, and set a re-evaluation trigger.", "doc": "vendors", "hl": "v2"},
+        {"who": "sam", "text": "Would you ever just switch vendor?"},
+        {"who": "adrian", "text": "Vendor management is boring on purpose. Quarterly scorecards, annual switches considered, and never [[re-platform|re-platform]] in anger."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Vendor scorecards: value, meaning incidents caught, then cost, responsiveness and roadmap fit. Quarterly, written, with trigger-based re-evaluation."},
+        {"who": "coach", "text": "You manage vendors with evidence, the same way auditors manage you."}
+      ]}],
+      "check": {"q": "How does Adrian manage tooling vendors?", "options": ["With written scorecards and a trigger for re-evaluation.", "By switching whenever something annoys him.", "By leaving it entirely to procurement."], "answer": 0, "why": "Manage vendors with evidence, the way auditors manage you."}
+    },
+    "day64": {"id": "w9-d64", "title": "Day 64, Saturday: Quiet, On Purpose", "scenes": [
+      {"title": "A day for thinking", "lines": [
+        {"who": "adrian", "text": "No system checks today. The team is healthy, the freeze discipline holds, and I've learned my own Day 27 lesson."},
+        {"who": "adrian", "text": "I read the course chapters on architecture, my homework for the IAG quarter."},
+        {"who": "adrian", "text": "And I sketched next quarter's roadmap draft, on paper.", "doc": "roadmap"},
+        {"who": "adrian", "text": "IAG evaluation. A HANA security assessment pilot. The BTP pilot results. And access review automation, with IAG's campaign tooling.", "doc": "roadmap", "hl": "r1,r2,r3,r4"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Leaders need unscheduled thinking time, or the strategy layer becomes a photocopy of last quarter."},
+        {"who": "coach", "text": "Protect one thought-day per month. Guard it like an on-call shift."}
+      ]}],
+      "check": {"q": "How often should a leader protect a day for thinking?", "options": ["One day a month.", "Never. There is always a ticket to work.", "Only after an audit."], "answer": 0, "why": "Without it, strategy becomes a photocopy of last quarter."}
+    },
+    "day65": {"id": "w9-d65", "title": "Day 65, Sunday: Week Nine Review", "scenes": [
+      {"title": "The scary question", "lines": [
+        {"who": "adrian", "text": "Strategy week done.", "doc": "notebook9"},
+        {"who": "adrian", "text": "The BTP memo is signed, IAG is deferred with a trigger, the budget is drafted, the vendors are scored, and the roadmap is sketched.", "doc": "notebook9", "hl": "q1"},
+        {"who": "sam", "text": "And week ten?"},
+        {"who": "adrian", "text": "The month-two service review, plus the half-way health check with Priya. Including the question she's been hinting at.", "doc": "notebook9", "hl": "q5"},
+        {"who": "priya", "to": "Adrian", "text": "Is this workstream stable enough for you to hand to a PM?"},
+        {"who": "adrian", "text": "The ledger answer must be yes by Day 90."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Halfway through any takeover, ask your manager the scary question directly: am I building something that outlasts me?"},
+        {"who": "coach", "text": "The answer shapes everything you do in the back half."}
+      ]}],
+      "check": {"q": "What should you ask your manager halfway through a takeover?", "options": ["Am I building something that outlasts me?", "Can I have a larger team?", "When is my next holiday?"], "answer": 0, "why": "The answer shapes everything you do in the back half."}
+    }
+  }
+}

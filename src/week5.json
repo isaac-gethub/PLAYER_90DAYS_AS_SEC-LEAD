@@ -1,0 +1,247 @@
+{
+  "cast": {},
+  "glossary": {
+    "cadence": {"term": "Governance cadence", "def": "The regular rhythm of meetings and reviews by which the workstream is run."},
+    "freshness": {"term": "Evidence freshness", "def": "How recently a piece of evidence was produced. Old evidence proves little."},
+    "minutes": {"term": "Minutes", "def": "The written record of a meeting: decisions, owners and dates."},
+    "report-variant": {"term": "Report variant", "def": "A saved set of selection settings for an SAP report, so it can be run the same way every time."},
+    "manifest": {"term": "Manifest", "def": "A list stating what is in an evidence pack, who produced it and when."},
+    "accepted-risk": {"term": "Accepted risk", "def": "A risk the business has decided to live with, usually on condition that a mitigating control is performed."},
+    "control-executor": {"term": "Control executor", "def": "The person who actually performs a mitigating control, such as a monthly review."},
+    "remediate": {"term": "Remediate", "def": "Remove the risk itself, for example by taking away one of the two conflicting accesses."},
+    "walkthrough": {"term": "Walkthrough", "def": "Auditors follow one real example through a process from start to finish."},
+    "qas": {"term": "QAS", "def": "The quality assurance system: the SAP test system that sits between development and production."},
+    "management-action": {"term": "Management action", "def": "A weakness that management found and fixed itself. It is recorded more lightly than an audit finding."},
+    "draft-finding": {"term": "Draft finding", "def": "The auditor's proposed finding, shared for a response before it becomes final."},
+    "closure-test": {"term": "Closure test", "def": "The agreed check that proves a finding has been fixed."},
+    "quarter-close": {"term": "Quarter-close", "def": "Finance closing the books for the quarter. Systems must be stable while it runs."},
+    "incident-manager": {"term": "Incident manager", "def": "The person who coordinates the response to a major incident."},
+    "plant-down": {"term": "Plant-down", "def": "A plant that cannot operate because a system it depends on is unavailable."}
+  },
+  "docs": {
+    "auditask": {"title": "What internal audit asked for", "kind": "Audit kickoff", "note": "This year the target is the leadership layer, not the tickets.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Asked for", "What it means", "Did we have it?"], "rows": [
+        {"k": "q1", "c": ["Quality sampling", "The rubric and the sampling logs", "Yes"]},
+        {"k": "q2", "c": ["Governance cadence", "Standup minutes and transport board records", "No minutes: it ran on discipline and habit"]},
+        {"k": "q3", "c": ["Evidence freshness", "How current each piece of evidence is", "Yes"]}]}},
+    "minutes": {"title": "Lightweight records, installed this week", "kind": "Breadcrumbs, not bureaucracy", "note": "Each record answers three things: what was decided, who owns it, by when.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Record", "Format"], "rows": [
+        {"k": "m1", "c": ["Standup minutes", "Three lines: decisions, owners, dates"]},
+        {"k": "m2", "c": ["Transport board log", "One page"]},
+        {"k": "m3", "c": ["Weekly review", "Written entries"]}]}},
+    "evmachine": {"title": "The evidence machine", "kind": "Ten evidence categories for SOX fieldwork", "note": "Fieldwork week becomes a file-copy exercise instead of a fire drill.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Item", "Detail"], "rows": [
+        {"k": "e1", "c": ["Every category has", "An export routine: a report variant or a query"]},
+        {"k": "e2", "c": ["", "A named owner"]},
+        {"k": "e3", "c": ["", "A refresh cadence"]},
+        {"k": "e4", "c": ["", "A manifest template"]},
+        {"k": "miss", "c": ["Already existing", "Most of the reports; two were missing"]},
+        {"k": "b1", "c": ["Built today", "Mitigating-control effectiveness, with evidence-age flags"]},
+        {"k": "b2", "c": ["Built today", "Firefighter log review timeliness"]},
+        {"k": "cost", "c": ["Cost", "One day of engineering; both run as scheduled jobs with auto-email"]}]}},
+    "mitsample": {"title": "Mitigating controls: sample of twelve", "kind": "Accepted-risk audit", "note": "The controls behind open SoD violations.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Result", "Controls", "What was done"], "rows": [
+        {"k": "h", "c": ["Healthy", "9", "Owner active, evidence logged monthly, expiry in the future"]},
+        {"k": "x", "c": ["Executor changed roles", "2", "Evidence missing over 60 days; reassigned in GRC with a retrospective note"]},
+        {"k": "z", "c": ["Zombie", "1", "Expired eight months ago, still flagged mitigated. Laura removed one side of the conflict"]},
+        {"k": "checks", "c": ["Freshness checks", "Automated", "Is the owner active? Is the evidence on time? Is the expiry in the future?"], "fixed": true}]}},
+    "walk": {"title": "Audit walkthrough", "kind": "Three processes, end to end", "note": "Rehearsal, not concealment.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Process", "What the auditors did"], "rows": [
+        {"k": "w1", "c": ["ARM request lifecycle", "Traced one real request from the HR trigger to the provisioning log"]},
+        {"k": "w2", "c": ["EAM drill", "Their analyst requested a firefighter ID in QAS and watched the four legs close. Jordan gave the demo"]},
+        {"k": "w3", "c": ["Change management", "Transport board log, plus one sampled transport's full evidence chain"]},
+        {"k": "gap", "c": ["Gap found", "A request approved with the comment \"ok\". Form fixed: the comment is now mandatory text. Recorded as a management action"]}]}},
+    "debrief": {"title": "Debrief: one praise, one correction", "kind": "After Jordan's first audit demo", "note": "Short, specific, and given the same day.",
+      "sample": "Both entries are from the story.",
+      "table": {"cols": ["Part", "What was said"], "rows": [
+        {"k": "p", "c": ["Praise", "Calm sequence narration"]},
+        {"k": "c", "c": ["Correction", "He almost skipped stating the log-review deadline aloud. In audits, say the control's name, owner and frequency unprompted"]}]}},
+    "finding": {"title": "Finding response", "kind": "Draft finding number one", "note": "Own the fact. Do not argue the tone.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Step", "This finding"], "rows": [
+        {"k": "f1", "c": ["1. Acknowledge the fact, no adjectives", "Three late EAM log reviews on one controller's shifts: 30 to 40 hours against a 24-hour target"]},
+        {"k": "f2", "c": ["2. Evidence the absence of harm", "No out-of-scope actions found. A timeliness lapse, not an integrity one"]},
+        {"k": "f3", "c": ["3. Remediate with automation", "Controller rota, a backup reviewer, and a 24-hour aging alert that pages the on-call"]},
+        {"k": "f4", "c": ["4. Propose the closure test", "Re-review in 60 days: zero late reviews"]},
+        {"k": "f5", "c": ["Outcome", "Marcus accepted the remediation. The draft never became final"]}]}},
+    "verify": {"title": "Remediation, verified", "kind": "Done means the test passes", "note": "A fix is not finished when it ships.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Check", "Result"], "rows": [
+        {"k": "v1", "c": ["Timeliness report re-run", "The three late reviews would now page at hour 25"]},
+        {"k": "v2", "c": ["Simulated late review in QAS", "The page fired"]},
+        {"k": "v3", "c": ["Evidence", "Filed"]},
+        {"k": "v4", "c": ["Closure test", "Scheduled for about Day 95. In the ledger. Owner: Adrian"]},
+        {"k": "fav", "c": ["Two quick favors that would break the freeze", "Declined politely, in writing, with the post-freeze date offered"]}]}},
+    "notebook5": {"title": "Sunday notebook, week five", "kind": "Weekly review", "note": "The same five questions every week.",
+      "sample": "Answers are from the story, which records two of the five questions this week.",
+      "table": {"cols": ["Question", "This week"], "rows": [
+        {"k": "q1", "c": ["What did I learn?", "Evidence machine running; walkthrough passed; finding number one closing; minutes culture installed"]},
+        {"k": "q5", "c": ["Next week's one big thing", "Quarter-close, plus a P1 drill with the client's incident manager: a full simulated plant-down"]}]}}
+  },
+  "week": {
+    "n": 5,
+    "part": "Part Two: Running the Machine (Days 31 to 60)",
+    "title": "Audit Season Opens",
+    "summary": "Internal audit arrives, and this year it tests the leadership layer. Adrian installs minutes, builds an evidence machine, rehearses the walkthrough and handles the first finding properly.",
+    "meet": ["adrian", "sam", "marcus", "dan", "laura", "jordan"],
+    "days": [
+      {"n": 31, "dow": "Monday", "title": "Marcus Hale Sits Down", "ready": true},
+      {"n": 32, "dow": "Tuesday", "title": "Evidence Pulls, Industrialized", "ready": true},
+      {"n": 33, "dow": "Wednesday", "title": "Mitigating Controls: The Living-Dead Audit", "ready": true},
+      {"n": 34, "dow": "Thursday", "title": "The Walkthrough, Rehearsed", "ready": true},
+      {"n": 35, "dow": "Friday", "title": "Finding #1, Handled Properly", "ready": true},
+      {"n": 36, "dow": "Saturday", "title": "Remediation, Verified", "ready": true},
+      {"n": 37, "dow": "Sunday", "title": "Week Five Review", "ready": true}
+    ],
+    "intro": {"id": "w5-intro", "title": "Week 5 overview", "scenes": [
+      {"title": "What this week is for", "lines": [
+        {"who": "adrian", "text": "Week five, Sam, and Part Two begins: running the machine. Audit season opens."},
+        {"who": "adrian", "text": "Internal audit arrives on Monday. This time they are not testing our tickets. They are testing how I run the place."},
+        {"who": "sam", "text": "How do you prepare for that?"},
+        {"who": "adrian", "text": "You build an evidence machine, you rehearse the [[walkthrough|walkthrough]], and when a finding comes, you own it fast. You will watch all three."},
+        {"who": "adrian", "text": "The aim is simple: to bore the auditors."}
+      ]}]},
+    "day31": {"id": "w5-d31", "title": "Day 31, Monday: Marcus Hale Sits Down", "scenes": [
+      {"title": "A new target", "lines": [
+        {"who": "adrian", "text": "Internal audit kickoff. Marcus's opening line deserves preservation."},
+        {"who": "marcus", "to": "Adrian", "text": "I already know you're good at access control. Dan's team taught me that last year. What I don't know yet is whether the leadership layer holds."},
+        {"who": "adrian", "text": "Audit has upgraded its target, from our tickets to my operating system.", "doc": "auditask"},
+        {"who": "adrian", "text": "Quality sampling: they want my rubric and my sampling logs. [[Governance cadence|cadence]]: standup minutes, transport board records. And [[evidence freshness|freshness]].", "doc": "auditask", "hl": "q1,q2,q3"}
+      ]},
+      {"title": "The one thing I didn't have", "lines": [
+        {"who": "adrian", "text": "I gave him everything except one thing I didn't have: [[minutes|minutes]].", "doc": "auditask", "hl": "q2"},
+        {"who": "sam", "text": "You had no minutes at all?"},
+        {"who": "adrian", "text": "We ran governance on discipline and habit, not records. So this week installs minutes.", "doc": "minutes"},
+        {"who": "adrian", "text": "Three-line standup minutes: decisions, owners, dates. A one-page transport board log. And weekly review entries.", "doc": "minutes", "hl": "m1,m2,m3"},
+        {"who": "adrian", "text": "Not bureaucracy. Breadcrumbs. Auditors follow breadcrumbs to conclusions. Without them they follow impressions, and impressions are worse."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Auditors audit the management system, not just the tech. When governance is verbal, it doesn't exist."},
+        {"who": "coach", "text": "Install lightweight records, decisions, owners and dates, the week audit season starts, and you'll spend fieldwork proving facts instead of reconstructing memories."}
+      ]}],
+      "check": {"q": "What was the one thing Adrian could not give the auditor?", "options": ["Minutes: the written record of his meetings.", "The ticket quality rubric.", "The KPI tree."], "answer": 0, "why": "Governance had run on habit. When it is only verbal, an auditor cannot see it."}
+    },
+    "day32": {"id": "w5-d32", "title": "Day 32, Tuesday: Evidence Pulls, Industrialized", "scenes": [
+      {"title": "Ten categories", "lines": [
+        {"who": "adrian", "text": "Ten evidence categories for SOX fieldwork. Today we industrialized them.", "doc": "evmachine"},
+        {"who": "adrian", "text": "Each category got an export routine, a [[report variant|report-variant]] or a query. A named owner. A refresh cadence. And a [[manifest|manifest]] template.", "doc": "evmachine", "hl": "e1,e2,e3,e4"},
+        {"who": "dan", "to": "Adrian", "text": "We had most of the reports already. Two were missing.", "doc": "evmachine", "hl": "miss"},
+        {"who": "adrian", "text": "Mitigating-control effectiveness, with evidence-age flags. And firefighter log review timeliness. Both were built today, as scheduled jobs with auto-email.", "doc": "evmachine", "hl": "b1,b2"},
+        {"who": "adrian", "text": "Cost: one day of engineering. Value: fieldwork week becomes a file-copy exercise instead of a fire drill.", "doc": "evmachine", "hl": "cost"},
+        {"who": "adrian", "text": "Which was exactly the sentence I used in the kickoff email to Marcus."},
+        {"who": "adrian", "to": "Marcus, by email", "text": "We intend to bore you."}
+      ]},
+      {"title": "The real prize", "lines": [
+        {"who": "adrian", "text": "The side effect is the real prize. Reports that exist monthly stop being audit artifacts and become management tools."},
+        {"who": "adrian", "text": "The control-effectiveness report now lands in my inbox monthly too. Mitigations with stale evidence get chased at forty-five days, instead of discovered at audit.", "doc": "evmachine", "hl": "b1"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Never build evidence for auditors alone. Build the report for yourself first, then hand the auditor the same artifact."},
+        {"who": "coach", "text": "Dual-purpose evidence is honest evidence, and audit season becomes an export, not an event."}
+      ]}],
+      "check": {"q": "Who should an evidence report be built for first?", "options": ["Yourself, as a management tool. The auditor then gets the same report.", "The auditor only.", "The client's CIO."], "answer": 0, "why": "Dual-purpose evidence is honest evidence."}
+    },
+    "day33": {"id": "w5-d33", "title": "Day 33, Wednesday: Mitigating Controls, the Living-Dead Audit", "scenes": [
+      {"title": "Twelve controls", "lines": [
+        {"who": "adrian", "text": "I sampled twelve [[mitigating controls|mitigation]] behind open SoD violations. The [[accepted risks|accepted-risk]].", "doc": "mitsample"},
+        {"who": "adrian", "text": "Nine healthy: owner active, evidence logged monthly, expiry dates in the future.", "doc": "mitsample", "hl": "h"},
+        {"who": "adrian", "text": "Two had [[executors|control-executor]] who'd changed roles. Evidence missing for more than sixty days. Reassigned today in GRC, with a documented retrospective note.", "doc": "mitsample", "hl": "x"},
+        {"who": "adrian", "text": "And one was a zombie. The control expired eight months ago, and the violation was still flagged as mitigated.", "doc": "mitsample", "hl": "z"},
+        {"who": "sam", "text": "How does nobody notice for eight months?"},
+        {"who": "adrian", "text": "Because the expiry report didn't exist until Day 32's automation."},
+        {"who": "adrian", "text": "Fixed. I re-presented the violation to Laura for a real decision.", "doc": "mitsample", "hl": "z"},
+        {"who": "laura", "to": "Adrian", "text": "Remove one side of the conflict. Today.", "doc": "mitsample", "hl": "z"},
+        {"who": "adrian", "text": "She [[remediated|remediate]] it on the spot. A better control than the paper one."}
+      ]},
+      {"title": "The zombie is the lesson", "lines": [
+        {"who": "adrian", "text": "Mitigations die quietly, and their death is invisible without an expiry-aging report."},
+        {"who": "adrian", "text": "Any accepted-risk program without an automated freshness check is a compost heap.", "doc": "mitsample", "hl": "checks"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Every accepted risk in your portfolio needs an automated freshness monitor. Is the owner active? Is the evidence on time? Is the expiry in the future?"},
+        {"who": "coach", "text": "Accepted risk without monitoring is a deferred audit finding."},
+        {"who": "coach", "text": "Sample quarterly, even with automation. Automation tells you what's stale. Sampling tells you what's fake."}
+      ]}],
+      "check": {"q": "What was the zombie control?", "options": ["A mitigation that expired eight months earlier while the violation still showed as mitigated.", "A control nobody had ever written down.", "A control whose owner was on holiday."], "answer": 0, "why": "Mitigations die quietly. Without an expiry report, nobody sees it happen."}
+    },
+    "day34": {"id": "w5-d34", "title": "Day 34, Thursday: The Walkthrough, Rehearsed", "scenes": [
+      {"title": "End to end", "lines": [
+        {"who": "adrian", "text": "Marcus's team walked our processes end to end.", "doc": "walk"},
+        {"who": "adrian", "text": "The ARM request lifecycle: they traced one real request, from the HR trigger to the provisioning log.", "doc": "walk", "hl": "w1"},
+        {"who": "adrian", "text": "The EAM drill: their analyst requested a firefighter ID in [[QAS|qas]], and watched the four legs close.", "doc": "walk", "hl": "w2"},
+        {"who": "adrian", "text": "And change management: the transport board log, plus one sampled transport's full evidence chain.", "doc": "walk", "hl": "w3"},
+        {"who": "marcus", "to": "Adrian", "text": "One gap. A request approved with a comment that says only: ok.", "doc": "walk", "hl": "gap"},
+        {"who": "adrian", "text": "Approval without substance. We fixed the form before they wrote it up: the comment becomes mandatory text.", "doc": "walk", "hl": "gap"},
+        {"who": "adrian", "text": "Self-identified findings get recorded as a [[management action|management-action]], a softer category than an audit finding. That's the game, played fairly: find it first, fix it fast, document honestly.", "doc": "walk", "hl": "gap"}
+      ]},
+      {"title": "Jordan's first audit", "lines": [
+        {"who": "adrian", "text": "Jordan demoed the EAM drill. His first audit-facing moment. He was nervous, then excellent.", "doc": "debrief"},
+        {"who": "adrian", "text": "I debriefed him with the one-praise, one-correction rule.", "doc": "debrief"},
+        {"who": "adrian", "to": "Jordan", "text": "The praise: your sequence narration was calm.", "doc": "debrief", "hl": "p"},
+        {"who": "adrian", "to": "Jordan", "text": "The correction: you almost skipped stating the log-review deadline out loud. In audits, say the control's name, owner and frequency, unprompted.", "doc": "debrief", "hl": "c"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Walkthrough prep is rehearsal, not concealment. Run your own auditor through the process first, fix what surfaces, and log the fixes as management actions."},
+        {"who": "coach", "text": "And always let a junior demo. Audits are career stages disguised as inspections."}
+      ]}],
+      "check": {"q": "In an audit, what should you state about a control without being asked?", "options": ["Its name, its owner and its frequency.", "How long you have worked on it.", "Which auditor reviewed it last year."], "answer": 0, "why": "Say the control's name, owner and frequency unprompted."}
+    },
+    "day35": {"id": "w5-d35", "title": "Day 35, Friday: Finding Number One, Handled Properly", "scenes": [
+      {"title": "The finding", "lines": [
+        {"who": "adrian", "text": "The first formal [[draft finding|draft-finding]].", "doc": "finding"},
+        {"who": "marcus", "to": "Adrian", "text": "EAM log reviews for one controller's shifts. Three were late: thirty to forty hours, against a target of twenty-four.", "doc": "finding", "hl": "f1"},
+        {"who": "adrian", "text": "No out-of-scope actions found. A timeliness lapse, not an integrity one.", "doc": "finding", "hl": "f2"},
+        {"who": "adrian", "text": "My response protocol, which I'm teaching you directly, Sam. Acknowledge factually, with no adjectives. Evidence the absence of harm.", "doc": "finding", "hl": "f1,f2"},
+        {"who": "adrian", "text": "Remediate: a controller rota, a backup reviewer, and an automated twenty-four-hour aging alert that now pages the on-call.", "doc": "finding", "hl": "f3"},
+        {"who": "adrian", "text": "And propose the finding's own [[closure test|closure-test]]: re-review in sixty days, zero late reviews.", "doc": "finding", "hl": "f4"}
+      ]},
+      {"title": "The trap", "lines": [
+        {"who": "adrian", "text": "Marcus accepted the remediation as the finding's resolution path. The draft never became final.", "doc": "finding", "hl": "f5"},
+        {"who": "sam", "text": "Did you push back on the wording at all?"},
+        {"who": "adrian", "text": "No. That is the trap: arguing the finding's tone instead of owning its fact. Auditors respect speed and specificity. They punish spin."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "The finding-response formula: own the fact, with no adjectives. Evidence the blast radius. Remediate with automation, not promises. And propose the closure test yourself."},
+        {"who": "coach", "text": "You'd rather the auditor's next visit verify your fix than hunt for what you hid."}
+      ]}],
+      "check": {"q": "What is the first step when an auditor raises a finding?", "options": ["Own the fact, plainly, with no adjectives.", "Argue about the wording.", "Explain who was to blame."], "answer": 0, "why": "Auditors respect speed and specificity. They punish spin."}
+    },
+    "day36": {"id": "w5-d36", "title": "Day 36, Saturday: Remediation, Verified", "scenes": [
+      {"title": "Done means the test passes", "lines": [
+        {"who": "adrian", "text": "Remediation isn't done when the fix ships. It's done when the verification passes.", "doc": "verify"},
+        {"who": "adrian", "text": "Today's re-run of the timeliness report: the three late reviews would now page at hour twenty-five.", "doc": "verify", "hl": "v1"},
+        {"who": "adrian", "text": "We simulated a late review, a trainer-style drill in QAS, and the page fired. Evidence filed.", "doc": "verify", "hl": "v2,v3"},
+        {"who": "adrian", "text": "The closure test is scheduled for around Day 95. That is outside this journal, Sam. It's in the ledger. Owner: me.", "doc": "verify", "hl": "v4"}
+      ]},
+      {"title": "The small asks", "lines": [
+        {"who": "adrian", "text": "Also today: I declined two quick favors from project teams that would have broken the freeze.", "doc": "verify", "hl": "fav"},
+        {"who": "adrian", "text": "Politely, in writing, with the post-freeze date offered.", "doc": "verify", "hl": "fav"},
+        {"who": "adrian", "text": "Freeze integrity is maintained on the small asks, not the big ones."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Define done for every remediation as a passing verification test, scheduled and owned."},
+        {"who": "coach", "text": "Fixes without closure tests reopen at the next audit like unpaid bills."}
+      ]}],
+      "check": {"q": "When is a remediation done?", "options": ["When a verification test passes.", "When the fix is shipped.", "When the auditor stops asking."], "answer": 0, "why": "A shipped fix is a claim. A passing test is proof."}
+    },
+    "day37": {"id": "w5-d37", "title": "Day 37, Sunday: Week Five Review", "scenes": [
+      {"title": "An industrial process", "lines": [
+        {"who": "adrian", "text": "Audit season is now an industrial process.", "doc": "notebook5"},
+        {"who": "adrian", "text": "The evidence machine is running, the walkthrough is passed, finding number one is closing, and the minutes culture is installed.", "doc": "notebook5", "hl": "q1"},
+        {"who": "sam", "text": "And next week's one big thing?"},
+        {"who": "adrian", "text": "[[Quarter-close|quarter-close]], plus the P1 drill Priya wants us to run with the client's [[incident manager|incident-manager]].", "doc": "notebook5", "hl": "q5"},
+        {"who": "adrian", "text": "A full simulated [[plant-down|plant-down]]. My first time commanding a [[bridge|bridge-channel]] in this account.", "doc": "notebook5", "hl": "q5"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "After five weeks, audit should feel like logistics."},
+        {"who": "coach", "text": "If it feels like drama, the evidence machine isn't built yet. Go back to Day 32."}
+      ]}],
+      "check": {"q": "After five weeks, what should audit feel like?", "options": ["Logistics.", "Drama.", "A surprise."], "answer": 0, "why": "If it feels like drama, the evidence machine is not built yet."}
+    }
+  }
+}

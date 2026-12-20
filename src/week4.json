@@ -1,0 +1,332 @@
+{
+  "cast": {
+    "marcus": {"name": "Marcus Hale", "role": "Internal Audit", "org": "Meridian Global Foods", "voice": "en_GB-northern_english_male-medium", "hue": 30},
+    "grace": {"name": "Grace Liu", "role": "GRC consultant, candidate for the senior seat", "org": "Candidate", "voice": "en_GB-alba-medium", "hue": 160}
+  },
+  "glossary": {
+    "change-order": {"term": "Change order", "def": "A written, agreed addition to the contract for work that was outside the original scope."},
+    "pass-through": {"term": "Pass-through costs", "def": "Costs the provider pays and charges on to the client without a markup."},
+    "utilization": {"term": "Utilization", "def": "The share of a consultant's time spent on billable work."},
+    "bench-time": {"term": "Bench time", "def": "Time a consultant is not on billable work. It can be waste, or an investment such as training."},
+    "scope-creep": {"term": "Scope creep", "def": "Extra work that slips in bit by bit without being agreed or paid for."},
+    "sox": {"term": "SOX", "def": "The Sarbanes-Oxley Act: the U.S. law requiring companies to prove that the controls over their financial reporting work."},
+    "fieldwork": {"term": "Fieldwork", "def": "The weeks when auditors are on site, or online, testing controls and asking for evidence."},
+    "change-sample": {"term": "Change sample", "def": "A selection of changes an auditor picks to test whether each was approved, tested and documented."},
+    "collision": {"term": "Schedule collision", "def": "Two heavy pieces of work landing in the same period and competing for the same people."},
+    "risk-register": {"term": "Risk register", "def": "The list of things that could go wrong, each with an owner, a mitigation and a review date."},
+    "attrition": {"term": "Attrition", "def": "People leaving the team."},
+    "trigger-signal": {"term": "Trigger signal", "def": "A named event that means a risk is turning real and must be escalated now."},
+    "scenario-exercise": {"term": "Scenario exercise", "def": "An interview question that asks the candidate to walk through a realistic situation step by step."},
+    "values-screen": {"term": "Values screen", "def": "The part of an interview that tests how a person behaves, not what they know."},
+    "growth-plan": {"term": "Growth plan", "def": "The agreed steps for developing a person towards their next level."},
+    "uat": {"term": "UAT", "def": "User Acceptance Testing: the business confirms a change works before it goes to production."},
+    "emergency-path": {"term": "Emergency path", "def": "The agreed, fast route for a change that cannot wait for the freeze to end."},
+    "change-manager": {"term": "Change manager", "def": "The person who approves changes going into production."},
+    "dry-run": {"term": "Dry run", "def": "A practice run of a procedure using a made-up case, to prove it works before it is needed."},
+    "bridge-channel": {"term": "Bridge channel", "def": "The chat channel or call where people gather to work on a live incident."},
+    "release-notes": {"term": "Release notes", "def": "The vendor's document describing what changes in a new version."},
+    "support-package": {"term": "Support package", "def": "A bundle of SAP fixes and updates applied to a system."},
+    "steady-state": {"term": "Steady-state", "def": "Running normally and predictably, without special effort."},
+    "iag": {"term": "IAG", "def": "SAP Cloud Identity Access Governance: SAP's cloud product for access requests, risk analysis and access reviews."},
+    "btp": {"term": "BTP", "def": "SAP Business Technology Platform: SAP's cloud platform, where newer apps and services run."},
+    "steering": {"term": "IT steering", "def": "The senior committee that decides IT priorities and spending. Here it is chaired by the CIO."},
+    "plant-controller": {"term": "Plant controller", "def": "The finance lead at a plant. In emergency access, controllers approve and review firefighter use."},
+    "forward-proof": {"term": "Forward-proof", "def": "Written so that someone who was not in the meeting can still understand it when it is forwarded."},
+    "handover-ledger": {"term": "Handover ledger", "def": "A running record of every decision, recurring meeting and stakeholder preference, kept so a successor can take over."}
+  },
+  "docs": {
+    "scope": {"title": "Commercial checkpoint", "kind": "Quarterly invoicing review", "note": "Contract scope compared with the work actually delivered.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Item", "Finding", "Decision"], "rows": [
+        {"k": "scope", "c": ["Contract scope against actual work", "Three small out-of-scope items", "Change order agreed with Laura"]},
+        {"k": "pass", "c": ["Pass-through costs", "On-call premiums and cert costs", "Reviewed"]},
+        {"k": "util", "c": ["Utilization", "Healthy. Sofia's bench time is investment: she is building Fiori backup coverage", "Reviewed"]},
+        {"k": "rule", "c": ["For every difference", "Bill it, absorb it, or raise a change order", "Decided consciously, in writing"], "fixed": true}]}},
+    "evcal": {"title": "Audit evidence calendar", "kind": "Worked backwards from fieldwork", "note": "Then checked for collisions against the operational calendar.",
+      "sample": "All entries are from the story. A dash means the story gives no status.",
+      "table": {"cols": ["Evidence", "When", "Status"], "rows": [
+        {"k": "field", "c": ["External SOX fieldwork", "Week 12", "Collides with the access review peak"]},
+        {"k": "eam", "c": ["EAM quarterly report", "Due week 8", "Done on Day 10"]},
+        {"k": "mit", "c": ["Mitigating-control effectiveness report", "Monthly", "Automated"]},
+        {"k": "uar", "c": ["Access review (UAR) results", "Week 13", "-"]},
+        {"k": "chg", "c": ["Change samples", "10 transports a month", "Pre-tagged by the transport board"]},
+        {"k": "shift", "c": ["Evidence pulls", "Moved to week 10", "Pre-shifted to avoid the collision"]}]}},
+    "riskreg": {"title": "Delivery risk register", "kind": "The workstream's own risks, top five", "note": "Not the client's business risks. These are risks to the service we promised.",
+      "sample": "Risks and mitigations are from the story, which gives one trigger example. A dash means none is given.",
+      "table": {"cols": ["Risk", "Mitigation", "Trigger signal"], "rows": [
+        {"k": "r1", "c": ["1. Sofia single-point dependency", "Chloe's shadowing, in flight", "A resignation rumor: trigger fires the same day"]},
+        {"k": "r2", "c": ["2. Offshore attrition in a hot market", "Arjun's growth path, Pune engagement, documented runbooks", "-"]},
+        {"k": "r3", "c": ["3. Project-team transports bypassing gates", "Transport board plus Monday pre-review", "-"]},
+        {"k": "r4", "c": ["4. Recert peak load", "Capacity model from Day 11 plus a surge rota", "-"]},
+        {"k": "r5", "c": ["5. Audit evidence gaps in mitigating controls", "Monthly effectiveness automation", "-"]},
+        {"k": "fields", "c": ["Every risk carries", "Owner, probability, impact, mitigation", "Trigger signal and review date"], "fixed": true}]}},
+    "loop": {"title": "Interview loop for a senior seat", "kind": "Three stages, three owners", "note": "Split the loop so each bar has a clear owner.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Stage", "Who owns the bar", "What it tests"], "rows": [
+        {"k": "i1", "c": ["Technical deep-dive", "Dan", "The technical bar; verifies claimed strengths"]},
+        {"k": "i2", "c": ["Scenario exercise", "Adrian", "Judgment: a P1 where the fix breaks SoD. What is your sequence?"]},
+        {"k": "i3", "c": ["Values screen", "Both", "How the candidate talks about a former employer's mistakes"]},
+        {"k": "offer", "c": ["Offer made", "Grace Liu, GRC consultant", "Strong on EAM governance, weak on Fiori, honest about both"]},
+        {"k": "obs", "c": ["Observer", "Jordan", "Part of his growth plan"]}]}},
+    "freeze": {"title": "Freeze week plan", "kind": "Run like a product launch", "note": "Month-end close starts Monday. No changes to production unless it is an emergency.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Part", "This freeze"], "rows": [
+        {"k": "f1", "c": ["1. Comms, sent today", "What freezes, what qualifies as an emergency, who approves, expected queue behavior"]},
+        {"k": "f2", "c": ["2. Staged backlog", "14 changes queued, user-tested and transport-ready for day one after the freeze"]},
+        {"k": "f3", "c": ["3. Emergency path, drilled", "Tom approves as change manager; Priya is command approver; 15-minute dry run on a fake P2"]},
+        {"k": "goal", "c": ["Goal", "The plants do not notice the freeze"], "fixed": true}]}},
+    "autonomy": {"title": "What runs without the lead", "kind": "Month-one milestone", "note": "Measure month one by autonomy achieved, not tasks completed.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Item", "Status"], "rows": [
+        {"k": "a1", "c": ["Daily standups", "Run without Adrian"]},
+        {"k": "a2", "c": ["Transport review board", "Runs without Adrian"]},
+        {"k": "a3", "c": ["Ticket quality rubric", "Runs without Adrian"]},
+        {"k": "def", "c": ["Deferred list", "One item left: the automation backlog, with an owner and a date"]},
+        {"k": "mile", "c": ["Milestone", "A machine that runs at 80% without the lead in the room"]}]}},
+    "deck": {"title": "Month-one service review", "kind": "Thirty minutes, three slides", "note": "Numbers, risks, asks, then one feedback question.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Slide", "Content"], "rows": [
+        {"k": "s1", "c": ["1. Numbers", "All green except two ambers, both moving: reopen rate 3.1% and falling; KB coverage 94% after the sprint"]},
+        {"k": "s2", "c": ["2. Risks", "Delivery risk register, client-relevant rows only. Sofia dependency shown with honest mitigation progress"]},
+        {"k": "s3", "c": ["3. Asks", "Three at most, each specific"]},
+        {"k": "q", "c": ["Closing question", "What would make next month's review fail to be useful to you?"]}]}},
+    "asks": {"title": "Asks and answers", "kind": "Service review, slide three", "note": "Three asks from the provider, one from the client.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Ask", "Answer"], "rows": [
+        {"k": "a1", "c": ["Laura to chair the access review deadline-decision meeting in week 13", "Granted"]},
+        {"k": "a2", "c": ["Approval for the IAG and BTP evaluation memo; Dan drafting, decision by week 10", "Granted"]},
+        {"k": "a3", "c": ["A slot on Ellen's quarterly IT steering for the automation value story", "Granted"]},
+        {"k": "l1", "c": ["Laura's ask: teach the new plant controllers what EAM is", "Week 9's program"]},
+        {"k": "l2", "c": ["Laura's answer to the closing question: tell me about problems I haven't asked about", "Standing agenda item"]}]}},
+    "m1report": {"title": "Month-one report", "kind": "One page, to the engagement manager", "note": "Written for the forwarder one level up, not for the room.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Section", "Content"], "rows": [
+        {"k": "m1", "c": ["Baselines and deltas", "Against the KPI tree"]},
+        {"k": "m2", "c": ["Three structural fixes", "Transport board, quality rubric, RACI"]},
+        {"k": "m3", "c": ["Two commercial moves", "The change order and the open senior seat"]},
+        {"k": "m4", "c": ["People", "One performance plan, named only to the engagement manager"]},
+        {"k": "m5", "c": ["Month-two priorities", "Audit evidence calendar, access review campaign, automation backlog, Sofia's backup verification"]}]}},
+    "ledger": {"title": "Handover ledger", "kind": "Opened on Day 30", "note": "Everything is captured twice: once in the workstream, once here.",
+      "sample": "The three kinds of entry and the rule are from the story. The examples are taken from earlier days.",
+      "table": {"cols": ["What goes in", "Example"], "rows": [
+        {"k": "h1", "c": ["Every decision", "Day 20: standing firefighter access declined; EAM fast lane offered instead"]},
+        {"k": "h2", "c": ["Every recurring meeting", "Standup at 8:30; transport board Tuesday 4 p.m.; Sunday review"]},
+        {"k": "h3", "c": ["Every stakeholder preference", "Laura: problems she has not asked about. Ellen: monthly, numbers only"]},
+        {"k": "rule", "c": ["Never", "Real passwords, anywhere"], "fixed": true}]}}
+  },
+  "week": {
+    "n": 4,
+    "part": "Part One: Taking Ownership (Days 1 to 30)",
+    "title": "Month One: The Report Card",
+    "summary": "The business side of the workstream: money, the audit calendar, the risk register, a hire and a change freeze. The week runs nine days and ends with the service review, the month-one report and the opening of the handover ledger.",
+    "meet": ["adrian", "sam", "priya", "marcus", "grace", "tom", "laura"],
+    "days": [
+      {"n": 22, "dow": "Monday", "title": "Money Morning", "ready": true},
+      {"n": 23, "dow": "Tuesday", "title": "Audit Calendar, Worked Backwards", "ready": true},
+      {"n": 24, "dow": "Wednesday", "title": "The Risk Register, Refreshed", "ready": true},
+      {"n": 25, "dow": "Thursday", "title": "Interviewing for the Pod", "ready": true},
+      {"n": 26, "dow": "Friday", "title": "Freeze Week, Run Like a Product Launch", "ready": true},
+      {"n": 27, "dow": "Saturday", "title": "Quiet", "ready": true},
+      {"n": 28, "dow": "Sunday", "title": "Week Four Review", "ready": true},
+      {"n": 29, "dow": "Monday", "title": "The Month-1 Service Review With Laura", "ready": true},
+      {"n": 30, "dow": "Tuesday", "title": "Month One Report, and the Handover Ledger Opens", "ready": true}
+    ],
+    "intro": {"id": "w4-intro", "title": "Week 4 overview", "scenes": [
+      {"title": "What this week is for", "lines": [
+        {"who": "adrian", "text": "Week four, Sam. Month one gets its report card."},
+        {"who": "adrian", "text": "This week is the business side of a support workstream: money, the audit calendar, the risk register, a hire, and a change freeze."},
+        {"who": "sam", "text": "And the report card itself?"},
+        {"who": "adrian", "text": "Two of them. On Day 29 I present to Laura. On Day 30 I report to Priya, and I open something that is written for you."},
+        {"who": "adrian", "text": "So this week runs nine days, through Day 30. Monday is money."}
+      ]}]},
+    "day22": {"id": "w4-d22", "title": "Day 22, Monday: Money Morning", "scenes": [
+      {"title": "Scope against work", "lines": [
+        {"who": "adrian", "text": "The quarterly invoicing checkpoint with Priya. The first time I owned the commercial side of this workstream.", "doc": "scope"},
+        {"who": "adrian", "text": "We reviewed contract scope against actual work. I spotted three small out-of-scope items.", "doc": "scope", "hl": "scope"},
+        {"who": "priya", "to": "Adrian", "text": "Bill them, absorb them, or raise a [[change order|change-order]]. Decide, and write it down.", "doc": "scope", "hl": "rule"},
+        {"who": "adrian", "text": "Laura agreed to a change order rather than losing them. Goodwill banked.", "doc": "scope", "hl": "scope"},
+        {"who": "adrian", "text": "Then [[pass-through costs|pass-through]]: on-call premiums, and cert costs.", "doc": "scope", "hl": "pass"},
+        {"who": "adrian", "text": "And [[utilization|utilization]]: healthy, with Sofia's [[bench time|bench-time]] flagged as investment, not waste. She's building Fiori backup coverage.", "doc": "scope", "hl": "util"}
+      ]},
+      {"title": "Commercial hygiene", "lines": [
+        {"who": "adrian", "text": "The PM truth: a support workstream lives or dies on commercial hygiene."},
+        {"who": "adrian", "text": "Out-of-scope work silently absorbed becomes [[scope creep|scope-creep]]. Silence about good extra work becomes unpaid work."},
+        {"who": "adrian", "text": "Name it, price it or gift it. Consciously, in writing.", "doc": "scope", "hl": "rule"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Monthly: compare contract scope to delivered work, flag every delta, and decide with your engagement manager: bill, absorb, or change order."},
+        {"who": "coach", "text": "Small change orders, made easy, fund the relationship better than big confrontations made late."}
+      ]}],
+      "check": {"q": "Adrian finds three small pieces of work outside the contract. What happens to them?", "options": ["Laura agrees a change order, in writing.", "The team quietly absorbs them.", "The work stops until the contract is renegotiated."], "answer": 0, "why": "Name it, price it or gift it, but do it consciously and in writing."}
+    },
+    "day23": {"id": "w4-d23", "title": "Day 23, Tuesday: Audit Calendar, Worked Backwards", "scenes": [
+      {"title": "Backwards from fieldwork", "lines": [
+        {"who": "adrian", "text": "Marcus Hale, from internal audit, walked me through the next two quarters."},
+        {"who": "marcus", "to": "Adrian", "text": "External [[SOX|sox]] [[fieldwork|fieldwork]] lands in week twelve.", "doc": "evcal", "hl": "field"},
+        {"who": "adrian", "text": "Exactly when our access review campaign peaks. So we mapped the evidence calendar backwards from that date.", "doc": "evcal", "hl": "field"},
+        {"who": "marcus", "to": "Adrian", "text": "The EAM quarterly report is due in week eight.", "doc": "evcal", "hl": "eam"},
+        {"who": "adrian", "to": "Marcus", "text": "We did it on Day 10.", "doc": "evcal", "hl": "eam"},
+        {"who": "adrian", "text": "The mitigating-control effectiveness report: monthly, and automated now. Access review results: week thirteen.", "doc": "evcal", "hl": "mit,uar"},
+        {"who": "marcus", "to": "Adrian", "text": "And [[change samples|change-sample]]: ten transports a month.", "doc": "evcal", "hl": "chg"},
+        {"who": "adrian", "text": "Pre-tagged by the transport board. The review board I stood up in week two just became audit infrastructure.", "doc": "evcal", "hl": "chg"}
+      ]},
+      {"title": "Collision detection", "lines": [
+        {"who": "adrian", "text": "The PM craft here is schedule [[collision|collision]] detection. Two heavy programs, fieldwork and the campaign, in the same fortnight."},
+        {"who": "sam", "text": "So what do you do about it?"},
+        {"who": "adrian", "text": "Either pre-shift the evidence pulls to week ten, or plan surge help. I pre-shifted.", "doc": "evcal", "hl": "shift"},
+        {"who": "adrian", "text": "Audit season is won in the weeks before it starts. Once fieldwork begins, the only variable left is panic."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Build the audit evidence calendar backwards from fieldwork dates, then collide-check it against your operational calendar."},
+        {"who": "coach", "text": "Every recurring report you automate in normal weeks is a week you don't spend in audit panic."}
+      ]}],
+      "check": {"q": "Audit fieldwork and the access review peak fall in the same fortnight. What does Adrian do?", "options": ["Moves the evidence pulls earlier, to week ten.", "Asks the auditors to come back next quarter.", "Cancels the access review."], "answer": 0, "why": "He pre-shifted the evidence work so the two programs no longer compete."}
+    },
+    "day24": {"id": "w4-d24", "title": "Day 24, Wednesday: The Risk Register, Refreshed", "scenes": [
+      {"title": "Our top five", "lines": [
+        {"who": "adrian", "text": "I rewrote the workstream [[risk register|risk-register]]. Not the client's risk register, that's Laura's. Ours: delivery risks to the service we promised.", "doc": "riskreg"},
+        {"who": "adrian", "text": "The top five this quarter. One: Sofia's single-point dependency. Mitigation in flight: Chloe's shadowing.", "doc": "riskreg", "hl": "r1"},
+        {"who": "adrian", "text": "Two: offshore [[attrition|attrition]] in a hot market. Mitigation: Arjun's growth path, Pune engagement, and documented runbooks.", "doc": "riskreg", "hl": "r2"},
+        {"who": "adrian", "text": "Three: project-team transports bypassing gates. Mitigation: the transport board, plus Monday pre-review.", "doc": "riskreg", "hl": "r3"},
+        {"who": "adrian", "text": "Four: recert peak load. Mitigation: the capacity model from Day 11, plus a surge rota.", "doc": "riskreg", "hl": "r4"},
+        {"who": "adrian", "text": "Five: audit evidence gaps in mitigating controls. Mitigation: the monthly effectiveness automation.", "doc": "riskreg", "hl": "r5"},
+        {"who": "adrian", "text": "Each risk has an owner, a probability, an impact, a mitigation, a [[trigger signal|trigger-signal]], and a review date.", "doc": "riskreg", "hl": "fields"}
+      ]},
+      {"title": "The trigger column", "lines": [
+        {"who": "adrian", "text": "The register is a leadership instrument. It converts anxiety into a list with owners. Priya reviews it monthly. Laura sees the delivery-relevant rows.", "doc": "riskreg"},
+        {"who": "sam", "text": "What makes the trigger column special?"},
+        {"who": "adrian", "text": "It is a named signal that means: escalate now. For example, a rumor that Sofia might resign. That trigger fires the same day.", "doc": "riskreg", "hl": "r1"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Keep two risk registers straight: the client's business risks, and your delivery risks."},
+        {"who": "coach", "text": "Yours needs an owner, a mitigation, a trigger signal, and a review date."},
+        {"who": "coach", "text": "The trigger column is what separates a living register from theater."}
+      ]}],
+      "check": {"q": "What does the trigger column of the risk register hold?", "options": ["A named signal that means escalate now.", "The date the risk was first written down.", "The cost of the risk in dollars."], "answer": 0, "why": "The trigger is what separates a living register from theater."}
+    },
+    "day25": {"id": "w4-d25", "title": "Day 25, Thursday: Interviewing for the Pod", "scenes": [
+      {"title": "The loop", "lines": [
+        {"who": "adrian", "text": "I interviewed three candidates for a senior security seat we opened. It's funded by the change order from Day 22. Note how that loops.", "doc": "loop"},
+        {"who": "adrian", "text": "My interview loop for seniors. One technical deep-dive, with Dan. He owns the technical bar.", "doc": "loop", "hl": "i1"},
+        {"who": "adrian", "text": "One [[scenario exercise|scenario-exercise]], with me.", "doc": "loop", "hl": "i2"},
+        {"who": "adrian", "to": "the candidate", "text": "Walk me through how you'd handle a P1 where the fix breaks SoD. What's your sequence?", "doc": "loop", "hl": "i2"},
+        {"who": "adrian", "text": "And one [[values screen|values-screen]]. How they talk about a former employer's mistakes tells you everything.", "doc": "loop", "hl": "i3"}
+      ]},
+      {"title": "The offer", "lines": [
+        {"who": "adrian", "text": "We made an offer to a GRC consultant named Grace Liu.", "doc": "loop", "hl": "offer"},
+        {"who": "grace", "to": "Adrian and Dan", "text": "I'm strong on EAM governance. I'm weak on Fiori. I'd rather you knew both now.", "doc": "loop", "hl": "offer"},
+        {"who": "adrian", "text": "Honesty about gaps beats claimed omniscience every time. Gaps can be trained. Bluffs become incidents."},
+        {"who": "adrian", "text": "Also: Jordan sat in on the interviews as an observer, part of his [[growth plan|growth-plan]]. Teaching juniors to interview teaches them the bar.", "doc": "loop", "hl": "obs"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "For specialist hires, split the loop: the technical bar owned by your lead consultant, the judgment bar owned by you, and the values bar by both."},
+        {"who": "coach", "text": "Hire for honesty about gaps, and verify claimed strengths with the deep-dive."},
+        {"who": "coach", "text": "And always have a junior observing. Interviews are the cheapest training there is."}
+      ]}],
+      "check": {"q": "Who owns the technical bar in Adrian's interview loop?", "options": ["Dan, the lead consultant.", "Adrian himself.", "The client's HR team."], "answer": 0, "why": "The lead consultant owns the technical bar; the delivery lead owns judgment."}
+    },
+    "day26": {"id": "w4-d26", "title": "Day 26, Friday: Freeze Week, Run Like a Product Launch", "scenes": [
+      {"title": "Three parts", "lines": [
+        {"who": "adrian", "text": "Month-end close starts Monday, and the [[change freeze|change-freeze]] commences. I ran freeze week like a product launch.", "doc": "freeze"},
+        {"who": "adrian", "text": "Comms out today: what freezes, what qualifies as an emergency, who approves, and expected queue behavior.", "doc": "freeze", "hl": "f1"},
+        {"who": "adrian", "text": "The pre-approved backlog is staged for day one after the freeze. Fourteen changes queued, [[UAT|uat]] done, transport-ready. That is the ready-on-day-one metric.", "doc": "freeze", "hl": "f2"},
+        {"who": "adrian", "text": "And the [[emergency path|emergency-path]] drill, run with Tom.", "doc": "freeze", "hl": "f3"},
+        {"who": "tom", "to": "Adrian", "text": "I approve as [[change manager|change-manager]]. Priya is command approver.", "doc": "freeze", "hl": "f3"},
+        {"who": "adrian", "text": "A fifteen-minute [[dry run|dry-run]], on a fake P2.", "doc": "freeze", "hl": "f3"}
+      ]},
+      {"title": "Nobody notices", "lines": [
+        {"who": "adrian", "text": "The plants don't know any of this is happening. That's the goal.", "doc": "freeze", "hl": "goal"},
+        {"who": "adrian", "text": "Freeze management done well is a customer experience program for month-end. Nothing changes unless the world is ending. And when the world ends, the machine responds in minutes."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Freeze equals comms, plus a staged backlog, plus a drilled emergency path."},
+        {"who": "coach", "text": "Communicate early, pre-stage everything you can, and dry-run the exception path before you need it."},
+        {"who": "coach", "text": "If the business notices the freeze, you ran it badly."}
+      ]}],
+      "check": {"q": "What are the three parts of a well-run freeze?", "options": ["Comms, a staged backlog, and a drilled emergency path.", "A longer freeze, fewer approvers and no exceptions.", "Extra staff, overtime and daily status calls."], "answer": 0, "why": "Communicate early, pre-stage what you can, and rehearse the exception before you need it."}
+    },
+    "day27": {"id": "w4-d27", "title": "Day 27, Saturday: Quiet", "scenes": [
+      {"title": "Not touching the queue", "lines": [
+        {"who": "adrian", "text": "Freeze-weekend on-call belongs to the team, not me."},
+        {"who": "adrian", "text": "I checked the [[bridge channel|bridge-channel]] once, at noon. Silence. Correct."},
+        {"who": "adrian", "text": "I spent an hour reading SAP's [[release notes|release-notes]] for our next [[support package|support-package]]. Leaders should know what's coming before it breaks things."},
+        {"who": "adrian", "text": "And I did not touch the queue."},
+        {"who": "sam", "text": "Not even a look?"},
+        {"who": "adrian", "text": "Modeling the boundary is part of the job. If I work Saturdays, the team learns that Saturdays are worked."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "In support cultures, the leader's behavior is the on-call policy."},
+        {"who": "coach", "text": "If you peek at the queue on your day off, you've just told seven people to do the same."},
+        {"who": "coach", "text": "Delegate, verify once, log off."}
+      ]}],
+      "check": {"q": "What did Adrian do about the queue on his Saturday off?", "options": ["He checked the bridge channel once, then left the queue alone.", "He worked the queue quietly so the team could rest.", "He rang each on-call engineer every hour."], "answer": 0, "why": "Delegate, verify once, log off. The leader's behavior is the on-call policy."}
+    },
+    "day28": {"id": "w4-d28", "title": "Day 28, Sunday: Week Four Review", "scenes": [
+      {"title": "What runs without me", "lines": [
+        {"who": "adrian", "text": "Month one closes tomorrow. The deferred list has one item left, the automation backlog, and it has an owner and a date.", "doc": "autonomy", "hl": "def"},
+        {"who": "adrian", "text": "The one big thing for the final days of month one is the service review. Everything else is [[steady-state|steady-state]] now.", "doc": "autonomy"},
+        {"who": "adrian", "text": "Standups run without me. The transport board runs without me. The rubric runs without me.", "doc": "autonomy", "hl": "a1,a2,a3"},
+        {"who": "sam", "text": "So what is the milestone of month one?"},
+        {"who": "adrian", "text": "Not any single fix. A machine that runs at eighty percent without me in the room.", "doc": "autonomy", "hl": "mile"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Measure month one by autonomy achieved, not tasks completed."},
+        {"who": "coach", "text": "Each recurring meeting that runs well without you is a unit of leadership capacity you've freed for month two's problems."}
+      ]}],
+      "check": {"q": "How does Adrian measure month one?", "options": ["By how much runs well without him in the room.", "By the number of tickets he closed himself.", "By the hours he worked."], "answer": 0, "why": "Autonomy achieved, not tasks completed."}
+    },
+    "day29": {"id": "w4-d29", "title": "Day 29, Monday: The Month-1 Service Review With Laura", "scenes": [
+      {"title": "Three slides", "lines": [
+        {"who": "adrian", "text": "The month-one service review with Laura. Thirty minutes, three slides: numbers, risks, asks.", "doc": "deck"},
+        {"who": "adrian", "to": "Laura", "text": "Numbers. All green, except two ambers, both moving. Reopen rate is 3.1% and falling. KB coverage is ninety-four percent after the sprint.", "doc": "deck", "hl": "s1"},
+        {"who": "adrian", "to": "Laura", "text": "Risks. My delivery risk register, the client-relevant rows only. The Sofia dependency is there, with our mitigation progress shown honestly.", "doc": "deck", "hl": "s2"}
+      ]},
+      {"title": "Three asks, and one back", "lines": [
+        {"who": "adrian", "to": "Laura", "text": "Three asks. First: that you chair the access review deadline-decision meeting in week thirteen. You own suspensions by policy, and I'm asking you to be visibly present for it.", "doc": "asks", "hl": "a1"},
+        {"who": "adrian", "to": "Laura", "text": "Second: approval for the [[IAG|iag]] and [[BTP|btp]] evaluation memo. Dan is drafting it, and we need a decision by week ten.", "doc": "asks", "hl": "a2"},
+        {"who": "adrian", "to": "Laura", "text": "Third: a slot on Ellen's quarterly [[IT steering|steering]], to present the automation value story.", "doc": "asks", "hl": "a3"},
+        {"who": "adrian", "text": "Laura granted all three, and added one of her own.", "doc": "asks", "hl": "a1,a2,a3"},
+        {"who": "laura", "to": "Adrian", "text": "Teach my new [[plant controllers|plant-controller]] what EAM is. They fear the firefighter, and either over-use it or hide it.", "doc": "asks", "hl": "l1"},
+        {"who": "adrian", "text": "Training the business on controls. That's week nine's program.", "doc": "asks", "hl": "l1"}
+      ]},
+      {"title": "The closing question", "lines": [
+        {"who": "adrian", "text": "The review closed with the sentence I now write at the top of every deck.", "doc": "deck", "hl": "q"},
+        {"who": "adrian", "to": "Laura", "text": "What would make next month's review fail to be useful to you?", "doc": "deck", "hl": "q"},
+        {"who": "laura", "to": "Adrian", "text": "Tell me about problems I haven't asked about.", "doc": "asks", "hl": "l2"},
+        {"who": "adrian", "text": "Done. A standing agenda item.", "doc": "asks", "hl": "l2"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "The monthly service review skeleton: numbers from the tree. Risks from the register, client rows only. Asks, three at most, and specific. And one feedback question."},
+        {"who": "coach", "text": "End every recurring review by asking how to make the next one more useful. It turns a status meeting into a partnership instrument."}
+      ]}],
+      "check": {"q": "How many asks does Adrian bring to a service review?", "options": ["Three at most, each one specific.", "As many as he can think of.", "None. Asks belong in a separate meeting."], "answer": 0, "why": "Numbers, risks, then no more than three specific asks, and one feedback question."}
+    },
+    "day30": {"id": "w4-d30", "title": "Day 30, Tuesday: Month One Report, and the Handover Ledger Opens", "scenes": [
+      {"title": "One page to Priya", "lines": [
+        {"who": "adrian", "text": "The final month-one report to Priya. One page.", "doc": "m1report"},
+        {"who": "adrian", "text": "Baselines and deltas. The three structural fixes: the transport board, the quality rubric, and the RACI.", "doc": "m1report", "hl": "m1,m2"},
+        {"who": "adrian", "text": "The two commercial moves: the change order, and the open senior seat. And Dev's plan, named only to Priya, appropriately.", "doc": "m1report", "hl": "m3,m4"},
+        {"who": "adrian", "text": "Month-two priorities: the audit evidence calendar, the access review campaign, the automation backlog, and Sofia's backup verification.", "doc": "m1report", "hl": "m5"}
+      ]},
+      {"title": "Write for the forwarder", "lines": [
+        {"who": "adrian", "text": "Priya's coaching note came at the end."},
+        {"who": "priya", "to": "Adrian", "text": "You're managing the workstream. Now start managing the client's perception of the workstream. Laura forwards your decks to Ellen. Write them for the forwarder, not the room."},
+        {"who": "adrian", "text": "That one sentence changed my reporting style permanently. I assume everything I produce gets forwarded one level up, and I make it [[forward-proof|forward-proof]]."},
+        {"who": "adrian", "text": "Context sufficient for a reader who wasn't in the meeting. Numbers that explain themselves."}
+      ]},
+      {"title": "The ledger opens", "lines": [
+        {"who": "adrian", "text": "And today the [[handover ledger|handover-ledger]] opens. A running document: every decision, every recurring meeting, every stakeholder preference.", "doc": "ledger", "hl": "h1,h2,h3"},
+        {"who": "sam", "text": "Who is it for?"},
+        {"who": "adrian", "text": "It's for you, Sam. By Day 90 it must let you run this with little or no assistance.", "doc": "ledger"},
+        {"who": "adrian", "text": "One rule: never write real passwords anywhere.", "doc": "ledger", "hl": "rule"},
+        {"who": "adrian", "text": "Everything from here on gets captured twice: once in the workstream, once in the ledger.", "doc": "ledger"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Write every artifact for the forwarder one level up: self-explaining numbers, and context a non-attendee can follow."},
+        {"who": "coach", "text": "And start your succession ledger from day one of any takeover. Memory is a terrible archive."},
+        {"who": "coach", "text": "Handovers that need little or no assistance are built from daily deposits, not a final scramble."}
+      ]}],
+      "check": {"q": "Who should every report be written for?", "options": ["The person it will be forwarded to, one level up.", "Only the people who were in the meeting.", "The team that produced the numbers."], "answer": 0, "why": "Assume everything gets forwarded, and make it understandable to someone who was not in the room."}
+    }
+  }
+}

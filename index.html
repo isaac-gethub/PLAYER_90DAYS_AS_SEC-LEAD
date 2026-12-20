@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninety Days at the Helm watch-along</title>
+<meta name="claude:search" content="A narrated watch-along training app built from the Ninety Days at the Helm journal of an SAP GRC and Security delivery lead. The trainee picks a week, plays the week overview, then plays each day as scenes in which every character speaks their own lines. Technical words are defined on cards as they are spoken and sample documents such as the standup board and SLA report open beside the story. Contains all 13 weeks, Days 1 to 90, and the journal's four appendices as a reference section.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14233a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: a story stage on the left, a working desk (document + words) on the right; one column on phones.
+   Navy ink on cool paper, with a brass accent kept for the next action and for defined words. */
+:root{
+  --bg:#f1f4f8; --surface:#ffffff; --ink:#14233a; --muted:#566880; --line:#d5dde9;
+  --accent:#a8650f; --accent-ink:#ffffff; --mark:#fbe7c4; --bad:#b93221; --bad-bg:#fbe3df; --hl:#fff4dc;
+  --sat:55%; --lum:38%;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1625; --surface:#162238; --ink:#e9eff9; --muted:#9db0ca; --line:#2b3c5a;
+  --accent:#e3a548; --accent-ink:#1b1204; --mark:#4a3712; --bad:#ff8a7a; --bad-bg:#4a1d18; --hl:#33290f;
+  --sat:60%; --lum:70%; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d1625; --surface:#162238; --ink:#e9eff9; --muted:#9db0ca; --line:#2b3c5a;
+  --accent:#e3a548; --accent-ink:#1b1204; --mark:#4a3712; --bad:#ff8a7a; --bad-bg:#4a1d18; --hl:#33290f;
+  --sat:60%; --lum:70%; color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+
+/* Top bar */
+.top{border-bottom:1px solid var(--line);background:var(--surface)}
+.top .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:56px;flex-wrap:wrap;padding-block:8px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.05rem;background:none;border:0;padding:0;text-align:left}
+.brand small{display:block;font-family:var(--body);font-weight:400;font-size:.78rem;color:var(--muted)}
+.opt{display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--muted)}
+.opt input{width:18px;height:18px;accent-color:var(--accent)}
+
+/* Sign in */
+.login{max-width:420px;margin:32px auto;display:grid;gap:8px}
+.login h1{font-size:1.5rem}
+.login label{font-weight:600;font-size:.9rem;margin-top:6px}
+.login input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.offl{display:grid;gap:8px}
+.offl p{margin:0;color:var(--muted);max-width:62ch}
+.dlbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.dlbar i{display:block;height:100%;width:0;background:var(--accent)}
+#who button{background:none;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:.82rem;margin-left:6px}
+/* Week screen */
+.weeks{display:flex;gap:6px;flex-wrap:wrap}
+.weeks button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.weeks button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.week{padding:28px 0 60px;display:grid;gap:24px}
+.eyebrow{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.week h1{font-size:clamp(1.7rem,4.5vw,2.6rem);margin-top:6px}
+.week .sum{max-width:62ch;color:var(--muted);margin:10px 0 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.overview{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.overview p{margin:4px 0 0;color:var(--muted);max-width:52ch}
+.go{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 18px;font-weight:600;white-space:nowrap}
+.go.alt{background:none;color:var(--ink);border:1px solid var(--ink)}
+.cols{display:grid;gap:24px}
+.days{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.day{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.day .num{font-family:var(--display);font-weight:700;font-size:1.25rem;min-width:2ch;text-align:center}
+.day .dow{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.day .ttl{font-weight:600}
+.day .tag{font-size:.8rem;color:var(--muted);white-space:nowrap}
+button.day{border-color:var(--accent)}
+button.day .tag{color:var(--accent);font-weight:600}
+div.day{opacity:.62}
+.people{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.person{display:flex;gap:10px;align-items:center}
+.av{--h:215;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--surface);background:hsl(var(--h) var(--sat) var(--lum))}
+.person b{display:block;font-weight:600}
+.person div span{font-size:.85rem;color:var(--muted)}
+
+/* Player */
+.player{padding:18px 0 140px;display:grid;gap:16px}
+.crumb{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.back{background:none;border:0;padding:0;color:var(--accent);font-weight:600}
+.crumb h1{font-size:clamp(1.25rem,3.4vw,1.7rem)}
+.scene{color:var(--muted);font-size:.9rem}
+.grid{display:grid;gap:16px;align-items:start;grid-template-areas:"line" "desk" "script"}
+.a-line{grid-area:line;min-width:0}
+.desk{grid-area:desk;min-width:0}
+.a-script{grid-area:script;min-width:0}
+.speaker{display:flex;gap:12px;align-items:center}
+.speaker .av{width:52px;height:52px;font-size:1.05rem}
+.speaker b{font-family:var(--display);font-size:1.15rem}
+.speaker .role{font-size:.85rem;color:var(--muted)}
+.to{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--muted);vertical-align:middle}
+.caption{font-size:clamp(1.15rem,2.9vw,1.45rem);line-height:1.4;margin:14px 0 0;max-width:34em}
+.term{background:var(--mark);border:0;border-bottom:2px solid var(--accent);border-radius:4px 4px 0 0;padding:0 3px;font:inherit;color:inherit}
+.words{display:grid;gap:8px;margin-top:14px}
+.word{border-left:4px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0;padding:8px 12px}
+.word b{display:block}
+.word .again{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-left:6px}
+.word .new{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-left:6px}
+.word p{margin:2px 0 0;font-size:.93rem}
+.hint{margin:12px 0 0;font-size:.9rem;color:var(--accent);font-weight:600}
+.script{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.script button{display:grid;grid-template-columns:5.2em 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:6px 8px;font-size:.9rem;color:var(--muted)}
+.script b{font-weight:600}
+.script .on{background:var(--hl);color:var(--ink)}
+.h3{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;font-family:var(--body);margin-bottom:8px}
+
+/* Desk */
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dochead{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.dochead h2{font-size:1.15rem}
+.kind{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.blank{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:.82rem;font-weight:600}
+.note{color:var(--muted);font-size:.9rem;margin:6px 0 10px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600;font-size:.8rem}
+td:first-child{font-weight:600;white-space:nowrap}
+tr.hl td{background:var(--hl)}
+tr.red td:last-child{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.isblank .v{visibility:hidden}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:8.5em 1fr 3em;gap:10px;align-items:center;font-size:.88rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:16px;border-radius:4px;background:var(--line)}
+.bar:last-child i{background:var(--accent)}
+.bar:last-child{font-weight:600}
+.sample{font-size:.78rem;color:var(--muted);margin:10px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips button{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.82rem}
+.empty{color:var(--muted);font-size:.93rem;margin:0}
+
+/* Check and finish */
+.check h2{font-size:1.2rem;margin-bottom:10px}
+.check .o{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+.check .o.right{border-color:#2e7d4f;box-shadow:inset 4px 0 0 #2e7d4f}
+.check .o.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.check p{margin:12px 0 0}
+
+/* Controls */
+.controls{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:5}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.controls .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-block:10px;flex-wrap:wrap}
+.count{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.count b{color:var(--ink)}
+.btns{display:flex;gap:8px}
+.btns button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 16px;font-weight:600;min-width:84px}
+.btns .next{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns button:disabled{opacity:.4;cursor:default}
+
+@media (min-width:880px){
+  .cols{grid-template-columns:1.5fr 1fr}
+  .grid{grid-template-columns:1.1fr 1fr;grid-template-areas:"line desk" "script desk"}
+  .desk{position:sticky;top:12px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .panel{padding:14px}
+  .day{grid-template-columns:auto 1fr;row-gap:2px}
+  .day .tag{grid-column:2}
+  .go{width:100%}
+  .controls .wrap{justify-content:center}
+  .btns{width:100%}
+  .btns button{flex:1;min-width:0;padding:12px 8px}
+  .script button{grid-template-columns:1fr}
+  .bar{grid-template-columns:6.5em 1fr 2.6em}
+  table{font-size:.84rem}
+  th,td{padding:6px 7px}
+  td:first-child{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <button class="brand" id="home" type="button">Ninety Days at the Helm<small>GRC and Security Lead watch-along</small></button>
+    <label class="opt" for="pauseWords"><input type="checkbox" id="pauseWords"> Pause on new words</label>
+    <span class="opt" id="who"></span>
+  </div>
+</header>
+
+<!-- Sign in: the TIB standard email and password account -->
+<main class="wrap" id="viewLogin" hidden>
+  <form class="panel login" id="loginForm">
+    <h1>Sign in to watch</h1>
+    <p class="note">Use your TIB email and password. First time? Use the email you enrolled with.</p>
+    <label for="em">Email</label>
+    <input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <div class="row"><button class="go" id="go" type="submit">Sign in</button><button class="go alt" id="rs" type="button">Forgot password</button></div>
+    <p class="hint" id="lm" hidden></p>
+  </form>
+</main>
+
+<!-- Week start screen -->
+<main class="wrap week" id="viewWeek" hidden>
+  <nav class="weeks" id="wWeeks" aria-label="Weeks"></nav>
+  <div>
+    <div class="eyebrow" id="wPart"></div>
+    <h1 id="wTitle"></h1>
+    <p class="sum" id="wSum"></p>
+  </div>
+  <section class="panel overview">
+    <div>
+      <h2>Start here: the week overview</h2>
+      <p id="wOverview"></p>
+    </div>
+    <button class="go" id="playIntro" type="button">Play the overview</button>
+  </section>
+  <div class="cols">
+    <section>
+      <h2>The days, in order</h2>
+      <ul class="days" id="wDays"></ul>
+    </section>
+    <section>
+      <h2>Who you meet this week</h2>
+      <ul class="people" id="wPeople"></ul>
+    </section>
+  </div>
+  <section class="panel offl" id="wOff" hidden>
+    <h2>Use on your phone without internet</h2>
+    <p id="offs">Download the narration once (about 23 MB, so use Wi-Fi). After that the app runs with no internet and does not ask you to sign in again on this device.</p>
+    <div class="dlbar" id="dlbar" hidden><i id="dlp"></i></div>
+    <div class="row"><button class="go" id="bDl" type="button">Download for offline</button><button class="go alt" id="bInst" type="button" hidden>Install app on this device</button></div>
+  </section>
+  <section class="panel overview" id="wRef" hidden>
+    <div>
+      <h2>Reference: the appendices</h2>
+      <p>The leadership checklist, the escalation ladder, the KPI tree and the failure modes ledger, from the end of the journal.</p>
+    </div>
+    <button class="go alt" id="openRef" type="button">Open the appendices</button>
+  </section>
+</main>
+
+<!-- Reference: the journal's appendices -->
+<main class="wrap player" id="viewRef" hidden>
+  <div class="crumb"><button class="back" id="refBack" type="button">Back to the weeks</button><h1>Reference: the appendices</h1></div>
+  <div class="tabs" id="refTabs" role="tablist"></div>
+  <section class="panel" id="refPane"></section>
+</main>
+
+<!-- Player -->
+<main class="wrap player" id="viewPlayer" hidden>
+  <div>
+    <div class="crumb"><button class="back" id="back" type="button">Week 1</button><h1 id="pTitle"></h1></div>
+    <div class="scene" id="pScene"></div>
+  </div>
+  <div class="grid">
+    <div class="a-line">
+      <section class="panel" id="stageLine">
+        <div class="speaker"><span class="av" id="sAv"></span><div><b id="sName"></b><span class="to" id="sTo" hidden></span><div class="role" id="sRole"></div></div></div>
+        <p class="caption" id="caption"></p>
+        <div class="words" id="lineWords"></div>
+        <p class="hint" id="hint" hidden></p>
+      </section>
+      <section class="panel check" id="check" hidden></section>
+    </div>
+    <section class="panel a-script">
+        <div class="h3">This scene, line by line</div>
+        <ol class="script" id="script"></ol>
+    </section>
+    <aside class="desk panel">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabDoc" aria-selected="true">Document</button>
+        <button type="button" role="tab" id="tabWords" aria-selected="false">Words so far</button>
+      </div>
+      <div id="paneDoc"></div>
+      <div id="paneWords" hidden></div>
+    </aside>
+  </div>
+</main>
+
+<div class="controls" id="controls" hidden>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="wrap">
+    <div class="count" id="count"></div>
+    <div class="btns">
+      <button type="button" id="prev">Previous</button>
+      <button type="button" id="toggle">Pause</button>
+      <button type="button" id="next" class="next">Next</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="data/week1.js"></script>
+<script src="data/week2.js"></script>
+<script src="data/week3.js"></script>
+<script src="data/week4.js"></script>
+<script src="data/week5.js"></script>
+<script src="data/week6.js"></script>
+<script src="data/week7.js"></script>
+<script src="data/week8.js"></script>
+<script src="data/week9.js"></script>
+<script src="data/week10.js"></script>
+<script src="data/week11.js"></script>
+<script src="data/week12.js"></script>
+<script src="data/week13.js"></script>
+<script>
+// Each data/weekN.js adds one week. Cast, words and documents build up week by week.
+const WEEKS = window.HELM_WEEKS, H = {cast: {}, glossary: {}, docs: {}};
+const weekNums = Object.keys(WEEKS).map(Number).sort((a, b) => a - b);
+weekNums.forEach(n => ['cast', 'glossary', 'docs'].forEach(k => Object.assign(H[k], WEEKS[n][k] || {})));
+let W = WEEKS[weekNums[0]].week;
+const partKeys = wk => ['intro'].concat(wk.days.filter(d => d.ready).map(d => 'day' + d.n));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const initials = n => n.split(' ').map(p => p[0]).join('').slice(0, 2);
+const avatar = (id, el) => { const c = H.cast[id]; el.textContent = id === 'coach' ? 'PM' : initials(c.name); el.style.setProperty('--h', c.hue); };
+const MARK = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
+const plain = t => t.replace(MARK, '$1');
+const termIds = t => [...t.matchAll(MARK)].map(m => m[2]);
+const mins = s => { const m = Math.max(1, Math.round(s / 60)); return m + (m === 1 ? ' minute' : ' minutes'); };
+
+const audio = new Audio();
+let prior = new Set();
+let part = null, curKey = null, lines = [], idx = 0, playing = false, ended = false, heldAt = -1;
+let seenWords = [], seenDocs = [], docId = null, blank = false, shownWords = [], freshWords = [];
+
+// Fetch the week's audio in the background and play it from memory, so jumping
+// between lines works on any host and keeps working if the connection drops.
+const blobs = {};
+async function prefetch(wk){
+  for (const k of partKeys(wk)){
+    const p = wk[k]; if (!p || blobs[p.audio]) continue;
+    try { const r = await fetch(p.audio); if (r.ok) blobs[p.audio] = URL.createObjectURL(await r.blob()); } catch (e) {}
+  }
+}
+
+/* ---------- Week screen ---------- */
+function partSeconds(p){ return p.dur || 0; }
+function renderWeek(){
+  $('wWeeks').innerHTML = weekNums.map(n => '<button type="button" data-week="' + n + '" aria-pressed="' + (n === W.n) + '">Week ' + n + '</button>').join('');
+  prefetch(W);
+  $('wRef').hidden = !REF.length;
+  $('wPart').textContent = W.part + ' · Week ' + W.n;
+  $('wTitle').textContent = W.title;
+  $('wSum').textContent = W.summary;
+  $('wOverview').textContent = 'Adrian tells Sam what the week is for. About ' + mins(partSeconds(W.intro)) + '.';
+  $('wDays').innerHTML = W.days.map(d => {
+    const inner = '<span class="num">' + d.n + '</span><span><span class="dow">' + esc(d.dow) + '</span><br><span class="ttl">' + esc(d.title) + '</span></span>';
+    return d.ready
+      ? '<li><button class="day" type="button" data-day="' + d.n + '">' + inner + '<span class="tag">Play, about ' + mins(partSeconds(W['day' + d.n])) + '</span></button></li>'
+      : '<li><div class="day">' + inner + '<span class="tag">Coming in the next batch</span></div></li>';
+  }).join('');
+  $('wPeople').innerHTML = W.meet.map(id => '<li class="person"><span class="av" data-av="' + id + '"></span><div><b>' + esc(H.cast[id].name) + '</b><span>' + esc(H.cast[id].role) + '</span></div></li>').join('');
+  document.querySelectorAll('[data-av]').forEach(el => avatar(el.dataset.av, el));
+}
+
+/* ---------- Player ---------- */
+function openPart(key, autoplay){
+  part = W[key]; curKey = key; lines = []; idx = 0; ended = false; heldAt = -1;
+  audio.src = blobs[part.audio] || part.audio;
+  // Words already met in earlier parts come back as reminders, not as new words.
+  prior = new Set();
+  scan: for (const n of weekNums){
+    const wk = WEEKS[n].week;
+    for (const k of partKeys(wk)){
+      if (n === W.n && k === key) break scan;
+      wk[k].scenes.forEach(s => s.lines.forEach(l => termIds(l.text).forEach(t => prior.add(t))));
+    }
+  }
+  seenWords = []; seenDocs = []; docId = null; blank = false;
+  part.scenes.forEach((s, si) => s.lines.forEach(l => lines.push(Object.assign({si}, l))));
+  $('viewWeek').hidden = true; $('viewPlayer').hidden = false; $('controls').hidden = false;
+  $('pTitle').textContent = part.title;
+  $('back').textContent = 'Week ' + W.n;
+  showTab('doc'); renderDoc(); renderWords();
+  show(0, autoplay);
+  scrollTo(0, 0);
+}
+function closePlayer(){
+  if (!USER) return;
+  audio.pause(); playing = false;
+  $('viewPlayer').hidden = true; $('viewRef').hidden = true; $('controls').hidden = true; $('viewWeek').hidden = false;
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  scrollTo(0, 0);
+}
+function show(i, autoplay, seek){
+  idx = Math.max(0, Math.min(lines.length - 1, i)); ended = false;
+  const l = lines[idx], c = H.cast[l.who], sc = part.scenes[l.si];
+  $('check').hidden = true; $('stageLine').hidden = false;
+  avatar(l.who, $('sAv'));
+  $('sName').textContent = c.name; $('sRole').textContent = c.role;
+  $('sTo').hidden = !l.to; $('sTo').textContent = l.to ? 'to ' + l.to : '';
+  $('caption').innerHTML = esc(l.text).replace(MARK, (m, t, id) => '<button type="button" class="term" data-term="' + id + '">' + t + '</button>');
+  $('pScene').textContent = 'Scene ' + (l.si + 1) + ' of ' + part.scenes.length + ': ' + sc.title;
+
+  // Words: mark everything up to this line as met; words first met on this line are "new".
+  const before = new Set(lines.slice(0, idx).flatMap(x => termIds(x.text)));
+  const here = [...new Set(termIds(l.text))];
+  const fresh = here.filter(id => !before.has(id));
+  seenWords = [...new Set(lines.slice(0, idx + 1).flatMap(x => termIds(x.text)))];
+  shownWords = fresh.slice(); freshWords = fresh;
+  renderLineWords(fresh);
+  renderWords();
+
+  // Documents: the desk shows the document for this line, or the last one opened.
+  seenDocs = [...new Set(lines.slice(0, idx + 1).map(x => x.doc).filter(Boolean))];
+  const prevDoc = docId;
+  docId = l.doc || [...lines.slice(0, idx + 1)].reverse().map(x => x.doc).find(Boolean) || null;
+  if (docId !== prevDoc) blank = false;
+  renderDoc(l.doc ? (l.hl || '').split(',') : []);
+  if (l.doc && l.doc !== prevDoc) showTab('doc');
+
+  // Script list for this scene
+  $('script').innerHTML = lines.map((x, n) => x.si !== l.si ? '' :
+    '<li><button type="button" data-line="' + n + '"' + (n === idx ? ' class="on"' : '') + '><b>' + esc(H.cast[x.who].name.split(' ')[0] === 'PM' ? 'Lesson' : H.cast[x.who].name.split(' ')[0]) + '</b><span>' + esc(plain(x.text)) + '</span></button></li>').join('');
+
+  $('count').innerHTML = '<b>Line ' + (idx + 1) + ' of ' + lines.length + '</b>';
+  $('prog').style.width = ((idx + 1) / lines.length * 100) + '%';
+  $('prev').disabled = idx === 0;
+  $('next').textContent = idx === lines.length - 1 ? 'Finish' : 'Next';
+  $('hint').hidden = true;
+  // One audio file per part: jump to this line's start unless playback simply ran on into it.
+  if (seek !== false){ try { audio.currentTime = l.t[0]; } catch (e) {} }
+  if (autoplay){ if (audio.paused) play(); else setPlaying(true); } else { audio.pause(); setPlaying(false); }
+}
+function renderLineWords(fresh){
+  $('lineWords').innerHTML = shownWords.map(id => {
+    const g = H.glossary[id];
+    return '<div class="word"><b>' + esc(g.term) + (fresh && fresh.includes(id) ? (prior.has(id) ? '<span class="again">Reminder</span>' : '<span class="new">New word</span>') : '') + '</b><p>' + esc(g.def) + '</p></div>';
+  }).join('');
+}
+function setPlaying(p){ playing = p; $('toggle').textContent = p ? 'Pause' : 'Play'; }
+function play(){
+  const p = audio.play(); setPlaying(true);
+  if (p && p.catch) p.catch(() => { setPlaying(false); $('hint').textContent = 'Press Play to hear this line.'; $('hint').hidden = false; });
+}
+function advance(auto){
+  if (idx < lines.length - 1) show(idx + 1, auto !== false);
+  else finish();
+}
+function nextKey(){ const order = partKeys(W); return order[order.indexOf(curKey) + 1] || null; }
+function nextWeek(){ return weekNums[weekNums.indexOf(W.n) + 1] || null; }
+function finish(){
+  audio.pause(); setPlaying(false); ended = true;
+  const nk = nextKey(), nw = nextWeek(), label = nk ? 'Start Day ' + nk.slice(3) : nw ? 'Go to Week ' + nw : 'Back to week';
+  // Show the answers in an order that differs from day to day.
+  const ord = part.check ? part.check.options.map((_, n) => n).sort((a, b) => (a + part.title.length) % 3 - (b + part.title.length) % 3) : [];
+  $('next').textContent = label;
+  $('stageLine').hidden = true;
+  const k = part.check, box = $('check');
+  box.hidden = false;
+  box.innerHTML = k
+    ? '<div class="h3">Check yourself</div><h2>' + esc(k.q) + '</h2>' +
+      ord.map(n => '<button type="button" class="o" data-opt="' + n + '">' + esc(k.options[n]) + '</button>').join('') +
+      '<p id="checkWhy" hidden></p>'
+    : '<div class="h3">Finished</div><h2>' + esc(part.title) + '</h2><p>Press ' + label + ' to continue.</p>';
+  box.scrollIntoView({block: 'nearest'});
+}
+// Playback runs straight through the part's audio; the screen follows the clock.
+function lineEnded(){
+  const fresh = $('lineWords').querySelector('.new');
+  if ($('pauseWords').checked && fresh && heldAt !== idx){
+    heldAt = idx; audio.pause(); setPlaying(false);
+    $('hint').textContent = 'Read the new words, then press Next.'; $('hint').hidden = false;
+    return;
+  }
+  if (idx < lines.length - 1) show(idx + 1, true, false); else finish();
+}
+function sync(){ if (playing && part && !ended && audio.currentTime >= lines[idx].t[1] - 0.02) lineEnded(); }
+audio.addEventListener('timeupdate', sync);
+audio.addEventListener('ended', () => { if (part && !ended && playing) finish(); });
+(function tick(){ sync(); requestAnimationFrame(tick); })();
+audio.addEventListener('error', () => { setPlaying(false); $('hint').textContent = 'The audio for this line did not load. Read it here, then press Next.'; $('hint').hidden = false; });
+
+/* ---------- Desk ---------- */
+function showTab(t){
+  $('tabDoc').setAttribute('aria-selected', t === 'doc'); $('tabWords').setAttribute('aria-selected', t === 'words');
+  $('paneDoc').hidden = t !== 'doc'; $('paneWords').hidden = t !== 'words';
+}
+function docHtml(id, isBlank){
+  const d = H.docs[id], hl = arguments[2] || [];
+  let body = '';
+  if (d.table){
+    body = '<div class="tblwrap"><table><thead><tr>' + d.table.cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
+      d.table.rows.map(r => '<tr class="' + (hl.includes(r.k) ? 'hl ' : '') + (r.flag === 'red' ? 'red' : '') + '">' +
+        r.c.map((c, n) => '<td>' + (n === 0 || r.fixed ? esc(c) : '<span class="v">' + esc(c) + '</span>') + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table></div>';
+  } else if (d.bars){
+    const max = Math.max(...d.bars.items.map(i => i[1]));
+    body = '<div class="bars">' + d.bars.items.map(i => '<div class="bar"><span>' + esc(i[0]) + '</span><span class="v"><i style="width:' + (i[1] / max * 100) + '%"></i></span><span class="v">' + i[1] + '</span></div>').join('') + '</div>';
+  }
+  return '<div class="' + (isBlank ? 'isblank' : '') + '"><div class="dochead"><div><div class="kind">' + esc(d.kind) + '</div><h2>' + esc(d.title) + '</h2></div>' +
+    '<button type="button" class="blank">' + (isBlank ? 'Show the sample' : 'Show blank template') + '</button></div>' +
+    '<p class="note">' + esc(d.note) + '</p>' + body + '<p class="sample">' + esc(isBlank ? 'Blank template: the layout with the entries removed.' : d.sample) + '</p></div>';
+}
+function renderDoc(hl){
+  const pane = $('paneDoc');
+  if (!docId){ pane.innerHTML = '<p class="empty">Documents open here as the story mentions them.</p>'; return; }
+  pane.innerHTML = docHtml(docId, blank, hl || []) +
+    (seenDocs.length > 1 ? '<div class="chips">' + seenDocs.map(id => '<button type="button" data-doc="' + id + '">' + esc(H.docs[id].title) + '</button>').join('') + '</div>' : '');
+}
+// Reference view: the journal's appendices, as documents.
+const REF = weekNums.flatMap(n => WEEKS[n].week.reference || []);
+let refId = REF[0], refBlank = false;
+function renderRef(){
+  $('refTabs').innerHTML = REF.map(id => '<button type="button" role="tab" data-ref="' + id + '" aria-selected="' + (id === refId) + '">' + esc(H.docs[id].kind) + '</button>').join('');
+  $('refPane').innerHTML = docHtml(refId, refBlank);
+}
+function renderWords(){
+  $('tabWords').textContent = 'Words so far (' + seenWords.length + ')';
+  $('paneWords').innerHTML = seenWords.length
+    ? '<div class="words" style="margin:0">' + seenWords.map(id => '<div class="word"><b>' + esc(H.glossary[id].term) + '</b><p>' + esc(H.glossary[id].def) + '</p></div>').join('') + '</div>'
+    : '<p class="empty">Each technical word lands here the first time someone says it.</p>';
+}
+
+/* ---------- Events ---------- */
+$('wWeeks').onclick = e => { const b = e.target.closest('[data-week]'); if (b){ W = WEEKS[+b.dataset.week].week; renderWeek(); } };
+$('openRef').onclick = () => { $('viewWeek').hidden = true; $('viewRef').hidden = false; renderRef(); scrollTo(0, 0); };
+$('refBack').onclick = () => { $('viewRef').hidden = true; $('viewWeek').hidden = false; scrollTo(0, 0); };
+$('refTabs').onclick = e => { const b = e.target.closest('[data-ref]'); if (b){ refId = b.dataset.ref; refBlank = false; renderRef(); } };
+$('refPane').onclick = e => { if (e.target.classList.contains('blank')){ refBlank = !refBlank; renderRef(); } };
+$('playIntro').onclick = () => openPart('intro', true);
+$('wDays').onclick = e => { const b = e.target.closest('[data-day]'); if (b) openPart('day' + b.dataset.day, true); };
+$('home').onclick = $('back').onclick = closePlayer;
+$('prev').onclick = () => show(idx - 1, playing);
+$('next').onclick = () => {
+  if (!ended){ advance(true); return; }
+  const nk = nextKey(), nw = nextWeek();
+  if (nk){ openPart(nk, true); return; }
+  if (nw) W = WEEKS[nw].week;
+  closePlayer(); renderWeek();
+};
+$('toggle').onclick = () => { if (playing){ audio.pause(); setPlaying(false); } else if (ended){ show(0, true); } else play(); };
+$('tabDoc').onclick = () => showTab('doc');
+$('tabWords').onclick = () => showTab('words');
+$('script').onclick = e => { const b = e.target.closest('[data-line]'); if (b) show(+b.dataset.line, true); };
+$('caption').onclick = e => {
+  const b = e.target.closest('[data-term]'); if (!b) return;
+  if (!shownWords.includes(b.dataset.term)) shownWords.push(b.dataset.term);
+  renderLineWords(freshWords);
+};
+$('paneDoc').onclick = e => {
+  if (e.target.classList.contains('blank')){ blank = !blank; renderDoc(lines[idx].doc === docId ? (lines[idx].hl || '').split(',') : []); return; }
+  const b = e.target.closest('[data-doc]'); if (b){ docId = b.dataset.doc; blank = false; renderDoc(); }
+};
+$('check').onclick = e => {
+  const b = e.target.closest('[data-opt]'); if (!b) return;
+  const k = part.check, ok = +b.dataset.opt === k.answer;
+  $('check').querySelectorAll('.o').forEach(o => o.classList.remove('right', 'wrong'));
+  b.classList.add(ok ? 'right' : 'wrong');
+  const why = $('checkWhy'); why.hidden = false;
+  why.textContent = ok ? 'Correct. ' + k.why : 'Not quite. Try another answer.';
+};
+addEventListener('keydown', e => {
+  if ($('viewPlayer').hidden || /INPUT|BUTTON/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') $('next').click();
+  if (e.key === 'ArrowLeft') $('prev').click();
+  if (e.key === ' '){ e.preventDefault(); $('toggle').click(); }
+});
+try { $('pauseWords').checked = localStorage.getItem('helm.pauseWords') === '1'; } catch (e) {}
+$('pauseWords').onchange = e => { try { localStorage.setItem('helm.pauseWords', e.target.checked ? '1' : '0'); } catch (x) {} };
+
+/* ---------- Sign in (TIB standard: shared Supabase email and password accounts) ---------- */
+const CFG = {url: 'https://blfgwysgekfqhcafofhe.supabase.co', key: 'sb_publishable_ThLetpd4hj49fjce-kXoFA_v4ghwIqV'};
+const PREVIEW = /claude|anthropic/i.test(location.hostname);   // the Claude preview cannot reach the sign-in service
+const LSU = 'helm_user';
+let SB = null, USER = null;
+function remember(u){ try { if (u && u.id) localStorage.setItem(LSU, JSON.stringify({id: u.id, email: u.email})); } catch (e) {} }
+function remembered(){ try { return JSON.parse(localStorage.getItem(LSU) || 'null'); } catch (e) { return null; } }
+function say(t){ $('lm').textContent = t; $('lm').hidden = false; }
+function enter(u){
+  USER = u;
+  $('viewLogin').hidden = true; $('viewWeek').hidden = false;
+  $('who').innerHTML = u.email ? esc(u.email) + ' <button type="button" id="so">Sign out</button>' : '';
+  renderWeek(); offUi();
+}
+function boot(){
+  if (PREVIEW){ enter({email: ''}); return; }
+  try { SB = supabase.createClient(CFG.url, CFG.key); } catch (e) { SB = null; }
+  // After the first sign-in on a device, the remembered account opens the app even without a connection.
+  const fallback = () => { const u = remembered(); if (u) enter(u); else $('viewLogin').hidden = false; };
+  if (SB) SB.auth.getSession().then(r => { if (r.data && r.data.session){ remember(r.data.session.user); enter(r.data.session.user); } else fallback(); }).catch(fallback);
+  else fallback();
+}
+$('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!SB || !navigator.onLine){ say('You need internet for the first sign-in on this device.'); return; }
+  say('Signing in...');
+  SB.auth.signInWithPassword({email: $('em').value.trim().toLowerCase(), password: $('pw').value}).then(r => {
+    if (r.error){ say('Sign-in failed: ' + r.error.message); return; }
+    remember(r.data.user); $('pw').value = ''; enter(r.data.user);
+  }).catch(() => say('Sign-in could not reach the server. Check your connection and try again.'));
+});
+$('rs').onclick = () => {
+  const em = $('em').value.trim().toLowerCase();
+  if (!em){ say('Type your email first.'); return; }
+  if (!SB){ say('You need internet to reset a password.'); return; }
+  SB.auth.resetPasswordForEmail(em, {redirectTo: location.href.split(/[?#]/)[0]}).then(() => say('If that email has an account, a reset link is on its way.'));
+};
+$('who').onclick = e => {
+  if (e.target.id !== 'so') return;
+  try { localStorage.removeItem(LSU); } catch (x) {}
+  const done = () => location.reload();
+  if (SB) SB.auth.signOut().then(done, done); else done();
+};
+/* ---------- Offline download and install ---------- */
+const AUDC = 'helm-audio-v1';
+const canOffline = !PREVIEW && 'caches' in window && 'serviceWorker' in navigator && location.protocol.indexOf('http') === 0;
+let dlBusy = false, installEvt = null;
+function audioList(){ return weekNums.flatMap(n => partKeys(WEEKS[n].week).map(k => WEEKS[n].week[k].audio)); }
+function offUi(){
+  $('wOff').hidden = PREVIEW; if (PREVIEW) return;
+  if (!canOffline){ $('offs').textContent = 'This browser cannot store the app for offline use. Use Chrome on Android, or Safari on iPhone.'; $('bDl').hidden = true; return; }
+  let ok = false; try { ok = localStorage.getItem('helm_dl') === '1'; } catch (e) {}
+  if (ok){ $('offs').innerHTML = '<b>Ready for offline use on this device.</b> Add the app to your home screen, then open it from there with or without internet.'; $('bDl').textContent = 'Check or repeat download'; }
+}
+function download(){
+  if (dlBusy) return;
+  if (!navigator.onLine){ $('offs').textContent = 'You need internet (Wi-Fi is best) to download.'; return; }
+  dlBusy = true; $('bDl').disabled = true; $('dlbar').hidden = false;
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  const list = audioList();
+  caches.open(AUDC).then(c => {
+    let done = 0, fail = 0, i = 0;
+    const show = () => { $('dlp').style.width = (done / list.length * 100) + '%'; $('offs').textContent = 'Downloading narration: ' + done + ' of ' + list.length + ' files. Keep this page open.'; };
+    // Each worker takes the next file; a file already saved is skipped, so a repeat continues where it stopped.
+    const one = () => {
+      if (i >= list.length) return Promise.resolve();
+      const u = list[i++], key = new URL(u, location.href).pathname;
+      return c.match(key).then(hit => hit || fetch(u, {cache: 'no-cache'}).then(r => { if (!r.ok || r.status !== 200) throw 0; return c.put(key, r); }))
+        .then(() => { done++; show(); }, () => { fail++; }).then(one);
+    };
+    show();
+    return Promise.all([one(), one(), one(), one()]).then(() => {
+      dlBusy = false; $('bDl').disabled = false;
+      if (fail){ $('offs').textContent = fail + ' files did not download. Check your connection and tap the button again; it continues where it stopped.'; return; }
+      try { localStorage.setItem('helm_dl', '1'); } catch (e) {}
+      $('dlbar').hidden = true; offUi();
+    });
+  }).catch(() => { dlBusy = false; $('bDl').disabled = false; $('offs').textContent = 'The download could not start. Check your connection and try again.'; });
+}
+$('bDl').onclick = download;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('bInst').hidden = false; });
+$('bInst').onclick = () => { if (installEvt){ installEvt.prompt(); installEvt = null; $('bInst').hidden = true; } };
+if (canOffline) navigator.serviceWorker.register('sw.js').catch(() => {});
+boot();
+</script>
+</body>
+</html>

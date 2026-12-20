@@ -1,0 +1,223 @@
+{
+  "cast": {},
+  "glossary": {
+    "lock-request": {"term": "Lock request", "def": "An ARM request that locks a user's access. It can be reversed with an unlock."},
+    "reversible": {"term": "Reversible", "def": "Able to be undone quickly if it proves to be wrong."},
+    "exec-trio": {"term": "Executive trio", "def": "The three numbers an executive will remember and repeat: one for risk, one for cost, one for people."},
+    "question-ledger": {"term": "Question ledger", "def": "A running list of every question a successor could not answer, each triaged and given a date."},
+    "control-calendar": {"term": "Calendar of controls", "def": "The schedule of who performs each control, when, and with which runbook."},
+    "playbook": {"term": "Playbook", "def": "The written step-by-step plan for running a recurring event, such as an access review campaign."},
+    "failure-modes": {"term": "Failure modes", "def": "A record of what went wrong and what each mistake taught."}
+  },
+  "docs": {
+    "deadline": {"title": "Campaign deadline day", "kind": "Access review close", "note": "Suspend, not delete.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Item", "Result"], "rows": [
+        {"k": "close", "c": ["Campaign closed", "96.4%, ahead of every prior cycle"]},
+        {"k": "unrev", "c": ["Unreviewed", "61, taken through the pre-agreed process"]},
+        {"k": "ex", "c": ["Exemption list", "Applied: 4 users, documented"]},
+        {"k": "comms", "c": ["Comms", "Sent two hours before action"]},
+        {"k": "susp", "c": ["Suspensions", "Executed through ARM lock requests, which are reversible"]},
+        {"k": "undo", "c": ["Undone", "3 of the 61 were managers on leave. The undo took minutes"]},
+        {"k": "wed", "c": ["By Wednesday's unlocks", "52 had reviewed. 9 were HR-data cases, ticketed to Grace Osei"]},
+        {"k": "chair", "c": ["Decision meeting", "Chaired by Laura, by the published policy"]}]}},
+    "fieldout": {"title": "External fieldwork: outcome", "kind": "Audit close", "note": "And where the credit went.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Item", "Result"], "rows": [
+        {"k": "f", "c": ["Formal findings", "Zero"]},
+        {"k": "m", "c": ["Management actions", "Three, all self-identified: the late-review alert, the verification-call standard, the comment-quality form field"]},
+        {"k": "c1", "c": ["Credit to the team", "The auditors' quote posted in the team channel"]},
+        {"k": "c2", "c": ["Credit to Dan", "Named to Laura, in writing"]},
+        {"k": "c3", "c": ["Credit to the mechanisms", "Named to Priya: transport board, evidence machine, rubric"]}]}},
+    "residue3": {"title": "Post-peak residue check", "kind": "Scheduled on Day 74, kept on Day 82", "note": "Recovery is scheduled like the peak was.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Person", "Recovery or recognition"], "rows": [
+        {"k": "chloe", "c": ["Chloe", "Two recovery days; stretch deadline moved. She carried the heaviest load"]},
+        {"k": "tom", "c": ["Tom", "His surge recognized in the client review"]},
+        {"k": "jordan", "c": ["Jordan", "Named in standup: his same-day verification kept the SLA at 100% during peak"]},
+        {"k": "grace", "c": ["Grace", "Debriefed. Tired and proud"]}]}},
+    "qnums": {"title": "The quarter's numbers", "kind": "Books closed", "note": "Same data, three languages.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Measure", "Quarter result"], "rows": [
+        {"k": "n1", "c": ["Tickets", "Down 14% against the quarter's start"]},
+        {"k": "n2", "c": ["First-response SLA", "99.1%"]},
+        {"k": "n3", "c": ["P1s in production", "Zero, all quarter"]},
+        {"k": "n4", "c": ["Audit findings", "Zero"]},
+        {"k": "n5", "c": ["SoD violations", "Down 21%"]},
+        {"k": "n6", "c": ["Automation", "14 hours a month, and climbing"]},
+        {"k": "n7", "c": ["Cost per ticket", "Down 18%"]},
+        {"k": "n8", "c": ["Team", "One promotion, one performance turnaround, zero attrition, one hire landed"]},
+        {"k": "trio", "c": ["The three the CIO will repeat", "Zero findings, cost down, zero resignations"], "fixed": true},
+        {"k": "layers", "c": ["Who told it", "Priya upward; Laura to Ellen; Adrian wrote the story for the team"], "fixed": true}]}},
+    "qledger": {"title": "Question ledger", "kind": "Sam's first day sitting in", "note": "Capture, triage, assign with dates.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Triage", "Questions", "What happens"], "rows": [
+        {"k": "q1", "c": ["Answerable from the trilogy and the course", "6", "Assigned reading, with dates"]},
+        {"k": "q2", "c": ["Answerable by shadowing", "3", "Scheduled for next week"]},
+        {"k": "q3", "c": ["Genuinely undocumented", "2", "Added to the ledger that night: the plant escalation preferences; Pune's festival calendar drives the rota"]},
+        {"k": "total", "c": ["Total", "11", "Half asked why things worked, not what"]}]}},
+    "ledger2": {"title": "Succession ledger: the sections", "kind": "Near-complete on Day 85", "note": "Written for a successor who is smart but has no memory of the context.",
+      "sample": "All eleven sections are from the story.",
+      "table": {"cols": ["Section", "What it holds"], "rows": [
+        {"k": "l1", "c": ["1. Recurring meetings", "Purpose, agenda, owner, frequency"]},
+        {"k": "l2", "c": ["2. Stakeholder map, with preferences", "Laura: numbers first. Ellen: the trio metrics. Marcus: early evidence. Kenji: the Monday slot"]},
+        {"k": "l3", "c": ["3. Escalation ladder", ""]},
+        {"k": "l4", "c": ["4. KPI tree", "With data sources"]},
+        {"k": "l5", "c": ["5. Calendar of controls", "Who runs what, when, with which runbook"]},
+        {"k": "l6", "c": ["6. Risk register", "With trigger signals"]},
+        {"k": "l7", "c": ["7. Roster rules", ""]},
+        {"k": "l8", "c": ["8. Campaign playbooks", ""]},
+        {"k": "l9", "c": ["9. Audit evidence machine", "The inventory"]},
+        {"k": "l10", "c": ["10. Budget lines", "Each with its named defender"]},
+        {"k": "l11", "c": ["11. Failure modes", "Every mistake this quarter and what it taught, the lead's own first"]}]}},
+    "notebook12": {"title": "Sunday notebook, week twelve", "kind": "Weekly review", "note": "The same five questions every week.",
+      "sample": "Answers are from the story.",
+      "table": {"cols": ["Question", "This week"], "rows": [
+        {"k": "q1", "c": ["Where things stand", "Audit closed clean; campaign closed at 96.4%; quarter numbers banked; ledger at 95%"]},
+        {"k": "q5", "c": ["Next week's one big thing", "Sam runs it. Adrian watches"]}]}}
+  },
+  "week": {
+    "n": 12,
+    "part": "Days 80 to 86",
+    "title": "Decisions, Deadlines, and the Deliverable",
+    "summary": "The campaign deadline arrives with real consequences, the external auditors finish, and Adrian closes the quarter's books. On Friday Sam sits in on everything, and the questions Sam cannot answer become the handover.",
+    "meet": ["adrian", "sam", "laura", "auditor"],
+    "days": [
+      {"n": 80, "dow": "Monday", "title": "The Deadline Day", "ready": true},
+      {"n": 81, "dow": "Tuesday", "title": "External Fieldwork Closes", "ready": true},
+      {"n": 82, "dow": "Wednesday", "title": "The Storm's Residue (Scheduled)", "ready": true},
+      {"n": 83, "dow": "Thursday", "title": "The Quarter's Real Numbers", "ready": true},
+      {"n": 84, "dow": "Friday", "title": "Handover Rehearsal Begins: Sam, Sit In", "ready": true},
+      {"n": 85, "dow": "Saturday", "title": "The Ledger, Near-Complete", "ready": true},
+      {"n": 86, "dow": "Sunday", "title": "Week Twelve Review", "ready": true}
+    ],
+    "intro": {"id": "w12-intro", "title": "Week 12 overview", "scenes": [
+      {"title": "What this week is for", "lines": [
+        {"who": "adrian", "text": "Week twelve, Sam: decisions, deadlines, and the deliverable."},
+        {"who": "adrian", "text": "The campaign deadline arrives on Monday, with real consequences. The external auditors finish on Tuesday. And on Thursday I close the quarter's books."},
+        {"who": "sam", "text": "And where do I come in?"},
+        {"who": "adrian", "text": "On Friday. You sit in every meeting and write down each question you cannot answer. Those questions become the handover."},
+        {"who": "adrian", "text": "First, the deadline."}
+      ]}]},
+    "day80": {"id": "w12-d80", "title": "Day 80, Monday: The Deadline Day", "scenes": [
+      {"title": "Sixty-one unreviewed", "lines": [
+        {"who": "adrian", "text": "The campaign closed at 96.4%, ahead of every prior cycle.", "doc": "deadline", "hl": "close"},
+        {"who": "adrian", "text": "The sixty-one unreviewed went through the pre-agreed process. The exemption list applied: four users, documented. Comms sent two hours before action.", "doc": "deadline", "hl": "unrev,ex,comms"},
+        {"who": "laura", "to": "the decision meeting", "text": "By the published policy, the unreviewed access is suspended. Suspended, not deleted.", "doc": "deadline", "hl": "susp,chair"},
+        {"who": "adrian", "text": "Suspensions were executed through ARM [[lock requests|lock-request]], which are [[reversible|reversible]].", "doc": "deadline", "hl": "susp"},
+        {"who": "adrian", "text": "Three of the sixty-one proved to be managers on leave. The undo took minutes, and taught everyone why suspend, not delete, is doctrine.", "doc": "deadline", "hl": "undo"},
+        {"who": "adrian", "text": "By Wednesday's unlocks, fifty-two had reviewed. The remaining nine were HR-data cases, ticketed to Grace Osei with the access policy attached.", "doc": "deadline", "hl": "wed"}
+      ]},
+      {"title": "Who delivers the consequence", "lines": [
+        {"who": "adrian", "text": "Laura chaired the decision meeting exactly as asked on Day 29. Visible, calm, by the published policy.", "doc": "deadline", "hl": "chair"},
+        {"who": "adrian", "text": "When the Security Lead executes the consequence personally, the policy becomes culture."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Deadline-day discipline: exemptions pre-documented, communicate before you act, reversible actions, sample verification, and same-day reporting up."},
+        {"who": "coach", "text": "The leader's job on consequence days is presence and calm. The process does the work."}
+      ]}],
+      "check": {"q": "Why suspend access instead of deleting it?", "options": ["A suspension can be undone in minutes if it was wrong.", "Deletion takes too long to carry out.", "Auditors forbid deletion."], "answer": 0, "why": "Three of the 61 were managers on leave. Reversible actions made that a small fix."}
+    },
+    "day81": {"id": "w12-d81", "title": "Day 81, Tuesday: External Fieldwork Closes", "scenes": [
+      {"title": "Zero findings", "lines": [
+        {"who": "adrian", "text": "The final fieldwork day. The outcome: zero formal findings.", "doc": "fieldout", "hl": "f"},
+        {"who": "adrian", "text": "Three management actions, all self-identified, and all already remediated or scheduled: the late-review alert, the verification-call standard, and the comment-quality form field.", "doc": "fieldout", "hl": "m"},
+        {"who": "adrian", "text": "The lead auditor's closing line to Ellen, which Laura relayed with visible pleasure."},
+        {"who": "auditor", "to": "Ellen", "text": "This is the cleanest access-control operation we've tested this year, and the fastest to evidence."},
+        {"who": "adrian", "text": "That's what ninety days of boring looks like from the outside."}
+      ]},
+      {"title": "Where the credit goes", "lines": [
+        {"who": "adrian", "text": "I made sure the credit traveled down. The team's channel got the quote. Dan's name went to Laura in writing.", "doc": "fieldout", "hl": "c1,c2"},
+        {"who": "adrian", "text": "And I told Priya explicitly which mechanisms produced the result: the transport board, the evidence machine, and the rubric.", "doc": "fieldout", "hl": "c3"},
+        {"who": "adrian", "text": "Leaders who bank audit credit personally will need it, and find the team no longer produces it."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Close audits by redistributing the credit, with specifics: which mechanism, whose idea."},
+        {"who": "coach", "text": "The audit result is a team product. The leader's job is making the team feel that, and want to do it again next quarter."}
+      ]}],
+      "check": {"q": "What did Adrian do with the credit for a clean audit?", "options": ["Passed it down with specifics: the team, Dan by name, and the mechanisms.", "Kept it for his own review.", "Gave it all to the client."], "answer": 0, "why": "The audit result is a team product."}
+    },
+    "day82": {"id": "w12-d82", "title": "Day 82, Wednesday: The Storm's Residue", "scenes": [
+      {"title": "Recovery, scheduled", "lines": [
+        {"who": "adrian", "text": "The post-peak residue check. Pre-scheduled on Day 74, kept today.", "doc": "residue3"},
+        {"who": "adrian", "text": "Chloe gets two recovery days, and her stretch deadline moved. She carried the heaviest load.", "doc": "residue3", "hl": "chloe"},
+        {"who": "adrian", "text": "Tom's surge is recognized in the client review.", "doc": "residue3", "hl": "tom"},
+        {"who": "adrian", "text": "Jordan's verification work, named in standup, with specifics.", "doc": "residue3", "hl": "jordan"},
+        {"who": "adrian", "to": "Jordan, in standup", "text": "Your same-day rejection verification kept the SLA at one hundred percent during peak.", "doc": "residue3", "hl": "jordan"},
+        {"who": "adrian", "text": "And Grace, debriefed. Her first fortnight absorbed a campaign and fieldwork. She's tired and proud, the correct combination.", "doc": "residue3", "hl": "grace"},
+        {"who": "adrian", "text": "No resignations, no blowups, no quiet quitting. The pre-storm provisioning, plus the residue care, did exactly what they were designed to do."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Post-peak recovery is scheduled like the peak was: rest days, deadline moves, and public recognition with specifics."},
+        {"who": "coach", "text": "The quarter's last impression on the team is the residue week, not the deadline day."}
+      ]}],
+      "check": {"q": "What makes recognition count?", "options": ["It is public, and specific about what the person did.", "It is given to everyone equally.", "It comes with a longer shift."], "answer": 0, "why": "Public recognition with specifics, scheduled like the peak itself."}
+    },
+    "day83": {"id": "w12-d83", "title": "Day 83, Thursday: The Quarter's Real Numbers", "scenes": [
+      {"title": "The books", "lines": [
+        {"who": "adrian", "text": "I closed the books.", "doc": "qnums"},
+        {"who": "adrian", "text": "Tickets: down fourteen percent against the quarter's start. First-response SLA: 99.1%. Zero P1s in production all quarter. That is the Day 38 drill's real-world proof.", "doc": "qnums", "hl": "n1,n2,n3"},
+        {"who": "adrian", "text": "Zero audit findings. SoD violations: down twenty-one percent. Automation: fourteen hours a month, and climbing. Cost per ticket: down eighteen percent.", "doc": "qnums", "hl": "n4,n5,n6,n7"},
+        {"who": "adrian", "text": "The team: one promotion, one performance turnaround, zero attrition, one hire landed.", "doc": "qnums", "hl": "n8"},
+        {"who": "sam", "text": "Which of those does the CIO remember?"},
+        {"who": "adrian", "text": "The three numbers Ellen will repeat: zero findings, cost down, zero resignations. Every other number is for people who read appendixes.", "doc": "qnums", "hl": "trio"}
+      ]},
+      {"title": "Three tellings", "lines": [
+        {"who": "adrian", "text": "Priya presented upward. Laura presented to Ellen. And I wrote the internal story for the team.", "doc": "qnums", "hl": "layers"},
+        {"who": "adrian", "text": "Because they did the work, and because next quarter's bar starts with what they believe they are."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Quarterly numbers need three layers. The [[executive trio|exec-trio]]: risk, cost and people. The management tree, with the full KPI deltas. And the team story: what we did, in their vocabulary."},
+        {"who": "coach", "text": "Same data, three languages. Fluency in all three is the lead's job, not the analyst's."}
+      ]}],
+      "check": {"q": "Which three numbers will the CIO repeat?", "options": ["Zero findings, cost down, zero resignations.", "Tickets, transports and transactions.", "Hours, overtime and holidays."], "answer": 0, "why": "One number each for risk, cost and people."}
+    },
+    "day84": {"id": "w12-d84", "title": "Day 84, Friday: Sam, Sit In", "scenes": [
+      {"title": "Eleven questions", "lines": [
+        {"who": "adrian", "text": "Today you officially sat in, Sam. Every meeting, every review, the bridge channel open on your second screen."},
+        {"who": "adrian", "text": "Your only task this week: write down every question you couldn't answer from the room.", "doc": "qledger"},
+        {"who": "sam", "text": "By the end of the day I had eleven.", "doc": "qledger", "hl": "total"},
+        {"who": "adrian", "text": "And they were the right eleven. Half were about why things worked, not what.", "doc": "qledger", "hl": "total"},
+        {"who": "adrian", "text": "We triaged them. Six answerable from the trilogy and the course: assigned reading, with dates. Three answerable by shadowing next week: scheduled.", "doc": "qledger", "hl": "q1,q2"},
+        {"who": "adrian", "text": "And two that were genuinely undocumented. Those went into the ledger as gaps I filled tonight.", "doc": "qledger", "hl": "q3"},
+        {"who": "sam", "text": "Which two?"},
+        {"who": "adrian", "text": "The plant escalation preferences. And the unwritten rule that Pune's festival calendar drives the rota.", "doc": "qledger", "hl": "q3"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Structure any takeover shadowing with a [[question ledger|question-ledger]]: capture, triage into documentation, shadowing or real gap, and assign with dates."},
+        {"who": "coach", "text": "The gaps it surfaces are the actual handover scope. Everything else is paperwork."}
+      ]}],
+      "check": {"q": "What was Sam's one task while sitting in?", "options": ["Write down every question that could not be answered from the room.", "Take the minutes of each meeting.", "Fix one ticket a day."], "answer": 0, "why": "The gaps the questions surface are the real handover scope."}
+    },
+    "day85": {"id": "w12-d85", "title": "Day 85, Saturday: The Ledger, Near-Complete", "scenes": [
+      {"title": "Section by section", "lines": [
+        {"who": "adrian", "text": "The succession ledger, section by section.", "doc": "ledger2"},
+        {"who": "adrian", "text": "Recurring meetings: purpose, agenda, owner, frequency. The stakeholder map, with preferences.", "doc": "ledger2", "hl": "l1,l2"},
+        {"who": "adrian", "text": "Laura: numbers first. Ellen: the trio metrics. Marcus: early evidence. Kenji: the Monday slot.", "doc": "ledger2", "hl": "l2"},
+        {"who": "adrian", "text": "The escalation ladder. The KPI tree, with data sources. The [[calendar of controls|control-calendar]]: who runs what, when, with which runbook.", "doc": "ledger2", "hl": "l3,l4,l5"},
+        {"who": "adrian", "text": "The risk register, with trigger signals. The roster rules. The campaign [[playbooks|playbook]]. The audit evidence machine inventory.", "doc": "ledger2", "hl": "l6,l7,l8,l9"},
+        {"who": "adrian", "text": "Budget lines, each with its named defender.", "doc": "ledger2", "hl": "l10"},
+        {"who": "adrian", "text": "And the [[failure modes|failure-modes]]: every mistake this quarter, and what it taught. Mine first. Day 39's too.", "doc": "ledger2", "hl": "l11"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "A succession ledger covers meetings, stakeholders, escalations, metrics, the calendar of controls, risks, rosters, playbooks and failure modes."},
+        {"who": "coach", "text": "The failure-modes section is the one that makes the next leader faster than you were."},
+        {"who": "coach", "text": "Write yours assuming your successor is smart, but has no memory of your context."}
+      ]}],
+      "check": {"q": "Which ledger section makes the next leader faster than you were?", "options": ["The failure modes: every mistake and what it taught.", "The budget lines.", "The list of recurring meetings."], "answer": 0, "why": "A successor who knows your mistakes does not have to repeat them."}
+    },
+    "day86": {"id": "w12-d86", "title": "Day 86, Sunday: Week Twelve Review", "scenes": [
+      {"title": "The last chapter", "lines": [
+        {"who": "adrian", "text": "The audit closed clean. The campaign closed at 96.4%. The quarter's numbers are banked. The ledger is at ninety-five percent.", "doc": "notebook12", "hl": "q1"},
+        {"who": "sam", "text": "And the one big thing for the final week?"},
+        {"who": "adrian", "text": "You run it. I watch.", "doc": "notebook12", "hl": "q5"},
+        {"who": "adrian", "text": "The journal's last chapter starts tomorrow."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "If the last week of a quarter is when the successor takes the chair, the quarter's final deliverable is proof of succession."},
+        {"who": "coach", "text": "That is also the strongest budget and retention argument a leader can make."}
+      ]}],
+      "check": {"q": "What is the quarter's final deliverable?", "options": ["Proof of succession: the successor running the workstream.", "A longer KPI report.", "A new escalation ladder."], "answer": 0, "why": "A workstream that survives its leader is the strongest argument there is."}
+    }
+  }
+}

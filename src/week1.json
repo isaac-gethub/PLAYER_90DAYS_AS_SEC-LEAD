@@ -1,0 +1,2348 @@
+{
+ "app": {
+  "title": "Ninety Days at the Helm",
+  "subtitle": "A GRC and Security Lead's quarter, told so a project manager can run the workstream",
+  "setting": "NorthBridge Consulting at Meridian Global Foods: 14,000 users, nine plants, seven people across three time zones."
+ },
+ "cast": {
+  "adrian": {
+   "name": "Adrian Cole",
+   "role": "Delivery Lead, GRC, Security and Fiori support",
+   "org": "NorthBridge Consulting",
+   "voice": "en_US-ryan-medium",
+   "hue": 215
+  },
+  "sam": {
+   "name": "Sam Whitaker",
+   "role": "Project manager, shadowing Adrian to take over",
+   "org": "NorthBridge Consulting",
+   "voice": "en_US-hfc_male-medium",
+   "hue": 172
+  },
+  "jordan": {
+   "name": "Jordan Ellis",
+   "role": "Junior consultant",
+   "org": "NorthBridge Consulting",
+   "voice": "en_US-joe-medium",
+   "hue": 95
+  },
+  "dev": {
+   "name": "Dev Patel",
+   "role": "Security Consultant, mid-level",
+   "org": "NorthBridge Consulting",
+   "voice": "en_US-kusal-medium",
+   "hue": 22
+  },
+  "dan": {
+   "name": "Dan Reyes",
+   "role": "Lead Consultant, senior GRC, Security and Fiori",
+   "org": "NorthBridge Consulting",
+   "voice": "en_US-john-medium",
+   "hue": 280
+  },
+  "coach": {
+   "name": "PM Lesson",
+   "role": "The lesson for a project manager",
+   "org": "",
+   "voice": "en_US-lessac-medium",
+   "hue": 45
+  },
+  "tom": {
+   "name": "Tom Bradley",
+   "role": "Client Security Administrator",
+   "org": "Meridian Global Foods",
+   "voice": "en_US-bryce-medium",
+   "hue": 340
+  },
+  "laura": {
+   "name": "Laura Kim",
+   "role": "Client Security Lead",
+   "org": "Meridian Global Foods",
+   "voice": "en_US-hfc_female-medium",
+   "hue": 250
+  },
+  "markus": {
+   "name": "Markus Weber",
+   "role": "Basis and Security L3, onshore",
+   "org": "NorthBridge Consulting",
+   "voice": "en_US-norman-medium",
+   "hue": 0
+  },
+  "chloe": {
+   "name": "Chloe Bennett",
+   "role": "Security Consultant, onshore",
+   "org": "NorthBridge Consulting",
+   "voice": "en_US-kristin-medium",
+   "hue": 140
+  },
+  "sofia": {
+   "name": "Sofia Almeida",
+   "role": "Fiori specialist, offshore (Lisbon)",
+   "org": "NorthBridge Consulting",
+   "voice": "en_GB-jenny_dioco-medium",
+   "hue": 70
+  },
+  "arjun": {
+   "name": "Arjun Nair",
+   "role": "GRC specialist, offshore (Pune)",
+   "org": "NorthBridge Consulting",
+   "voice": "en_US-reza_ibrahim-medium",
+   "hue": 195
+  },
+  "priya": {
+   "name": "Priya Raghavan",
+   "role": "Engagement Manager, Adrian's manager",
+   "org": "NorthBridge Consulting",
+   "voice": "en_GB-cori-medium",
+   "hue": 305
+  }
+ },
+ "glossary": {
+  "engagement-manager": {
+   "term": "Engagement Manager",
+   "def": "The consulting firm's manager who owns the client relationship and the contract. The delivery lead reports to this person."
+  },
+  "workstream": {
+   "term": "Workstream",
+   "def": "One defined stream of work inside a larger engagement, with its own lead, team and targets. Here it is GRC, Security and Fiori support."
+  },
+  "queue": {
+   "term": "Ticket queue",
+   "def": "The list of open requests and problems waiting for the team, worked in order of priority."
+  },
+  "provisioned": {
+   "term": "Provisioned",
+   "def": "The access has really been set up: the user account exists and the right roles are assigned in the system."
+  },
+  "risk-analysis": {
+   "term": "Risk analysis",
+   "def": "A GRC check that looks at what access a person holds and reports combinations that could allow error or fraud."
+  },
+  "firefighter": {
+   "term": "Firefighter access",
+   "def": "Strong emergency access that a person borrows for a short, recorded period instead of holding it permanently. SAP GRC calls this Emergency Access Management (EAM)."
+  },
+  "audit-ready": {
+   "term": "Audit-ready",
+   "def": "The evidence that controls worked is already collected and can be handed to an auditor without a scramble."
+  },
+  "standup": {
+   "term": "Standup",
+   "def": "A short daily team meeting where each person gives a quick update. Here: sixty seconds each."
+  },
+  "blocked": {
+   "term": "Blocked",
+   "def": "Work that cannot move forward until someone else acts or something else is fixed."
+  },
+  "informal-leader": {
+   "term": "Informal leader",
+   "def": "The person the team follows in practice, whatever the organisation chart says."
+  },
+  "itsm": {
+   "term": "ITSM",
+   "def": "IT Service Management: the tool and the process for logging, assigning and tracking tickets."
+  },
+  "servicenow": {
+   "term": "ServiceNow",
+   "def": "A widely used ITSM product. At Meridian it holds the ticket queue."
+  },
+  "sla": {
+   "term": "SLA",
+   "def": "Service Level Agreement: the response and resolution times promised to the client for each ticket priority."
+  },
+  "sla-compliance": {
+   "term": "SLA compliance",
+   "def": "The share of tickets that met the promised time. 96.8% means about 3 tickets in every 100 missed it."
+  },
+  "grc": {
+   "term": "GRC",
+   "def": "Governance, Risk and Compliance: the SAP system that controls who may get which access and checks that access for risk."
+  },
+  "violation": {
+   "term": "Violation",
+   "def": "One finding from risk analysis: a user holds access that breaks a segregation of duties rule, such as being able to both create a vendor and pay that vendor."
+  },
+  "mitigation": {
+   "term": "Mitigation",
+   "def": "A documented check that makes up for a risk that cannot be removed, such as a monthly review. Each mitigation has an expiry date and must be renewed."
+  },
+  "aging": {
+   "term": "Aging",
+   "def": "How long items have been open. A growing pile of old items is an early warning sign."
+  },
+  "reset-unlock": {
+   "term": "Password reset and unlock",
+   "def": "The simplest tickets: a user forgot a password or locked the account by typing it wrong too often."
+  },
+  "access-request": {
+   "term": "Access request",
+   "def": "A request for a user to be given, changed or lose access. It is approved and risk-checked before the access is set up."
+  },
+  "fiori-tile": {
+   "term": "Fiori tile",
+   "def": "A square on the SAP Fiori launchpad that opens an app. A missing tile is one of the most common user complaints."
+  },
+  "role": {
+   "term": "Role",
+   "def": "A named bundle of permissions in SAP. Users get access by being assigned roles, and a role fix corrects what a role allows."
+  },
+  "incident": {
+   "term": "Incident",
+   "def": "Something that is broken or blocked right now, as opposed to a routine request."
+  },
+  "eam-review": {
+   "term": "EAM review",
+   "def": "The check, after emergency (firefighter) access was used, that the session was legitimate and the log was reviewed."
+  },
+  "audit-pull": {
+   "term": "Audit pull",
+   "def": "Collecting evidence an auditor has asked for, such as user lists, approvals or logs."
+  },
+  "recert": {
+   "term": "Recertification (recert)",
+   "def": "A periodic review in which managers confirm or remove the access their people hold."
+  },
+  "unit-economics": {
+   "term": "Unit economics",
+   "def": "What one unit of the service costs and earns. Here the unit is a ticket."
+  },
+  "preventive": {
+   "term": "Preventive work",
+   "def": "Fixing the cause so a whole class of tickets stops arriving, instead of handling each ticket as it comes."
+  },
+  "audit-finding": {
+   "term": "Audit finding",
+   "def": "A weakness an auditor formally reports. The target is zero."
+  },
+  "priority": {
+   "term": "Priority (P1 to P4)",
+   "def": "How urgent a ticket is. P1 is the most urgent and has the shortest promised response time."
+  },
+  "breach": {
+   "term": "SLA breach",
+   "def": "A ticket that missed its promised response or resolution time."
+  },
+  "auto-assign": {
+   "term": "Auto-assignment rule",
+   "def": "A setting in the ticket tool that gives a new ticket to a person or group straight away, so it cannot sit unowned."
+  },
+  "one-on-one": {
+   "term": "One-on-one",
+   "def": "A private, regular conversation between a lead and one team member."
+  },
+  "raci": {
+   "term": "RACI",
+   "def": "A chart of who is Responsible, Accountable, Consulted and Informed for each piece of work."
+  },
+  "key-person-risk": {
+   "term": "Key-person risk",
+   "def": "The danger that only one person knows how to do something important. If they are away, the work stops."
+  },
+  "basis": {
+   "term": "Basis",
+   "def": "The SAP technical administration team: system health, background jobs, transports and connections between systems."
+  },
+  "production": {
+   "term": "Production",
+   "def": "The live SAP system the business runs on. A mistake here affects real work."
+  },
+  "transport": {
+   "term": "Transport",
+   "def": "The package that carries a change, such as a role change, from the development system through test to production."
+  },
+  "quality-gate": {
+   "term": "Quality gate",
+   "def": "A fixed checkpoint that work must pass before it moves on, such as a second person's review."
+  },
+  "trb": {
+   "term": "Transport review board",
+   "def": "A short weekly meeting that looks at the changes about to move to production with fresh eyes."
+  },
+  "escalation": {
+   "term": "Escalation",
+   "def": "Raising a problem to a more senior person because it is not being solved at the working level."
+  },
+  "cio": {
+   "term": "CIO",
+   "def": "Chief Information Officer: the executive responsible for the company's IT."
+  },
+  "internal-audit": {
+   "term": "Internal audit",
+   "def": "The company's own team that tests whether controls are working and reports what it finds."
+  },
+  "power-interest": {
+   "term": "Power and interest grid",
+   "def": "A two-by-two chart placing each stakeholder by how much power they hold and how much they care about your work."
+  },
+  "stakeholder-map": {
+   "term": "Stakeholder map",
+   "def": "A one-page picture of who is affected by your work, what each wants, and how you will keep each engaged."
+  },
+  "arm": {
+   "term": "ARM request",
+   "def": "An access request raised in SAP GRC Access Request Management, where it is approved, risk-checked and then provisioned."
+  },
+  "kpi-tree": {
+   "term": "KPI tree",
+   "def": "A one-page set of Key Performance Indicators grouped into branches, each with an owner and a target."
+  },
+  "reopen-rate": {
+   "term": "Reopen rate",
+   "def": "The share of closed tickets that come back because the fix did not hold. A signal of quality."
+  },
+  "backlog-age": {
+   "term": "Backlog age",
+   "def": "How old the open tickets are."
+  },
+  "sod": {
+   "term": "SoD",
+   "def": "Segregation of Duties: the rule that one person should not hold two powers that together allow fraud or error."
+  },
+  "firefighter-log": {
+   "term": "Firefighter log",
+   "def": "The record of everything done during an emergency access session. Someone must review each one."
+  },
+  "deprovisioning": {
+   "term": "Deprovisioning",
+   "def": "Removing access when a person leaves or changes job."
+  },
+  "owner": {
+   "term": "Owner",
+   "def": "The one named person answerable for a metric, a risk or a task."
+  },
+  "baseline": {
+   "term": "Baseline",
+   "def": "The starting value of a measure, recorded so later change can be seen."
+  },
+  "on-call": {
+   "term": "On-call",
+   "def": "Being the person who must respond if something breaks outside normal hours."
+  },
+  "batch-job": {
+   "term": "Batch job",
+   "def": "A program scheduled to run in the background without a user, often overnight."
+  },
+  "rfc": {
+   "term": "RFC",
+   "def": "Remote Function Call: a stored connection one SAP system uses to call another. It holds a user and a password."
+  },
+  "root-cause": {
+   "term": "Root cause",
+   "def": "The underlying reason a problem happened, as opposed to its symptom."
+  },
+  "runbook": {
+   "term": "Runbook",
+   "def": "Written step-by-step instructions for a routine task or a known problem."
+  },
+  "lock": {
+   "term": "Lock",
+   "def": "SAP's marker that a record is being edited, so nobody else can change it at the same time. Stale locks are viewed in transaction SM12."
+  },
+  "triage": {
+   "term": "Triage",
+   "def": "Sorting incoming work by urgency and deciding who handles it."
+  },
+  "handoff-note": {
+   "term": "Handoff note",
+   "def": "The written summary one shift leaves for the next, so no work or warning is lost."
+  },
+  "kb": {
+   "term": "KB",
+   "def": "Knowledge base: the team's store of written fixes and how-to articles."
+  },
+  "deferred-list": {
+   "term": "Deferred list",
+   "def": "The things a leader has consciously decided not to do yet. It needs a time limit so items do not rot."
+  },
+  "scorecard": {
+   "term": "Scorecard",
+   "def": "A short, honest summary of results against what was intended."
+  }
+ },
+ "docs": {
+  "standup": {
+   "title": "Daily standup board",
+   "kind": "Meeting format",
+   "note": "8:30 every morning. Sixty seconds each. Three answers per person.",
+   "sample": "The updates shown are sample entries.",
+   "table": {
+    "cols": [
+     "Person",
+     "Closed yesterday",
+     "Carrying today",
+     "Blocked"
+    ],
+    "rows": [
+     {
+      "k": "format",
+      "c": [
+       "Format",
+       "What you finished",
+       "What you are working on",
+       "What is stopping you, and who can unblock it"
+      ],
+      "fixed": true
+     },
+     {
+      "k": "jordan",
+      "c": [
+       "Jordan Ellis",
+       "2 access requests, 1 user unlock (each verified with the requester)",
+       "Role fix, Denver plant",
+       "Nothing"
+      ]
+     },
+     {
+      "k": "dev",
+      "c": [
+       "Dev Patel",
+       "1 ticket",
+       "2 tickets carried over",
+       "Waiting on the client"
+      ]
+     },
+     {
+      "k": "dan",
+      "c": [
+       "Dan Reyes",
+       "Reordered the day: Denver role fix moved to the top",
+       "Fiori tile ticket (taken from Jordan)",
+       "Nothing"
+      ]
+     }
+    ]
+   }
+  },
+  "queue": {
+   "title": "ITSM queue (ServiceNow)",
+   "kind": "Dashboard 1 of 4",
+   "note": "What is open right now, by priority, against the response target for each priority.",
+   "sample": "Response targets are from the story. Open counts are sample data.",
+   "table": {
+    "cols": [
+     "Priority",
+     "Response target",
+     "Open now",
+     "Oldest open"
+    ],
+    "rows": [
+     {
+      "k": "p1",
+      "c": [
+       "P1",
+       "15 minutes, continuous work",
+       "0",
+       "none"
+      ]
+     },
+     {
+      "k": "p2",
+      "c": [
+       "P2",
+       "1 hour",
+       "2",
+       "3 hours"
+      ]
+     },
+     {
+      "k": "p3",
+      "c": [
+       "P3",
+       "4 hours",
+       "17",
+       "2 days"
+      ]
+     },
+     {
+      "k": "p4",
+      "c": [
+       "P4",
+       "3 business days",
+       "27",
+       "9 days"
+      ]
+     }
+    ]
+   }
+  },
+  "sla": {
+   "title": "SLA report, last month",
+   "kind": "Dashboard 2 of 4",
+   "note": "How many tickets met the promised first-response time.",
+   "sample": "The 96.8% total, the 410 tickets and the single P2 breach are from the story. The split by priority is sample data.",
+   "table": {
+    "cols": [
+     "Priority",
+     "Tickets",
+     "Met target",
+     "Compliance"
+    ],
+    "rows": [
+     {
+      "k": "p1",
+      "c": [
+       "P1",
+       "2",
+       "2",
+       "100%"
+      ]
+     },
+     {
+      "k": "p2",
+      "c": [
+       "P2",
+       "31",
+       "30",
+       "96.8%"
+      ]
+     },
+     {
+      "k": "p3",
+      "c": [
+       "P3",
+       "147",
+       "140",
+       "95.2%"
+      ]
+     },
+     {
+      "k": "p4",
+      "c": [
+       "P4",
+       "230",
+       "225",
+       "97.8%"
+      ]
+     },
+     {
+      "k": "total",
+      "c": [
+       "All tickets",
+       "410",
+       "397",
+       "96.8%"
+      ],
+      "flag": "red"
+     }
+    ]
+   }
+  },
+  "grc": {
+   "title": "GRC risk-analysis summary",
+   "kind": "Dashboard 3 of 4",
+   "note": "The access risk position across all users.",
+   "sample": "The three headline figures are from the story. The split by risk level is sample data.",
+   "table": {
+    "cols": [
+     "Measure",
+     "Count"
+    ],
+    "rows": [
+     {
+      "k": "violations",
+      "c": [
+       "Violations, total",
+       "412"
+      ]
+     },
+     {
+      "k": "new",
+      "c": [
+       "New this month",
+       "38"
+      ]
+     },
+     {
+      "k": "expiring",
+      "c": [
+       "Mitigations expiring in 60 days",
+       "6"
+      ]
+     },
+     {
+      "k": "high",
+      "c": [
+       "High risk",
+       "61"
+      ]
+     },
+     {
+      "k": "medium",
+      "c": [
+       "Medium risk",
+       "233"
+      ]
+     },
+     {
+      "k": "low",
+      "c": [
+       "Low risk",
+       "118"
+      ]
+     }
+    ]
+   }
+  },
+  "trend": {
+   "title": "Monthly ticket trend",
+   "kind": "Dashboard 4 of 4",
+   "note": "Tickets received per month. The direction matters more than any single month.",
+   "sample": "Last month's 410 is from the story. Earlier months are sample data.",
+   "bars": {
+    "unit": "tickets",
+    "items": [
+     [
+      "5 months ago",
+      452
+     ],
+     [
+      "4 months ago",
+      441
+     ],
+     [
+      "3 months ago",
+      433
+     ],
+     [
+      "2 months ago",
+      426
+     ],
+     [
+      "Last month",
+      410
+     ]
+    ]
+   }
+  },
+  "ticketmix": {
+   "title": "Ticket mix, last month",
+   "kind": "Queue analysis",
+   "note": "What the 410 tickets were, by class.",
+   "sample": "Shares and the 410 total are from the story. Ticket counts are worked out from them.",
+   "table": {
+    "cols": [
+     "Ticket class",
+     "Share",
+     "Tickets"
+    ],
+    "rows": [
+     {
+      "k": "resets",
+      "c": [
+       "Password resets and unlocks",
+       "30%",
+       "123"
+      ]
+     },
+     {
+      "k": "access",
+      "c": [
+       "Access requests",
+       "20%",
+       "82"
+      ]
+     },
+     {
+      "k": "fiori",
+      "c": [
+       "Fiori tile issues",
+       "15%",
+       "about 62"
+      ]
+     },
+     {
+      "k": "role",
+      "c": [
+       "Role fixes",
+       "10%",
+       "41"
+      ]
+     },
+     {
+      "k": "rest",
+      "c": [
+       "Incidents, EAM reviews, audit pulls, recert admin",
+       "25%",
+       "about 102"
+      ]
+     },
+     {
+      "k": "total",
+      "c": [
+       "All tickets",
+       "100%",
+       "410"
+      ]
+     }
+    ]
+   }
+  },
+  "economics": {
+   "title": "Unit economics of the workstream",
+   "kind": "One-slide summary",
+   "note": "The numbers every improvement proposal is argued from.",
+   "sample": "Figures are from the story. The story gives no fee, so cost per ticket is shown as a formula.",
+   "table": {
+    "cols": [
+     "Measure",
+     "Value"
+    ],
+    "rows": [
+     {
+      "k": "month",
+      "c": [
+       "Tickets per month",
+       "410"
+      ]
+     },
+     {
+      "k": "year",
+      "c": [
+       "Tickets per year",
+       "about 4,900"
+      ]
+     },
+     {
+      "k": "cost",
+      "c": [
+       "Cost per ticket",
+       "Monthly fee divided by 410"
+      ]
+     },
+     {
+      "k": "preventable",
+      "c": [
+       "Preventable or automatable",
+       "about 70%"
+      ]
+     },
+     {
+      "k": "killed",
+      "c": [
+       "Already removed by preventive work",
+       "one third"
+      ]
+     }
+    ]
+   }
+  },
+  "slamatrix": {
+   "title": "SLA matrix",
+   "kind": "Service commitment",
+   "note": "The first-response time promised for each priority.",
+   "sample": "All entries are from the story.",
+   "table": {
+    "cols": [
+     "Priority",
+     "First response",
+     "Note"
+    ],
+    "rows": [
+     {
+      "k": "p1",
+      "c": [
+       "P1",
+       "15 minutes",
+       "Continuous work until fixed"
+      ]
+     },
+     {
+      "k": "p2",
+      "c": [
+       "P2",
+       "1 hour",
+       "One breach last month: sat unassigned over lunch"
+      ]
+     },
+     {
+      "k": "p3",
+      "c": [
+       "P3",
+       "4 hours",
+       ""
+      ]
+     },
+     {
+      "k": "p4",
+      "c": [
+       "P4",
+       "3 business days",
+       ""
+      ]
+     }
+    ]
+   }
+  },
+  "oneonone": {
+   "title": "One-on-one notes",
+   "kind": "Meeting notes",
+   "note": "Thirty minutes each. The same three questions for everyone.",
+   "sample": "Notes are summarised from the story.",
+   "table": {
+    "cols": [
+     "Person",
+     "What I heard",
+     "What I did with it"
+    ],
+    "rows": [
+     {
+      "k": "format",
+      "c": [
+       "Three questions",
+       "What's working? What's broken? What do you need?",
+       "Listen first, promise no surprises"
+      ],
+      "fixed": true
+     },
+     {
+      "k": "dan",
+      "c": [
+       "Dan Reyes",
+       "Carries the technical identity of the team; problems route to him",
+       "Noted: informal leader, heavy dependency"
+      ]
+     },
+     {
+      "k": "arjun",
+      "c": [
+       "Arjun Nair",
+       "Runs Pune's overnight queue and wrote half the GRC monitoring; wants growth, not praise",
+       "Noted for a growth plan"
+      ]
+     },
+     {
+      "k": "sofia",
+      "c": [
+       "Sofia Almeida",
+       "Holds the Fiori knowledge alone",
+       "Logged as a key-person risk"
+      ]
+     },
+     {
+      "k": "chloe",
+      "c": [
+       "Chloe Bennett",
+       "Wants stretch work and is ready for it",
+       "Noted"
+      ]
+     },
+     {
+      "k": "jordan",
+      "c": [
+       "Jordan Ellis",
+       "Well trained by Dan's program; needs real tickets, not shadowing",
+       "Noted"
+      ]
+     },
+     {
+      "k": "dev",
+      "c": [
+       "Dev Patel",
+       "Described everything that is broken except his own work",
+       "Pattern noted, no action yet"
+      ]
+     },
+     {
+      "k": "markus",
+      "c": [
+       "Markus Weber",
+       "Nobody reviews the security transports with fresh eyes since Priya left",
+       "Restart a weekly transport review"
+      ]
+     }
+    ]
+   }
+  },
+  "risklog": {
+   "title": "Risk log, first entries",
+   "kind": "Risk register",
+   "note": "Each risk gets one owner and one next step.",
+   "sample": "The two risks and the next steps are from the story. The wording of why each matters is sample text.",
+   "table": {
+    "cols": [
+     "Risk",
+     "Why it matters",
+     "Owner",
+     "Next step"
+    ],
+    "rows": [
+     {
+      "k": "sofia",
+      "c": [
+       "Key-person risk: Fiori knowledge held by one person",
+       "If she is away, Fiori problems stall",
+       "Adrian",
+       "On the deferred list, with a three-week limit"
+      ]
+     },
+     {
+      "k": "transport",
+      "c": [
+       "Lapsed quality gate: no fresh-eyes review of security transports",
+       "Changes reach production roles daily",
+       "Adrian",
+       "Weekly 30-minute transport review board, Adrian in the chair"
+      ]
+     }
+    ]
+   }
+  },
+  "stakemap": {
+   "title": "Stakeholder map",
+   "kind": "Power and interest grid",
+   "note": "Drawn in pencil. Redrawn every Monday morning for ten minutes.",
+   "sample": "All entries are from the story.",
+   "table": {
+    "cols": [
+     "Stakeholder",
+     "Power",
+     "Interest",
+     "Engagement move",
+     "What they want"
+    ],
+    "rows": [
+     {
+      "k": "laura",
+      "c": [
+       "Laura Kim, client Security Lead",
+       "High",
+       "High",
+       "Manage closely, weekly touch",
+       "Us in the room before problems become escalations"
+      ]
+     },
+     {
+      "k": "ellen",
+      "c": [
+       "Ellen Marsh, CIO",
+       "High",
+       "Medium",
+       "Brief monthly, only with numbers",
+       "Risk down, cost flat"
+      ]
+     },
+     {
+      "k": "marcus",
+      "c": [
+       "Marcus Hale, Internal Audit",
+       "Medium",
+       "Very high",
+       "Feed early and often",
+       "Evidence on time, no surprises"
+      ]
+     },
+     {
+      "k": "kenji",
+      "c": [
+       "Kenji Sato, project teams",
+       "Medium",
+       "Medium",
+       "Collaborate, set boundaries",
+       "Speed"
+      ]
+     },
+     {
+      "k": "plants",
+      "c": [
+       "The plants",
+       "Medium",
+       "High",
+       "Respond fast, communicate faster",
+       "Never down at month-end"
+      ]
+     }
+    ]
+   }
+  },
+  "kpitree": {
+   "title": "KPI tree",
+   "kind": "One page, three branches",
+   "note": "Every metric has an owner and a target. If a number is not on the tree, it is not reported.",
+   "sample": "Figures are the ones the story gives. A dash means the story gives no figure.",
+   "table": {
+    "cols": [
+     "Branch",
+     "Metric",
+     "Baseline or target"
+    ],
+    "rows": [
+     {
+      "k": "s1",
+      "c": [
+       "Service",
+       "Ticket volume by class",
+       "410 last month"
+      ]
+     },
+     {
+      "k": "s2",
+      "c": [
+       "Service",
+       "First-response SLA %",
+       "96.8%"
+      ]
+     },
+     {
+      "k": "s3",
+      "c": [
+       "Service",
+       "Resolution SLA %",
+       "-"
+      ]
+     },
+     {
+      "k": "s4",
+      "c": [
+       "Service",
+       "Reopen rate (quality proxy)",
+       "4.2%"
+      ]
+     },
+     {
+      "k": "s5",
+      "c": [
+       "Service",
+       "Backlog age",
+       "-"
+      ]
+     },
+     {
+      "k": "r1",
+      "c": [
+       "Risk",
+       "SoD violations, count and aging",
+       "412"
+      ]
+     },
+     {
+      "k": "r2",
+      "c": [
+       "Risk",
+       "Mitigations expiring in 60 days",
+       "6"
+      ]
+     },
+     {
+      "k": "r3",
+      "c": [
+       "Risk",
+       "EAM sessions over 4 hours",
+       "-"
+      ]
+     },
+     {
+      "k": "r4",
+      "c": [
+       "Risk",
+       "Unreviewed firefighter logs",
+       "Target: zero"
+      ]
+     },
+     {
+      "k": "r5",
+      "c": [
+       "Risk",
+       "Deprovisioning SLA",
+       "Target: same day"
+      ]
+     },
+     {
+      "k": "v1",
+      "c": [
+       "Value and cost",
+       "Cost per ticket",
+       "-"
+      ]
+     },
+     {
+      "k": "v2",
+      "c": [
+       "Value and cost",
+       "% preventable tickets",
+       "about 70%"
+      ]
+     },
+     {
+      "k": "v3",
+      "c": [
+       "Value and cost",
+       "Automation hours saved",
+       "-"
+      ]
+     },
+     {
+      "k": "v4",
+      "c": [
+       "Value and cost",
+       "Audit findings",
+       "Target: zero"
+      ]
+     },
+     {
+      "k": "v5",
+      "c": [
+       "Value and cost",
+       "Tickets killed per month (Dan's metric)",
+       "-"
+      ]
+     }
+    ]
+   }
+  },
+  "oncall": {
+   "title": "On-call log, Saturday",
+   "kind": "Incident log",
+   "note": "Check evidence, touch only what is needed, write it down, fix the runbook.",
+   "sample": "Both incidents are from the story.",
+   "table": {
+    "cols": [
+     "Incident",
+     "What happened",
+     "Fix",
+     "Root cause"
+    ],
+    "rows": [
+     {
+      "k": "i1",
+      "c": [
+       "Failed GRC batch job",
+       "RFC password rotated incompletely",
+       "Fixed in 25 minutes",
+       "A runbook gap; runbook corrected"
+      ]
+     },
+     {
+      "k": "i2",
+      "c": [
+       "Lock errors at Memphis",
+       "A dead session holding locks (SM12)",
+       "Owner verified before anything was touched",
+       "-"
+      ]
+     }
+    ]
+   }
+  },
+  "loadlist": {
+   "title": "What would cut the on-call load",
+   "kind": "Markus's list, in order",
+   "note": "Asked of the engineer who carries the load, not worked out from a spreadsheet.",
+   "sample": "All four items are from the story.",
+   "table": {
+    "cols": [
+     "Step",
+     "Change"
+    ],
+    "rows": [
+     {
+      "k": "l1",
+      "c": [
+       "1",
+       "Better monitoring: page only when action is needed"
+      ]
+     },
+     {
+      "k": "l2",
+      "c": [
+       "2",
+       "Better handoffs: fewer re-triages"
+      ]
+     },
+     {
+      "k": "l3",
+      "c": [
+       "3",
+       "Fewer noisy alerts: tuning"
+      ]
+     },
+     {
+      "k": "l4",
+      "c": [
+       "4",
+       "Dev could handle the Saturday password queue, if he were ready"
+      ]
+     }
+    ]
+   }
+  },
+  "handoff": {
+   "title": "Overnight handoff note",
+   "kind": "Shift handoff, five parts",
+   "note": "Written at 6 p.m. for the Pune team.",
+   "sample": "The watch item is from the story and the five parts are from the Thirty Days notes. The other entries are sample data.",
+   "table": {
+    "cols": [
+     "Part",
+     "Tonight's entry"
+    ],
+    "rows": [
+     {
+      "k": "a",
+      "c": [
+       "1. Active incidents",
+       "None open at 6 p.m."
+      ]
+     },
+     {
+      "k": "b",
+      "c": [
+       "2. Changes made",
+       "RFC password rotation completed; runbook corrected"
+      ]
+     },
+     {
+      "k": "c",
+      "c": [
+       "3. Jobs re-run",
+       "GRC batch job re-run and finished"
+      ]
+     },
+     {
+      "k": "watch",
+      "c": [
+       "4. Watch items",
+       "Warehouse project has 3 transports parked. Do NOT release without Dan."
+      ]
+     },
+     {
+      "k": "e",
+      "c": [
+       "5. Who to call",
+       "Markus Weber, on call"
+      ]
+     }
+    ]
+   }
+  },
+  "notebook": {
+   "title": "Sunday notebook, week one",
+   "kind": "Weekly review",
+   "note": "Ten lines. The same five questions every week.",
+   "sample": "Answers are drawn from the week's story.",
+   "table": {
+    "cols": [
+     "Question",
+     "This week"
+    ],
+    "rows": [
+     {
+      "k": "q1",
+      "c": [
+       "What did I learn?",
+       "The numbers, the people, the stakeholders and the rhythms"
+      ]
+     },
+     {
+      "k": "q2",
+      "c": [
+       "What broke?",
+       "The weekly transport review had lapsed in the handover from Priya"
+      ]
+     },
+     {
+      "k": "q3",
+      "c": [
+       "What did I fix?",
+       "Took the transport-review chair; to be formalized Monday"
+      ]
+     },
+     {
+      "k": "q4",
+      "c": [
+       "What did I defer, and is the list growing?",
+       "Three items on the deferred list"
+      ]
+     },
+     {
+      "k": "q5",
+      "c": [
+       "What is next week's one big thing?",
+       "Formalize the transport review board"
+      ]
+     }
+    ]
+   }
+  },
+  "deferred": {
+   "title": "Deferred list",
+   "kind": "Deferral audit",
+   "note": "Things consciously not done yet, each with a time limit.",
+   "sample": "The three items and the rule are from the story.",
+   "table": {
+    "cols": [
+     "Item",
+     "On the list since"
+    ],
+    "rows": [
+     {
+      "k": "d1",
+      "c": [
+       "KB quality audit",
+       "Week 1"
+      ]
+     },
+     {
+      "k": "d2",
+      "c": [
+       "Dev's coaching",
+       "Week 1"
+      ]
+     },
+     {
+      "k": "d3",
+      "c": [
+       "Sofia's key-person risk",
+       "Week 1"
+      ]
+     },
+     {
+      "k": "rule",
+      "c": [
+       "Rule",
+       "Nothing sits here more than three weeks without a decision"
+      ],
+      "fixed": true
+     }
+    ]
+   }
+  }
+ },
+ "week": {
+  "n": 1,
+  "part": "Part One: Taking Ownership (Days 1 to 30)",
+  "title": "See Everything Before You Touch Anything",
+  "summary": "Adrian takes over the support workstream and spends his first week learning it. He changes nothing except one quality gate that had quietly lapsed.",
+  "meet": [
+   "adrian",
+   "sam",
+   "dan",
+   "jordan",
+   "dev",
+   "chloe",
+   "markus",
+   "sofia",
+   "arjun",
+   "priya",
+   "laura",
+   "tom"
+  ],
+  "days": [
+   {
+    "n": 1,
+    "dow": "Monday",
+    "title": "The Chair I'm In",
+    "ready": true
+   },
+   {
+    "n": 2,
+    "dow": "Tuesday",
+    "title": "The Economics of a Ticket Queue",
+    "ready": true
+   },
+   {
+    "n": 3,
+    "dow": "Wednesday",
+    "title": "One-on-Ones: The Real Org Chart",
+    "ready": true
+   },
+   {
+    "n": 4,
+    "dow": "Thursday",
+    "title": "Stakeholder Map, Drawn in Pencil",
+    "ready": true
+   },
+   {
+    "n": 5,
+    "dow": "Friday",
+    "title": "The KPI Tree",
+    "ready": true
+   },
+   {
+    "n": 6,
+    "dow": "Saturday",
+    "title": "Riding Along on On-Call",
+    "ready": true
+   },
+   {
+    "n": 7,
+    "dow": "Sunday",
+    "title": "Week One Review",
+    "ready": true
+   }
+  ],
+  "intro": {
+   "id": "w1-intro",
+   "title": "Week 1 overview",
+   "scenes": [
+    {
+     "title": "What this week is for",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "Sam, welcome to week one. The theme is simple: see everything before you touch anything."
+      },
+      {
+       "who": "adrian",
+       "text": "This week I run the [[standup|standup]] the way Priya ran it, learn what a [[ticket queue|queue]] really costs, sit down with every person on the team, map the stakeholders, and build the one page of numbers we will steer by."
+      },
+      {
+       "who": "sam",
+       "text": "So there are no fixes this week at all?"
+      },
+      {
+       "who": "adrian",
+       "text": "One exception. A weekly transport review had quietly lapsed, and I take that chair back. Everything else waits until I understand the machine."
+      },
+      {
+       "who": "adrian",
+       "text": "By Sunday you will know the numbers, the people, the stakeholders and the rhythms. Let's start with Monday."
+      }
+     ]
+    }
+   ]
+  },
+  "day1": {
+   "id": "w1-d1",
+   "title": "Day 1, Monday: The Chair I'm In",
+   "scenes": [
+    {
+     "title": "The chair",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "First day. The chair is the same one Priya sat in for two years. She has been promoted to [[Engagement Manager|engagement-manager]], and now I report to her."
+      },
+      {
+       "who": "adrian",
+       "text": "The team is seven people across three time zones, and the [[queue|queue]] runs around the clock."
+      },
+      {
+       "who": "adrian",
+       "text": "The client pays us to keep fourteen thousand identities correctly [[provisioned|provisioned]], [[risk-analyzed|risk-analysis]], [[firefighter|firefighter]]-governed and [[audit-ready|audit-ready]]."
+      },
+      {
+       "who": "sam",
+       "text": "That is four things I can't define yet. What is the job in one sentence?"
+      },
+      {
+       "who": "adrian",
+       "text": "Make the whole machine predictable, and make the client feel it."
+      },
+      {
+       "who": "adrian",
+       "text": "My first decision: change nothing for a week."
+      }
+     ]
+    },
+    {
+     "title": "The 8:30 standup",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "I ran the 8:30 [[standup|standup]] exactly the way Priya ran it. Sixty seconds each, in her format: closed yesterday, carrying today, [[blocked|blocked]].",
+       "doc": "standup",
+       "hl": "format"
+      },
+      {
+       "who": "adrian",
+       "to": "the team",
+       "text": "Morning, everyone. Same format as always. Jordan, start us off.",
+       "doc": "standup"
+      },
+      {
+       "who": "jordan",
+       "to": "the team",
+       "text": "Closed yesterday: two access requests and one user unlock, each verified with the requester. Carrying today: a role fix for the Denver plant. Blocked: nothing.",
+       "doc": "standup",
+       "hl": "jordan"
+      },
+      {
+       "who": "dev",
+       "to": "the team",
+       "text": "Closed yesterday: one. The other two are waiting on the client, so that is not on me. Carrying today: the same two. Blocked: like I said, the client.",
+       "doc": "standup",
+       "hl": "dev"
+      },
+      {
+       "who": "dan",
+       "to": "the team",
+       "text": "Two changes before we break. The Denver role fix moves to the top, because the plant is waiting on it. And Jordan, hand me the Fiori tile ticket.",
+       "doc": "standup",
+       "hl": "dan"
+      },
+      {
+       "who": "jordan",
+       "to": "the team",
+       "text": "Done. It's yours.",
+       "doc": "standup",
+       "hl": "dan"
+      },
+      {
+       "who": "adrian",
+       "text": "Did you see that, Sam? Jordan gave a textbook update. Dev gave a defensive one. Dan quietly re-prioritized two tickets in real time, and the room followed him. That is your [[informal leader|informal-leader]], right there.",
+       "doc": "standup"
+      },
+      {
+       "who": "sam",
+       "text": "And you just let it run?"
+      },
+      {
+       "who": "adrian",
+       "text": "I watched who spoke precisely, who rambled, who volunteered, and who waited to be asked. Then I told the team one thing."
+      },
+      {
+       "who": "adrian",
+       "to": "the team",
+       "text": "Same rhythms this week. I'm learning the machine before I tune it."
+      }
+     ]
+    },
+    {
+     "title": "The four dashboards",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "Then I opened the four dashboards every leader of this [[workstream|workstream]] lives in."
+      },
+      {
+       "who": "adrian",
+       "text": "One: the [[ITSM|itsm]] queue, in [[ServiceNow|servicenow]].",
+       "doc": "queue"
+      },
+      {
+       "who": "adrian",
+       "text": "Two: the [[SLA|sla]] report.",
+       "doc": "sla"
+      },
+      {
+       "who": "adrian",
+       "text": "Three: the [[GRC|grc]] risk-analysis summary.",
+       "doc": "grc"
+      },
+      {
+       "who": "adrian",
+       "text": "Four: the monthly ticket trend.",
+       "doc": "trend"
+      },
+      {
+       "who": "sam",
+       "text": "Did you understand what you were looking at?"
+      },
+      {
+       "who": "adrian",
+       "text": "I didn't understand half the vocabulary on the GRC screen yet. Four hundred and twelve [[violations|violation]], thirty-eight new, six [[mitigations|mitigation]] expiring in sixty days.",
+       "doc": "grc",
+       "hl": "violations,new,expiring"
+      },
+      {
+       "who": "adrian",
+       "text": "But I could read the shape: volumes, [[aging|aging]], and a red cell in [[SLA compliance|sla-compliance]] at 96.8%.",
+       "doc": "sla",
+       "hl": "total"
+      },
+      {
+       "who": "adrian",
+       "text": "Numbers first, vocabulary second. By Friday I'll know the words."
+      }
+     ]
+    },
+    {
+     "title": "PM Lesson",
+     "lines": [
+      {
+       "who": "coach",
+       "text": "Your first week is a listening tour, not a renovation."
+      },
+      {
+       "who": "coach",
+       "text": "Leaders who change things before they understand them spend the next quarter undoing their own changes."
+      },
+      {
+       "who": "coach",
+       "text": "The standup is your cheapest diagnostic. In sixty seconds a day you learn the team's real hierarchy, its communication quality, and who carries the load."
+      }
+     ]
+    }
+   ],
+   "check": {
+    "q": "What did Adrian change on his first day?",
+    "options": [
+     "Nothing. He ran everything the way it was already run.",
+     "The standup format, to make updates shorter.",
+     "The SLA targets, because of the red cell."
+    ],
+    "answer": 0,
+    "why": "He decided to change nothing for a week, and ran the standup exactly as Priya had."
+   }
+  },
+  "day2": {
+   "id": "w1-d2",
+   "title": "Day 2, Tuesday: The Economics of a Ticket Queue",
+   "scenes": [
+    {
+     "title": "What we actually sell",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "Today I learned what this workstream actually sells. It's not security. It's [[SLA|sla]] compliance and risk reduction, priced per month, evidenced per quarter."
+      },
+      {
+       "who": "adrian",
+       "text": "I asked Tom to walk me through the queue like I was a new hire."
+      },
+      {
+       "who": "tom",
+       "to": "Adrian",
+       "text": "Four hundred and ten tickets last month. Thirty percent are [[password resets and unlocks|reset-unlock]]: low skill, high goodwill, brutal SLA sensitivity.",
+       "doc": "ticketmix",
+       "hl": "resets,total"
+      },
+      {
+       "who": "tom",
+       "to": "Adrian",
+       "text": "Twenty percent are [[access requests|access-request]]. Fifteen percent are [[Fiori tile|fiori-tile]] issues. Ten percent are [[role|role]] fixes.",
+       "doc": "ticketmix",
+       "hl": "access,fiori,role"
+      },
+      {
+       "who": "tom",
+       "to": "Adrian",
+       "text": "The rest is [[incidents|incident]], [[EAM reviews|eam-review]], [[audit pulls|audit-pull]] and [[recert|recert]] admin.",
+       "doc": "ticketmix",
+       "hl": "rest"
+      }
+     ]
+    },
+    {
+     "title": "The arithmetic",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "Then I did the arithmetic every PM must do. Four hundred and ten tickets a month, times twelve, is roughly forty-nine hundred a year.",
+       "doc": "economics",
+       "hl": "month,year"
+      },
+      {
+       "who": "sam",
+       "text": "And what does one ticket cost?"
+      },
+      {
+       "who": "adrian",
+       "text": "Divide what our team of seven bills by those tickets, and you have what the client pays per ticket. Those are the [[unit economics|unit-economics]] of this workstream.",
+       "doc": "economics",
+       "hl": "cost"
+      },
+      {
+       "who": "adrian",
+       "text": "And roughly seventy percent of those tickets are preventable or automatable.",
+       "doc": "economics",
+       "hl": "preventable"
+      },
+      {
+       "who": "adrian",
+       "text": "Dan's team has already killed a third of them with [[preventive work|preventive]]. He calls them watchtowers: automated reports that catch a problem early.",
+       "doc": "economics",
+       "hl": "killed"
+      },
+      {
+       "who": "adrian",
+       "text": "That's the workstream's value story in one slide: cost per ticket falling, risk per user falling, [[audit findings|audit-finding]]: zero."
+      }
+     ]
+    },
+    {
+     "title": "The SLA matrix",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "I also learned the SLA matrix cold.",
+       "doc": "slamatrix"
+      },
+      {
+       "who": "adrian",
+       "text": "[[P1|priority]]: fifteen-minute response, and continuous work. P2: one hour. P3: four hours. P4: three business days.",
+       "doc": "slamatrix",
+       "hl": "p1,p2,p3,p4"
+      },
+      {
+       "who": "sam",
+       "text": "Did anything miss last month?"
+      },
+      {
+       "who": "adrian",
+       "text": "One P2 [[breached|breach]]. It sat unassigned over lunch.",
+       "doc": "slamatrix",
+       "hl": "p2"
+      },
+      {
+       "who": "adrian",
+       "text": "The fix was an [[auto-assignment rule|auto-assign]], not a reprimand. Systems over blame. That is already a theme."
+      }
+     ]
+    },
+    {
+     "title": "PM Lesson",
+     "lines": [
+      {
+       "who": "coach",
+       "text": "Learn your workstream's unit economics in week one: volume by ticket class, cost per ticket, percentage preventable, and the SLA matrix."
+      },
+      {
+       "who": "coach",
+       "text": "Every improvement proposal you will ever make, whether automation, hiring or tooling, is argued from these four numbers."
+      },
+      {
+       "who": "coach",
+       "text": "If you can't state them, you're a passenger, not a driver."
+      }
+     ]
+    }
+   ],
+   "check": {
+    "q": "Which four numbers does a PM need to learn in week one?",
+    "options": [
+     "Volume by ticket class, cost per ticket, percentage preventable, and the SLA matrix.",
+     "Headcount, salaries, office cost and travel budget.",
+     "The number of SAP systems, users, roles and transactions."
+    ],
+    "answer": 0,
+    "why": "Every improvement proposal is argued from those four numbers."
+   }
+  },
+  "day3": {
+   "id": "w1-d3",
+   "title": "Day 3, Wednesday: One-on-Ones, the Real Org Chart",
+   "scenes": [
+    {
+     "title": "Three questions",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "[[One-on-ones|one-on-one]] today. Thirty minutes each, and the same three questions: what's working, what's broken, what do you need?",
+       "doc": "oneonone",
+       "hl": "format"
+      },
+      {
+       "who": "adrian",
+       "text": "The answers formed the real org chart that no [[RACI|raci]] shows.",
+       "doc": "oneonone"
+      }
+     ]
+    },
+    {
+     "title": "What each person said",
+     "lines": [
+      {
+       "who": "dan",
+       "to": "Adrian",
+       "text": "What's working is the preventive reports. What's broken is that everything technical still comes through me.",
+       "doc": "oneonone",
+       "hl": "dan"
+      },
+      {
+       "who": "adrian",
+       "text": "Dan carries the technical identity of the team. People route around problems to him.",
+       "doc": "oneonone",
+       "hl": "dan"
+      },
+      {
+       "who": "arjun",
+       "to": "Adrian",
+       "text": "I run Pune's overnight queue, and I wrote half the GRC monitoring. I don't need praise. I want to grow.",
+       "doc": "oneonone",
+       "hl": "arjun"
+      },
+      {
+       "who": "sofia",
+       "to": "Adrian",
+       "text": "Fiori? That is me. If I am out, nobody else knows how it fits together.",
+       "doc": "oneonone",
+       "hl": "sofia"
+      },
+      {
+       "who": "adrian",
+       "text": "Sofia owns Fiori knowledge single-handedly. That is a [[key-person risk|key-person-risk]], and I logged it immediately.",
+       "doc": "risklog",
+       "hl": "sofia"
+      },
+      {
+       "who": "chloe",
+       "to": "Adrian",
+       "text": "Give me stretch work. I'm ready for it.",
+       "doc": "oneonone",
+       "hl": "chloe"
+      },
+      {
+       "who": "jordan",
+       "to": "Adrian",
+       "text": "Dan's program trained me well. Now I need real tickets, not more shadowing.",
+       "doc": "oneonone",
+       "hl": "jordan"
+      },
+      {
+       "who": "dev",
+       "to": "Adrian",
+       "text": "What's broken? The handoffs are late, the client is slow, and the tooling keeps changing.",
+       "doc": "oneonone",
+       "hl": "dev"
+      },
+      {
+       "who": "adrian",
+       "text": "Dev, when asked what's broken, described everything except his own work. I noted that pattern without acting on it.",
+       "doc": "oneonone",
+       "hl": "dev"
+      }
+     ]
+    },
+    {
+     "title": "The gate that rusted",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "Markus, our [[Basis|basis]] engineer, told me the thing that mattered most.",
+       "doc": "oneonone",
+       "hl": "markus"
+      },
+      {
+       "who": "markus",
+       "to": "Adrian",
+       "text": "The security team's changes touch [[production|production]] roles daily, but nobody reviews their [[transports|transport]] with fresh eyes anymore since Priya left.",
+       "doc": "oneonone",
+       "hl": "markus"
+      },
+      {
+       "who": "adrian",
+       "text": "A [[quality gate|quality-gate]] had quietly lapsed. Not from negligence, from transition."
+      },
+      {
+       "who": "adrian",
+       "text": "That's mine to restore, and it's cheap: a thirty-minute weekly [[transport review board|trb]], with me in the chair.",
+       "doc": "risklog",
+       "hl": "transport"
+      },
+      {
+       "who": "sam",
+       "text": "And what did you give them in return?"
+      },
+      {
+       "who": "adrian",
+       "to": "each person",
+       "text": "No surprises. I'll never blindside you in a review, or to the client."
+      },
+      {
+       "who": "adrian",
+       "text": "Everyone got that same closing promise. I intend to keep it for ninety days straight."
+      }
+     ]
+    },
+    {
+     "title": "PM Lesson",
+     "lines": [
+      {
+       "who": "coach",
+       "text": "In one-on-ones, people tell you the org chart's true wiring: dependencies, single points of knowledge, ambitions, and where quality gates have quietly rusted."
+      },
+      {
+       "who": "coach",
+       "text": "The no-surprises covenant is the most valuable sentence a new leader speaks. It buys you honesty in every later hard conversation."
+      }
+     ]
+    }
+   ],
+   "check": {
+    "q": "Which risk did Adrian log straight after the one-on-ones?",
+    "options": [
+     "Sofia is the only person who holds the Fiori knowledge.",
+     "The team has too many junior consultants.",
+     "The client wants to cut the budget."
+    ],
+    "answer": 0,
+    "why": "One person holding all the Fiori knowledge is a key-person risk."
+   }
+  },
+  "day4": {
+   "id": "w1-d4",
+   "title": "Day 4, Thursday: Stakeholder Map, Drawn in Pencil",
+   "scenes": [
+    {
+     "title": "Laura grades us",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "I met Laura Kim for an hour. She is the client Security Lead, and my most important relationship. I asked her to grade us."
+      },
+      {
+       "who": "laura",
+       "to": "Adrian",
+       "text": "Ninety percent happy. The ten percent: I want you in the room before problems become [[escalations|escalation]], not after."
+      },
+      {
+       "who": "adrian",
+       "text": "Then she gave me the stakeholder tour, one sentence each."
+      },
+      {
+       "who": "laura",
+       "to": "Adrian",
+       "text": "Ellen Marsh, our [[CIO|cio]], wants risk down and cost flat.",
+       "doc": "stakemap",
+       "hl": "ellen"
+      },
+      {
+       "who": "laura",
+       "to": "Adrian",
+       "text": "Marcus Hale, in [[internal audit|internal-audit]], wants evidence on time and hates surprises.",
+       "doc": "stakemap",
+       "hl": "marcus"
+      },
+      {
+       "who": "laura",
+       "to": "Adrian",
+       "text": "Kenji's project teams want speed, and they see your gates as friction.",
+       "doc": "stakemap",
+       "hl": "kenji"
+      },
+      {
+       "who": "laura",
+       "to": "Adrian",
+       "text": "And the plants want one thing: never be down at month-end.",
+       "doc": "stakemap",
+       "hl": "plants"
+      }
+     ]
+    },
+    {
+     "title": "The map",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "That afternoon I mapped them on a [[two-by-two|power-interest]]: power against interest.",
+       "doc": "stakemap"
+      },
+      {
+       "who": "adrian",
+       "text": "Laura is high power, high interest. Manage closely, with a weekly touch.",
+       "doc": "stakemap",
+       "hl": "laura"
+      },
+      {
+       "who": "adrian",
+       "text": "Ellen is high power, medium interest. Brief her monthly, and only with numbers.",
+       "doc": "stakemap",
+       "hl": "ellen"
+      },
+      {
+       "who": "adrian",
+       "text": "Marcus is medium power, very high interest. Feed him early and often.",
+       "doc": "stakemap",
+       "hl": "marcus"
+      },
+      {
+       "who": "adrian",
+       "text": "Kenji is medium and medium. Collaborate, and set boundaries.",
+       "doc": "stakemap",
+       "hl": "kenji"
+      },
+      {
+       "who": "adrian",
+       "text": "The plants are high interest, medium power. Respond fast, communicate faster.",
+       "doc": "stakemap",
+       "hl": "plants"
+      },
+      {
+       "who": "sam",
+       "text": "So the map is finished?"
+      },
+      {
+       "who": "adrian",
+       "text": "No. The discipline is in the review. [[Stakeholder maps|stakeholder-map]] rot in a month. Mine gets redrawn every Monday morning, for ten minutes.",
+       "doc": "stakemap"
+      }
+     ]
+    },
+    {
+     "title": "Ten minutes with Tom",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "With Tom I did something simpler, and just as valuable. I watched him execute an [[ARM request|arm]] for ten minutes."
+      },
+      {
+       "who": "adrian",
+       "text": "If you can't describe how the daily work actually flows, you'll design processes that fight reality."
+      }
+     ]
+    },
+    {
+     "title": "PM Lesson",
+     "lines": [
+      {
+       "who": "coach",
+       "text": "Stakeholder mapping is a living artifact, not a workshop output. Use a power and interest two-by-two, review it weekly, and give each quadrant a named engagement move."
+      },
+      {
+       "who": "coach",
+       "text": "And when your key stakeholder says, stay close to me, it means: bring me bad news wrapped in options, early."
+      }
+     ]
+    }
+   ],
+   "check": {
+    "q": "How often does Adrian redraw the stakeholder map?",
+    "options": [
+     "Every Monday morning, for ten minutes.",
+     "Once, at the start of the engagement.",
+     "Each quarter, before the service review."
+    ],
+    "answer": 0,
+    "why": "Stakeholder maps rot in a month, so he reviews his weekly."
+   }
+  },
+  "day5": {
+   "id": "w1-d5",
+   "title": "Day 5, Friday: The KPI Tree",
+   "scenes": [
+    {
+     "title": "One page, three branches",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "I built the workstream's [[KPI tree|kpi-tree]] today. One page, three branches.",
+       "doc": "kpitree"
+      },
+      {
+       "who": "adrian",
+       "text": "Branch one, service: ticket volume by class, first-response SLA, resolution SLA, [[reopen rate|reopen-rate]] as a quality proxy, and [[backlog age|backlog-age]].",
+       "doc": "kpitree",
+       "hl": "s1,s2,s3,s4,s5"
+      },
+      {
+       "who": "adrian",
+       "text": "Branch two, risk: [[SoD|sod]] violations with their aging, mitigations expiring in sixty days, EAM sessions over four hours, unreviewed [[firefighter logs|firefighter-log]] with a target of zero, and same-day [[deprovisioning|deprovisioning]].",
+       "doc": "kpitree",
+       "hl": "r1,r2,r3,r4,r5"
+      },
+      {
+       "who": "adrian",
+       "text": "Branch three, value and cost: cost per ticket, percentage of preventable tickets, automation hours saved, and audit findings, with a target of zero.",
+       "doc": "kpitree",
+       "hl": "v1,v2,v3,v4"
+      }
+     ]
+    },
+    {
+     "title": "Every metric asks a question",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "The exercise taught me the domain faster than any document. Every metric forced a question."
+      },
+      {
+       "who": "sam",
+       "text": "Give me one."
+      },
+      {
+       "who": "adrian",
+       "text": "Why is the reopen rate just over four percent? Who is closing tickets without verifying? And every question found an [[owner|owner]].",
+       "doc": "kpitree",
+       "hl": "s4"
+      },
+      {
+       "who": "adrian",
+       "text": "Dan added one metric I wouldn't have invented."
+      },
+      {
+       "who": "dan",
+       "to": "Adrian",
+       "text": "Tickets killed per month. Preventive work that removes a whole class of ticket.",
+       "doc": "kpitree",
+       "hl": "v5"
+      },
+      {
+       "who": "adrian",
+       "text": "That's the senior mindset metric: shrink the numerator, not just process it.",
+       "doc": "kpitree",
+       "hl": "v5"
+      }
+     ]
+    },
+    {
+     "title": "The scoreboard",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "[[Baselines|baseline]] recorded today become the quarter's scoreboard. Everything I report to Priya and Laura flows down this tree.",
+       "doc": "kpitree"
+      },
+      {
+       "who": "adrian",
+       "text": "If a number isn't on the tree, I don't report it. Trees force focus."
+      }
+     ]
+    },
+    {
+     "title": "PM Lesson",
+     "lines": [
+      {
+       "who": "coach",
+       "text": "A KPI tree is a workstream's nervous system: ten to twelve metrics at most, three branches, service, risk and value, and every metric with an owner and a target."
+      },
+      {
+       "who": "coach",
+       "text": "Build it in week one, baseline it, and let it filter every later request to track one more thing."
+      },
+      {
+       "who": "coach",
+       "text": "Leaders without a tree drown in dashboards. Leaders with one can run the meeting from memory."
+      }
+     ]
+    }
+   ],
+   "check": {
+    "q": "What are the three branches of Adrian's KPI tree?",
+    "options": [
+     "Service, risk, and value or cost.",
+     "People, process and technology.",
+     "Plan, build and run."
+    ],
+    "answer": 0,
+    "why": "Service, risk and value: ten to twelve metrics in all, each with an owner and a target."
+   }
+  },
+  "day6": {
+   "id": "w1-d6",
+   "title": "Day 6, Saturday: Riding Along on On-Call",
+   "scenes": [
+    {
+     "title": "Two incidents",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "I don't take [[on-call|on-call]] myself. The team rotates it. But today I shadowed Markus, end to end."
+      },
+      {
+       "who": "markus",
+       "to": "Adrian",
+       "text": "First one: a failed GRC [[batch job|batch-job]]. The [[RFC|rfc]] password was rotated incompletely. Twenty-five minutes.",
+       "doc": "oncall",
+       "hl": "i1"
+      },
+      {
+       "who": "markus",
+       "to": "Adrian",
+       "text": "[[Root cause|root-cause]]: a gap in the [[runbook|runbook]]. So I fix the runbook too.",
+       "doc": "oncall",
+       "hl": "i1"
+      },
+      {
+       "who": "markus",
+       "to": "Adrian",
+       "text": "Second: a batch of [[lock|lock]] errors at Memphis. A dead session, in SM12. I verify the owner before I touch anything.",
+       "doc": "oncall",
+       "hl": "i2"
+      },
+      {
+       "who": "adrian",
+       "text": "Watching Markus work was worth a week of documents. Check evidence, touch only what's needed, narrate aloud, write it down, fix the runbook. His discipline is the team's quality culture.",
+       "doc": "oncall"
+      }
+     ]
+    },
+    {
+     "title": "What would cut the load",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "I asked Markus what would cut his load. His list, in order.",
+       "doc": "loadlist"
+      },
+      {
+       "who": "markus",
+       "to": "Adrian",
+       "text": "One: better monitoring. Page me only when action is needed.",
+       "doc": "loadlist",
+       "hl": "l1"
+      },
+      {
+       "who": "markus",
+       "to": "Adrian",
+       "text": "Two: better handoffs, so there are fewer re-[[triages|triage]].",
+       "doc": "loadlist",
+       "hl": "l2"
+      },
+      {
+       "who": "markus",
+       "to": "Adrian",
+       "text": "Three: fewer noisy alerts. That is tuning.",
+       "doc": "loadlist",
+       "hl": "l3"
+      },
+      {
+       "who": "markus",
+       "to": "Adrian",
+       "text": "Four: Dev could handle the Saturday password queue, if he were ready.",
+       "doc": "loadlist",
+       "hl": "l4"
+      },
+      {
+       "who": "adrian",
+       "text": "The opportunity and the readiness gap, in one sentence.",
+       "doc": "loadlist",
+       "hl": "l4"
+      }
+     ]
+    },
+    {
+     "title": "The handoff to Pune",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "At six p.m. the overnight [[handoff note|handoff-note]] was written for Pune. I now know its five parts by heart.",
+       "doc": "handoff"
+      },
+      {
+       "who": "sam",
+       "text": "What are the five parts?"
+      },
+      {
+       "who": "adrian",
+       "text": "Active incidents, changes made, jobs re-run, watch items, and who to call.",
+       "doc": "handoff",
+       "hl": "a,b,c,watch,e"
+      },
+      {
+       "who": "adrian",
+       "text": "I graded Arjun's note against them. It was flawless, including the one line that matters most on a Saturday.",
+       "doc": "handoff",
+       "hl": "watch"
+      },
+      {
+       "who": "arjun",
+       "to": "the next shift",
+       "text": "Watch: warehouse project has three transports parked. Do not release without Dan.",
+       "doc": "handoff",
+       "hl": "watch"
+      }
+     ]
+    },
+    {
+     "title": "PM Lesson",
+     "lines": [
+      {
+       "who": "coach",
+       "text": "Shadow your on-call engineer for one full shift before you touch staffing, tooling or alerts."
+      },
+      {
+       "who": "coach",
+       "text": "You'll learn the real workload, the real alert noise, and, from asking who could do this, the real capability distribution in your team."
+      },
+      {
+       "who": "coach",
+       "text": "Never redesign on-call from a spreadsheet."
+      }
+     ]
+    }
+   ],
+   "check": {
+    "q": "Three warehouse transports are parked. What does the handoff note say about them?",
+    "options": [
+     "Do not release them without Dan.",
+     "They release automatically on Monday.",
+     "The client CIO must sign each one."
+    ],
+    "answer": 0,
+    "why": "The watch item reads: do not release without Dan."
+   }
+  },
+  "day7": {
+   "id": "w1-d7",
+   "title": "Day 7, Sunday: Week One Review",
+   "scenes": [
+    {
+     "title": "The notebook habit",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "Sundays are for the notebook, not the system. Ten lines, and the same five questions every week.",
+       "doc": "notebook"
+      },
+      {
+       "who": "adrian",
+       "text": "What did I learn? What broke? What did I fix? What did I defer, and is that list growing? And what is next week's one big thing?",
+       "doc": "notebook",
+       "hl": "q1,q2,q3,q4,q5"
+      },
+      {
+       "who": "sam",
+       "text": "Why does the deferred question get a second half?"
+      },
+      {
+       "who": "adrian",
+       "text": "Because the deferral audit matters. Mine already has three items: the [[KB|kb]] quality audit, Dev's coaching, and Sofia's key-person risk.",
+       "doc": "deferred",
+       "hl": "d1,d2,d3"
+      },
+      {
+       "who": "adrian",
+       "text": "And it has a rule: nothing sits on the [[deferred list|deferred-list]] more than three weeks without a decision.",
+       "doc": "deferred",
+       "hl": "rule"
+      }
+     ]
+    },
+    {
+     "title": "Week one's scorecard",
+     "lines": [
+      {
+       "who": "adrian",
+       "text": "Week one's [[scorecard|scorecard]], honestly: I know the numbers, the people, the stakeholders, and the rhythms.",
+       "doc": "notebook",
+       "hl": "q1"
+      },
+      {
+       "who": "adrian",
+       "text": "I haven't changed anything, except sitting in the transport-review chair, which I'll formalize Monday. That's the correct week one.",
+       "doc": "notebook",
+       "hl": "q3,q5"
+      },
+      {
+       "who": "adrian",
+       "text": "Priya's Friday check-in confirmed the approach."
+      },
+      {
+       "who": "priya",
+       "to": "Adrian",
+       "text": "Boring first month. Good. Boring is what they pay for."
+      }
+     ]
+    },
+    {
+     "title": "PM Lesson",
+     "lines": [
+      {
+       "who": "coach",
+       "text": "The Sunday review is a fifteen-minute standing appointment with yourself: five questions, written answers, and a deferral audit."
+      },
+      {
+       "who": "coach",
+       "text": "The deferral list is where small problems go to become quarter-end crises."
+      },
+      {
+       "who": "coach",
+       "text": "Boring weeks one and two are the signature of a takeover going right."
+      }
+     ]
+    }
+   ],
+   "check": {
+    "q": "What is the rule for Adrian's deferred list?",
+    "options": [
+     "Nothing stays on it more than three weeks without a decision.",
+     "It may hold no more than three items.",
+     "It is cleared every Sunday."
+    ],
+    "answer": 0,
+    "why": "A time limit stops small deferred problems from becoming quarter-end crises."
+   }
+  }
+ }
+}

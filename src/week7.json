@@ -1,0 +1,239 @@
+{
+  "cast": {},
+  "glossary": {
+    "second-chair": {"term": "Second chair", "def": "Working a real incident alongside a lead who can step in. First chair leads the incident."},
+    "hana": {"term": "HANA", "def": "SAP's in-memory database underneath S/4HANA. It has its own users and privileges that must be secured."},
+    "l3": {"term": "L3", "def": "Third-level support: the deepest technical escalation point."},
+    "succession-map": {"term": "Succession map", "def": "A picture of what each person is growing toward and who could step into each role."},
+    "retention": {"term": "Retention", "def": "Keeping good people on the team."},
+    "verification-call": {"term": "Verification call", "def": "Calling the user to confirm the fix worked before the ticket is closed."},
+    "four-gate": {"term": "Four-gate walk", "def": "Dan's fixed order of four checks for a Fiori app that will not appear, so the fault is found in the right place."},
+    "hypothesis": {"term": "Hypothesis", "def": "Your best guess at the cause, said out loud before acting, so it can be tested."},
+    "sicf": {"term": "SICF", "def": "The SAP transaction where web services are switched on. A Fiori app's service must be active here."},
+    "pod-lead": {"term": "Pod lead", "def": "The named leader of a small team, called a pod."},
+    "counter-offer": {"term": "Counter-offer", "def": "A raise or promotion offered to someone who has resigned, to make them stay."},
+    "rota": {"term": "Rota", "def": "The schedule of who is on duty when."},
+    "power-bi": {"term": "Power BI", "def": "Microsoft's tool for building dashboards from data."}
+  },
+  "docs": {
+    "succession": {"title": "Mid-cycle reviews: the succession map", "kind": "Two questions, six people", "note": "Each ask is answered with a calendar entry, not a compliment.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Person", "Wants in twelve months", "What was given"], "rows": [
+        {"k": "fmt", "c": ["Two questions", "What do you want to be doing in 12 months?", "What's in the way?"], "fixed": true},
+        {"k": "dan", "c": ["Dan", "Architecture authority", "He chairs the Thursday design slot"]},
+        {"k": "chloe", "c": ["Chloe", "Fiori depth, plus client-facing reps", "Fiori on track; she presents at the next service review"]},
+        {"k": "jordan", "c": ["Jordan", "Real incidents", "Second chair on the next P2"]},
+        {"k": "arjun", "c": ["Arjun", "The Pune lead role formalized", "Process started with Priya"]},
+        {"k": "sofia", "c": ["Sofia", "Stability, after two years of key-person pressure", "Her backup completion date is now Adrian's KPI, not hers"]},
+        {"k": "markus", "c": ["Markus", "HANA security exposure", "Course booked"]}]}},
+    "verdict": {"title": "Performance plan: the verdict", "kind": "Day 30 of the plan", "note": "Evidence first, then the verdict.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Evidence", "Result"], "rows": [
+        {"k": "e1", "c": ["Ticket samples, last two weeks", "100% rubric compliance"]},
+        {"k": "e2", "c": ["Verification calls", "Two, done properly"]},
+        {"k": "e3", "c": ["KB tags", "Complete"]},
+        {"k": "e4", "c": ["One-on-one answers", "Now include sentences that start with \"I\""]},
+        {"k": "v", "c": ["Verdict", "Plan closed successfully. On-call readiness track restarted. Six-week checkpoint scheduled"]}]}},
+    "jordan": {"title": "Second chair: Jordan's first real ticket", "kind": "Growth plan, staged exposure", "note": "Second chair before first chair, observed before solo, debriefed every time.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Stage", "Detail"], "rows": [
+        {"k": "t", "c": ["The ticket", "A genuine P3: a Fiori tile failure. Chloe coaching; Adrian observing from the standup only"]},
+        {"k": "r1", "c": ["Four-gate walk", "Run correctly"]},
+        {"k": "r2", "c": ["Hint", "Asked for at minute 18, which was correct"]},
+        {"k": "r3", "c": ["Close", "User-verification call made"]},
+        {"k": "r4", "c": ["KB article", "Publishable with one edit"]},
+        {"k": "p", "c": ["Praise", "He stated his hypothesis before acting"]},
+        {"k": "c", "c": ["Correction", "Ticket timeline written afterwards, from memory. Timestamps live or they lie"]},
+        {"k": "stairs", "c": ["The staircase", "Shadow, then second chair, then first chair"], "fixed": true}]}},
+    "backupv": {"title": "Fiori backup, verified", "kind": "Key-person risk closed", "note": "Mitigation closes only with a demonstrated solo performance.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Item", "Detail"], "rows": [
+        {"k": "demo", "c": ["Demonstrated solo", "Chloe handled a full Fiori P2: four-gate walk, correct gate (SICF), clean fix, verified with two users"]},
+        {"k": "obs", "c": ["Sofia", "Observed and took notes only"]},
+        {"k": "risk", "c": ["Risk register", "Key-person dependency: mitigated"]},
+        {"k": "maint", "c": ["Maintenance clause", "Chloe shadows two incidents a month indefinitely, because skills decay without reps"]},
+        {"k": "up", "c": ["Sofia's load", "Stretch work moves up: course authoring on Fiori"]}]}},
+    "arjunlead": {"title": "Pune Pod Lead", "kind": "Growth formalized", "note": "Formalize growth before the market prices it.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Item", "Detail"], "rows": [
+        {"k": "role", "c": ["New role", "Arjun becomes Pune Pod Lead, effective next month. Approved by Priya"]},
+        {"k": "what", "c": ["What comes with it", "The title, the triage chair, and a monthly client-facing slot"]},
+        {"k": "how", "c": ["How he was told", "By video, at his 6 p.m."]},
+        {"k": "near", "c": ["Near miss", "A recruiter had called him the week before. He had not returned the call"]}]}},
+    "rota": {"title": "On-call rota, rebuilt", "kind": "Rota design is risk design", "note": "Load spread evenly; quarter-close weeks carried by seniors.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Change", "Detail"], "rows": [
+        {"k": "dev", "c": ["Dev", "Cleared for weekend password-queue duty. First shift is paired"]},
+        {"k": "chloe", "c": ["Chloe", "In the Fiori escalation path"]},
+        {"k": "jordan", "c": ["Jordan", "Second-chair rotation"]},
+        {"k": "arjun", "c": ["Arjun's pod", "Formally in the chain"]},
+        {"k": "bal", "c": ["Balance", "Load distributed about evenly; quarter-close weeks carried by seniors, by design"]},
+        {"k": "rule1", "c": ["Vacation rule 1", "No more than one of Dan, Markus and Sofia out in the same fortnight"], "fixed": true},
+        {"k": "rule2", "c": ["Vacation rule 2", "Pune coverage never below two during close weeks"], "fixed": true}]}},
+    "notebook7": {"title": "Sunday notebook, week seven", "kind": "Weekly review", "note": "The same five questions every week.",
+      "sample": "Answers are from the story, which records two of the five questions this week.",
+      "table": {"cols": ["Question", "This week"], "rows": [
+        {"k": "q1", "c": ["What did I learn?", "Six reviews; one plan closed; one growth plan advanced; one backup verified; one lead formalized; rota rebalanced"]},
+        {"k": "q5", "c": ["Next week's one big thing", "The improvement program: automation backlog, the Power BI dashboard, KB quality sprint verification"]}]}}
+  },
+  "week": {
+    "n": 7,
+    "part": "Part Two: Running the Machine (Days 31 to 60)",
+    "title": "The People Week",
+    "summary": "The machine runs, so Adrian tunes the humans: six reviews, the verdict on Dev's plan, Jordan's first real ticket, Sofia's backup proven, a promotion in Pune and a rebuilt rota.",
+    "meet": ["adrian", "sam", "dan", "chloe", "jordan", "arjun", "sofia", "markus", "dev"],
+    "days": [
+      {"n": 45, "dow": "Monday", "title": "Mid-Cycle Reviews, All Six", "ready": true},
+      {"n": 46, "dow": "Tuesday", "title": "Dev's Verdict Day", "ready": true},
+      {"n": 47, "dow": "Wednesday", "title": "Jordan's Growth Plan Becomes Real", "ready": true},
+      {"n": 48, "dow": "Thursday", "title": "Sofia's Backup, Verified", "ready": true},
+      {"n": 49, "dow": "Friday", "title": "Arjun's Formalization", "ready": true},
+      {"n": 50, "dow": "Saturday", "title": "The Roster, Rebalanced", "ready": true},
+      {"n": 51, "dow": "Sunday", "title": "Week Seven Review", "ready": true}
+    ],
+    "intro": {"id": "w7-intro", "title": "Week 7 overview", "scenes": [
+      {"title": "What this week is for", "lines": [
+        {"who": "adrian", "text": "Week seven, Sam: the people week."},
+        {"who": "adrian", "text": "The machine runs. This week I tune the humans: six reviews, Dev's verdict, Jordan's first real ticket, Sofia's backup, and a promotion in Pune."},
+        {"who": "sam", "text": "Is this the soft part of the job?"},
+        {"who": "adrian", "text": "It is the part that decides whether the team is still here in a year. Watch how each ask is answered with a calendar entry, not a compliment."},
+        {"who": "adrian", "text": "Monday: two questions, six people."}
+      ]}]},
+    "day45": {"id": "w7-d45", "title": "Day 45, Monday: Mid-Cycle Reviews", "scenes": [
+      {"title": "Two questions", "lines": [
+        {"who": "adrian", "text": "Short reviews with everyone. Two questions each.", "doc": "succession", "hl": "fmt"},
+        {"who": "adrian", "to": "each person", "text": "What do you want to be doing in twelve months? And what's in the way?", "doc": "succession", "hl": "fmt"},
+        {"who": "dan", "to": "Adrian", "text": "Architecture authority.", "doc": "succession", "hl": "dan"},
+        {"who": "adrian", "text": "Given: he chairs the Thursday design slot.", "doc": "succession", "hl": "dan"},
+        {"who": "chloe", "to": "Adrian", "text": "Fiori depth, and more time in front of the client.", "doc": "succession", "hl": "chloe"},
+        {"who": "adrian", "text": "Fiori is on track. And she presents at the next service review.", "doc": "succession", "hl": "chloe"},
+        {"who": "jordan", "to": "Adrian", "text": "Real incidents.", "doc": "succession", "hl": "jordan"},
+        {"who": "adrian", "text": "He's [[second chair|second-chair]] on the next P2.", "doc": "succession", "hl": "jordan"},
+        {"who": "arjun", "to": "Adrian", "text": "The Pune lead role, made formal.", "doc": "succession", "hl": "arjun"},
+        {"who": "adrian", "text": "Process started with Priya.", "doc": "succession", "hl": "arjun"},
+        {"who": "sofia", "to": "Adrian", "text": "Honestly? Stability. It has been two years of key-person pressure.", "doc": "succession", "hl": "sofia"},
+        {"who": "adrian", "text": "Her backup completion date is now my KPI, not hers.", "doc": "succession", "hl": "sofia"},
+        {"who": "markus", "to": "Adrian", "text": "The [[HANA|hana]] security exposure my [[L3|l3]] role is drifting toward.", "doc": "succession", "hl": "markus"},
+        {"who": "adrian", "text": "Booked.", "doc": "succession", "hl": "markus"}
+      ]},
+      {"title": "What the answers add up to", "lines": [
+        {"who": "adrian", "text": "Twelve-month wants, collected, are a [[succession map|succession-map]], drafted.", "doc": "succession"},
+        {"who": "adrian", "text": "Nobody on this team should be surprised by their own career. If they are, I haven't done the cheapest [[retention|retention]] work there is."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "The two-question review, where to in twelve months and what's in the way, produces your succession map, your retention plan, and your delegation queue in one pass."},
+        {"who": "coach", "text": "Do it twice a year, in writing, and honor the asks with calendar, not compliments."}
+      ]}],
+      "check": {"q": "What are the two questions in Adrian's mid-cycle review?", "options": ["What do you want to be doing in twelve months, and what is in the way?", "What went wrong this quarter, and whose fault was it?", "How many tickets did you close, and how fast?"], "answer": 0, "why": "Those two answers give the succession map, the retention plan and the delegation queue."}
+    },
+    "day46": {"id": "w7-d46", "title": "Day 46, Tuesday: Dev's Verdict Day", "scenes": [
+      {"title": "Evidence first", "lines": [
+        {"who": "adrian", "text": "Day 30 of the performance plan. The verdict structure: evidence first.", "doc": "verdict"},
+        {"who": "adrian", "text": "The last two weeks' samples at one hundred percent rubric compliance. Two [[verification calls|verification-call]] done properly. KB tags complete.", "doc": "verdict", "hl": "e1,e2,e3"},
+        {"who": "adrian", "text": "And the deeper change: his one-on-one answers now include sentences that start with I.", "doc": "verdict", "hl": "e4"},
+        {"who": "dev", "to": "Adrian", "text": "I closed that one too early. I should have called the user first.", "doc": "verdict", "hl": "e4"},
+        {"who": "adrian", "text": "That's the real bar. Not ticket mechanics. Ownership of causation."}
+      ]},
+      {"title": "The verdict", "lines": [
+        {"who": "adrian", "to": "Dev", "text": "The plan is closed, successfully. Your on-call readiness track restarts, and we have a checkpoint in six weeks.", "doc": "verdict", "hl": "v"},
+        {"who": "adrian", "text": "His visible relief told me the plan worked as designed. Fear converted to structure."},
+        {"who": "adrian", "text": "And the counterfactual I keep in mind: had I waited two more months, we'd be in termination territory, with a demoralized him, and a team that learned drift is free."},
+        {"who": "adrian", "text": "The team watched a struggling colleague get honesty, plus support, plus a clock, and land on his feet. That's a culture dividend no offsite buys."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "A performance plan succeeds when the person changes their self-story, not just their tickets."},
+        {"who": "coach", "text": "Evidence the change, close it publicly, appropriately, and let the team see the whole arc. Fairness witnessed is culture installed."}
+      ]}],
+      "check": {"q": "What told Adrian that Dev had really changed?", "options": ["His answers now included sentences that start with \"I\".", "He closed more tickets than anyone else.", "He stopped coming to one-on-ones."], "answer": 0, "why": "The real bar is ownership of causation, not ticket mechanics."}
+    },
+    "day47": {"id": "w7-d47", "title": "Day 47, Wednesday: Jordan's Growth Plan Becomes Real", "scenes": [
+      {"title": "Second chair", "lines": [
+        {"who": "adrian", "text": "Jordan graduates from shadow to second chair today. A genuine P3, a Fiori tile failure, with Chloe coaching, and me observing from the standup only.", "doc": "jordan", "hl": "t"},
+        {"who": "adrian", "text": "He ran the [[four-gate walk|four-gate]] correctly.", "doc": "jordan", "hl": "r1"},
+        {"who": "jordan", "to": "Chloe", "text": "I'm eighteen minutes in, and I'm stuck. Can I have a hint?", "doc": "jordan", "hl": "r2"},
+        {"who": "adrian", "text": "Asking for a hint at minute eighteen was correct. He closed with the user-verification call, and his KB article was publishable with one edit.", "doc": "jordan", "hl": "r2,r3,r4"}
+      ]},
+      {"title": "The debrief", "lines": [
+        {"who": "adrian", "text": "I debriefed with the one-praise, one-correction rule."},
+        {"who": "adrian", "to": "Jordan", "text": "The praise: you stated your [[hypothesis|hypothesis]] before acting.", "doc": "jordan", "hl": "p"},
+        {"who": "adrian", "to": "Jordan", "text": "The correction: your ticket timeline was written after the fact, from memory. Timestamps live, or they lie.", "doc": "jordan", "hl": "c"},
+        {"who": "adrian", "text": "Then I handed him the journal trilogy."},
+        {"who": "adrian", "to": "Jordan", "text": "You lived the tutorial. Now read the story. And in six months, the course."},
+        {"who": "adrian", "text": "Growth paths should be legible to the person walking them.", "doc": "jordan", "hl": "stairs"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Growth plans need staged exposure with a safety net: second chair before first chair, observed before solo, debriefed every time."},
+        {"who": "coach", "text": "And document the path, so the next Jordan sees the staircase, not a wall."}
+      ]}],
+      "check": {"q": "What was Jordan's one correction?", "options": ["He wrote the ticket timeline afterwards from memory, not as it happened.", "He asked for a hint too early.", "He forgot to call the user."], "answer": 0, "why": "Timestamps live, or they lie."}
+    },
+    "day48": {"id": "w7-d48", "title": "Day 48, Thursday: Sofia's Backup, Verified", "scenes": [
+      {"title": "Solo", "lines": [
+        {"who": "adrian", "text": "The six-week shadow program closes. Chloe handled a full Fiori P2 today, solo.", "doc": "backupv", "hl": "demo"},
+        {"who": "chloe", "to": "Sofia", "text": "Four-gate walk done. The fault is at the [[SICF|sicf]] gate. Fixed, and verified with two users.", "doc": "backupv", "hl": "demo"},
+        {"who": "adrian", "text": "Sofia observed, took notes only, and said the sentence every leader wants from their single point of failure.", "doc": "backupv", "hl": "obs"},
+        {"who": "sofia", "to": "Adrian", "text": "It's strange how quiet it was, not fixing it myself."}
+      ]},
+      {"title": "What it frees", "lines": [
+        {"who": "adrian", "text": "Risk register updated. Key-person dependency: mitigated.", "doc": "backupv", "hl": "risk"},
+        {"who": "adrian", "text": "With a maintenance clause: Chloe shadows two incidents a month, indefinitely, because skills decay without reps.", "doc": "backupv", "hl": "maint"},
+        {"who": "adrian", "text": "And Sofia's load is rebalanced. Her stretch work moves up, to course authoring on Fiori, now that her operations load can be shared.", "doc": "backupv", "hl": "up"},
+        {"who": "adrian", "text": "De-risking a key person isn't succession theater. It's load rebalancing that lets your best people do better work."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Key-person mitigation closes only with a demonstrated solo performance by the backup, plus a maintenance cadence, because skills decay."},
+        {"who": "coach", "text": "Then re-point the freed expert upward. The dividend of de-risking is capacity, not just safety."}
+      ]}],
+      "check": {"q": "When does a key-person risk count as mitigated?", "options": ["When the backup has demonstrated a solo performance, and keeps practising after.", "When the backup has read the documentation.", "When the expert promises not to resign."], "answer": 0, "why": "A demonstrated solo performance, plus a maintenance cadence, because skills decay."}
+    },
+    "day49": {"id": "w7-d49", "title": "Day 49, Friday: Arjun's Formalization", "scenes": [
+      {"title": "His six p.m.", "lines": [
+        {"who": "adrian", "text": "Priya approved. Arjun becomes Pune [[Pod Lead|pod-lead]], effective next month: the title, the triage chair, and a monthly client-facing slot.", "doc": "arjunlead", "hl": "role,what"},
+        {"who": "adrian", "text": "I told him by video at his six p.m., not my morning. Timezone respect is retention policy.", "doc": "arjunlead", "hl": "how"},
+        {"who": "arjun", "to": "Adrian", "text": "A recruiter called me last week. I haven't called back. I wanted to see what you and Priya would do.", "doc": "arjunlead", "hl": "near"},
+        {"who": "adrian", "text": "People don't leave for money first. They leave for invisible futures. We made his future visible just in time."}
+      ]},
+      {"title": "The counter-offer lesson", "lines": [
+        {"who": "sam", "text": "Couldn't you simply have matched an outside offer?"},
+        {"who": "adrian", "text": "You cannot [[counter-offer|counter-offer]] your way out of a visibility problem. If the only time someone hears their value is when they resign, you've already lost them twice."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Formalize growth before the market prices it."},
+        {"who": "coach", "text": "For distributed team members, respect timezones in the big conversations: their evening, not your morning. The conversation is the message."}
+      ]}],
+      "check": {"q": "When did Adrian give Arjun the news?", "options": ["At Arjun's 6 p.m., by video.", "First thing in Adrian's own morning.", "By email over the weekend."], "answer": 0, "why": "Their evening, not your morning. The conversation is the message."}
+    },
+    "day50": {"id": "w7-d50", "title": "Day 50, Saturday: The Roster, Rebalanced", "scenes": [
+      {"title": "The new rota", "lines": [
+        {"who": "adrian", "text": "Quiet work today. I rebuilt the on-call [[rota|rota]] around the new reality.", "doc": "rota"},
+        {"who": "adrian", "text": "Dev is cleared for weekend password-queue duty. His plan earned it, and his first shift is paired.", "doc": "rota", "hl": "dev"},
+        {"who": "adrian", "text": "Chloe is in the Fiori escalation path. Jordan is in the second-chair rotation. Arjun's pod is formally in the chain.", "doc": "rota", "hl": "chloe,jordan,arjun"},
+        {"who": "adrian", "text": "Balance check: on-call load is now distributed about evenly, with the heaviest technical on-call, the quarter-close weeks, carried by seniors by design.", "doc": "rota", "hl": "bal"}
+      ]},
+      {"title": "The vacation rule", "lines": [
+        {"who": "adrian", "text": "I also wrote the vacation rule nobody taught me early."},
+        {"who": "adrian", "text": "No more than one of Dan, Markus and Sofia out in the same fortnight. And Pune coverage never below two during close weeks.", "doc": "rota", "hl": "rule1,rule2"},
+        {"who": "adrian", "text": "A simple constraint, documented. It prevents the catastrophic overlap."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Rota design is risk design: distribute load, protect quarter-close weeks, and write the never-two-of-these-three-at-once constraint down."},
+        {"who": "coach", "text": "Vacation overlaps are the quietest cause of support catastrophes."}
+      ]}],
+      "check": {"q": "What is the vacation rule for Dan, Markus and Sofia?", "options": ["No more than one of the three out in the same fortnight.", "None of them may take leave this quarter.", "All three should take leave together."], "answer": 0, "why": "A simple written constraint prevents the catastrophic overlap."}
+    },
+    "day51": {"id": "w7-d51", "title": "Day 51, Sunday: Week Seven Review", "scenes": [
+      {"title": "Better humans in the machine", "lines": [
+        {"who": "adrian", "text": "People week complete.", "doc": "notebook7"},
+        {"who": "adrian", "text": "Six reviews, one plan closed, one growth plan advanced, one backup verified, one lead formalized, and the rota rebalanced.", "doc": "notebook7", "hl": "q1"},
+        {"who": "adrian", "text": "The machine has better humans in it than it did on Day 1. That's measurable retention ROI."},
+        {"who": "sam", "text": "And week eight?"},
+        {"who": "adrian", "text": "The improvement program: the automation backlog, the [[Power BI|power-bi]] dashboard, and KB quality sprint verification.", "doc": "notebook7", "hl": "q5"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "By day fifty-one you should be able to answer one question for every seat: who replaces this person tomorrow?"},
+        {"who": "coach", "text": "If you can't, that's next week's one big thing."}
+      ]}],
+      "check": {"q": "By day 51, what should a lead be able to answer for every seat?", "options": ["Who replaces this person tomorrow?", "How much does this person cost?", "How long has this person been here?"], "answer": 0, "why": "If you cannot answer it, that is next week's one big thing."}
+    }
+  }
+}

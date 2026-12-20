@@ -1,0 +1,180 @@
+{
+  "cast": {},
+  "glossary": {
+    "rhythm-meeting": {"term": "Rhythm meeting", "def": "The regular meeting that sets the team's pace. Here it is the daily standup."},
+    "sign-off": {"term": "Sign-off", "def": "Formal, recorded agreement that something is accepted."}
+  },
+  "docs": {
+    "samreview": {"title": "Month-three service review", "kind": "Presented by Sam", "note": "His numbers, his risks, his asks.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Item", "Detail"], "rows": [
+        {"k": "n", "c": ["Presented", "The numbers, the risks and the asks, by Sam"]},
+        {"k": "q", "c": ["Laura's standing question", "What problem haven't I asked about?"]},
+        {"k": "a", "c": ["Sam's answer", "The KB usefulness-score gap, with his own fix proposal. Approved"]},
+        {"k": "s", "c": ["Handover sign-off", "Granted on the spot"]},
+        {"k": "c", "c": ["One condition", "The question stays on the agenda forever"]}]}},
+    "handover": {"title": "The handover", "kind": "One page, four signatures", "note": "Signed on Day 90.",
+      "sample": "All entries are from the story.",
+      "table": {"cols": ["Item", "Detail"], "rows": [
+        {"k": "sig", "c": ["Signed by", "Sam, Adrian, Priya and Laura"]},
+        {"k": "h1", "c": ["The machine", "Runs"]},
+        {"k": "h2", "c": ["The humans", "Healthy"]},
+        {"k": "h3", "c": ["The numbers", "Green"]},
+        {"k": "h4", "c": ["The storm playbook", "Exists"]},
+        {"k": "h5", "c": ["Everything else", "The ledger answers it"]},
+        {"k": "g1", "c": ["From Jordan", "A laminated card: the four-gate walk"]},
+        {"k": "g2", "c": ["From Chloe", "Sam's first Fiori shadow session, queued"]},
+        {"k": "g3", "c": ["From Dan", "The trilogy, with a new inscription"]},
+        {"k": "g4", "c": ["From Arjun's pod", "A handoff note in the correct five parts, addressed to Sam"]},
+        {"k": "four", "c": ["What the workstream needed from its leader", "Rhythm, evidence, honesty on time, and a team that trusts the process more than the heroics"], "fixed": true}]}},
+    "refA": {"title": "The ninety-day leadership checklist", "kind": "Appendix A", "note": "The PM's runbook, from the end of the journal.",
+      "sample": "Reproduced from the journal's Appendix A.",
+      "table": {"cols": ["When", "Theme", "What to do"], "rows": [
+        {"k": "a1", "c": ["Weeks 1 to 2", "Listen and baseline", "Standup observation; queue economics (four numbers); one-on-ones (the real org chart); stakeholder map; KPI tree and baselines; shadow on-call; quality rubric live"]},
+        {"k": "a2", "c": ["Weeks 3 to 4", "Structure", "Transport review board; blameless postmortem format; RACI rewrite; KB audit; deferral list; month-one baseline report; freeze planning; succession ledger opened"]},
+        {"k": "a3", "c": ["Weeks 5 to 6", "Prove it", "Audit evidence machine (dual-purpose reports); walkthrough rehearsal; finding-response protocol; incident drill and bridge card; vendor escalation discipline; severity matrix in business language"]},
+        {"k": "a4", "c": ["Weeks 7 to 8", "People and improvement", "Two-question reviews; performance plans on schedule; growth plans with dates; key-person mitigation verified; automation portfolio; executive dashboard through your sponsor; SLA buffer metrics"]},
+        {"k": "a5", "c": ["Weeks 9 to 10", "Strategy and provisioning", "Recommendation memos red-teamed and sponsor-signed; budget lines with consumers; defer-with-trigger decisions; peak-week provisioning (evidence, decisions, rosters, self-freeze)"]},
+        {"k": "a6", "c": ["Weeks 11 to 13", "Storm and succession", "Residue checks before and after; presence on consequence days; credit redistribution; question-ledger shadowing; simulate-then-vanish delegation; signed handover and failure-modes ledger"]},
+        {"k": "a7", "c": ["Always", "Daily and weekly", "Standup; Sunday review (five questions and the deferral audit); one big thing; ten-minute stakeholder map refresh; rubric sampling; the no-surprises covenant"]}]}},
+    "refB": {"title": "The escalation ladder", "kind": "Appendix B", "note": "As published on Day 68, with Sam now in the delivery lead's seat.",
+      "sample": "Reproduced from the journal's Appendix B.",
+      "table": {"cols": ["Rung", "Who", "Covers"], "rows": [
+        {"k": "b1", "c": ["1. Ticket level", "The consultant", "Owns it; the SLA clock runs"]},
+        {"k": "b2", "c": ["2. Pod lead", "Dan", "P2s, repeats, judgment calls; the 30-minute no-owner rule auto-escalates"]},
+        {"k": "b3", "c": ["3. Delivery lead", "Sam", "P1s, bridge chair, client-visible issues; ladder step 3 of campaigns; suspensions"]},
+        {"k": "b4", "c": ["4. Joint call", "Priya and Laura", "Cross-contract, policy or relationship-level matters"]},
+        {"k": "b5", "c": ["5. Executive", "Ellen", "Facts pack, numbers only, timeboxed. Any P1 unresolved at 2 hours auto-escalates, regardless of cause"]}]}},
+    "refC": {"title": "The KPI tree", "kind": "Appendix C", "note": "As baselined on Day 5 and evolved by Day 83.",
+      "sample": "Reproduced from the journal's Appendix C.",
+      "table": {"cols": ["Branch", "Metrics"], "rows": [
+        {"k": "c1", "c": ["Service", "Volume by class; first-response SLA %; resolution SLA %; reopen rate; backlog age"]},
+        {"k": "c2", "c": ["Risk", "SoD violations and aging; mitigations expiring in under 60 days; EAM sessions over 4 hours; late log reviews (target 0); deprovisioning SLA"]},
+        {"k": "c3", "c": ["Value", "Cost per ticket; % preventable; automation hours; audit findings (0)"]},
+        {"k": "c4", "c": ["People", "Attrition; promotion and growth events; plan status"]},
+        {"k": "c5", "c": ["Rule from Day 67", "Audit one metric per quarter for fakeness"]}]}},
+    "refD": {"title": "The failure modes ledger", "kind": "Appendix D", "note": "An excerpt. The section leaders forget.",
+      "sample": "Reproduced from the journal's Appendix D.",
+      "table": {"cols": ["Day", "What went wrong", "What it taught"], "rows": [
+        {"k": "d1", "c": ["Day 9", "The transport board checked what, but not generation health", "The drill caught it. The gap was the lead's own"]},
+        {"k": "d2", "c": ["Day 33", "A zombie mitigating control was found", "Accepted risk without freshness monitoring decays invisibly"]},
+        {"k": "d3", "c": ["Day 39", "Incomplete profile regeneration", "A process hole in the lead's own gate, fixed publicly"]},
+        {"k": "d4", "c": ["Day 76", "Email verification is not verification", "Standards need reasons, or they become box-ticking"]},
+        {"k": "d5", "c": ["Day 67", "The KB coverage metric counted tags, not usefulness", "Every metric gets gamed without an honesty audit"]},
+        {"k": "d6", "c": ["Days 19 to 46", "Performance drift", "Untreated, it becomes termination. Treated on schedule, it becomes a colleague back on track"]}]}}
+  },
+  "week": {
+    "n": 13,
+    "part": "Days 87 to 90",
+    "title": "You Run It",
+    "summary": "Sam takes the chair: the standup on Monday, an incident bridge on Tuesday, the service review with Laura on Wednesday. On Thursday four people sign the workstream over, and the journal ends.",
+    "meet": ["sam", "adrian", "dev", "dan", "laura", "jordan", "chloe", "arjun"],
+    "reference": ["refA", "refB", "refC", "refD"],
+    "days": [
+      {"n": 87, "dow": "Monday", "title": "Sam Runs the Standup", "ready": true},
+      {"n": 88, "dow": "Tuesday", "title": "Sam's Escalation Simulation", "ready": true},
+      {"n": 89, "dow": "Wednesday", "title": "Sam's Service Review", "ready": true},
+      {"n": 90, "dow": "Thursday", "title": "The Handover, and the Last Page", "ready": true}
+    ],
+    "intro": {"id": "w13-intro", "title": "Week 13 overview", "scenes": [
+      {"title": "What this week is for", "lines": [
+        {"who": "adrian", "text": "Week thirteen, Sam. You run it."},
+        {"who": "sam", "text": "And you?"},
+        {"who": "adrian", "text": "I am the safety net that never touches the trapeze. Visible, silent, and only ever a whisper behind you."},
+        {"who": "adrian", "text": "Monday, you run the standup. Tuesday, a bridge. Wednesday, the service review with Laura. Thursday, we sign."},
+        {"who": "sam", "text": "Then let's begin."}
+      ]}]},
+    "day87": {"id": "w13-d87", "title": "Day 87, Monday: Sam Runs the Standup", "scenes": [
+      {"title": "Sixty seconds each", "lines": [
+        {"who": "adrian", "text": "You ran it. Sixty seconds each, format intact.", "doc": "standup", "hl": "format"},
+        {"who": "sam", "to": "the team", "text": "Morning, everyone. Closed yesterday, carrying today, blocked. Dev, start us off.", "doc": "standup", "hl": "format"},
+        {"who": "dev", "to": "the team", "text": "One closed. The other is stuck, because the client hasn't replied."},
+        {"who": "sam", "to": "Dev", "text": "What have you tried since you last chased them?"},
+        {"who": "dev", "to": "the team", "text": "Nothing since Monday. I'll call them this morning, instead of waiting on email."},
+        {"who": "adrian", "text": "You caught in real time what took me weeks to see. One clarifying question, asked neutrally, and he self-corrected. The Day 46 lesson, working on someone else."},
+        {"who": "adrian", "text": "And you re-prioritized a ticket exactly the way Dan would have."}
+      ]},
+      {"title": "Dan's verdict", "lines": [
+        {"who": "adrian", "text": "Afterward, Dan told me, privately."},
+        {"who": "dan", "to": "Adrian", "text": "He's ready."},
+        {"who": "adrian", "text": "I agree."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "The first test for any successor: run the [[rhythm meeting|rhythm-meeting]]."},
+        {"who": "coach", "text": "It exercises every muscle: format discipline, listening, real-time prioritization, and tone. And it is one hundred percent observable by the outgoing lead. Everything else follows from it."}
+      ]}],
+      "check": {"q": "What is the first test for a successor?", "options": ["Running the rhythm meeting: the daily standup.", "Writing the quarterly report.", "Passing a certification exam."], "answer": 0, "why": "It exercises every muscle, and the outgoing lead can observe all of it."}
+    },
+    "day88": {"id": "w13-d88", "title": "Day 88, Tuesday: Sam's Escalation Simulation", "scenes": [
+      {"title": "Sam on the bridge", "lines": [
+        {"who": "adrian", "text": "We simulated a P2, with you on the bridge.", "doc": "bridgecard"},
+        {"who": "sam", "to": "the bridge", "text": "This is a P2. The bridge is open, and I am in command. Owners: Dan on access, Tom on communication to the plant.", "doc": "bridgecard", "hl": "s1,s2"},
+        {"who": "sam", "to": "the bridge", "text": "Facts only, please. Next checkpoint in ten minutes.", "doc": "bridgecard", "hl": "s3,s4"},
+        {"who": "adrian", "text": "You declared, assigned owners, held the facts-only discipline, and managed the ten-minute checkpoints.", "doc": "bridgecard", "hl": "s1,s2,s3,s4"},
+        {"who": "adrian", "text": "And the moment I'll remember: you asked the plant for confirmation before downgrading, by phone, while the fix was still unproven.", "doc": "bridgecard", "hl": "s5"},
+        {"who": "sam", "to": "the plant, by phone", "text": "Before I downgrade this: can you post right now, while I'm on the line?", "doc": "bridgecard", "hl": "s5"},
+        {"who": "adrian", "text": "Twenty-two minutes to verified resolution."}
+      ]},
+      {"title": "One correction, then solo", "lines": [
+        {"who": "adrian", "to": "Sam", "text": "One correction. Your timeline notes were written after the fact. During incidents, the log lives, or it lies."},
+        {"who": "sam", "text": "The Jordan lesson. I inherited it."},
+        {"who": "adrian", "text": "Then the real thing arrived: a genuine P3 escalation from a project team. You ran it solo. I watched from the channel like a proud ghost."}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "Simulate before you delegate: one scripted bridge, one real low-stakes ticket, observed, and debriefed with one correction."},
+        {"who": "coach", "text": "Then vanish from the next one. Confidence is transferred in exactly that sequence."}
+      ]}],
+      "check": {"q": "What did Sam do before downgrading the incident?", "options": ["Phoned the plant for confirmation while the fix was still unproven.", "Waited for the next checkpoint.", "Asked Adrian to decide."], "answer": 0, "why": "Downgrade on the plant's confirmation, not on the engineer's hope."}
+    },
+    "day89": {"id": "w13-d89", "title": "Day 89, Wednesday: Sam's Service Review", "scenes": [
+      {"title": "His numbers, his asks", "lines": [
+        {"who": "adrian", "text": "You presented the month-three review to Laura. Your numbers, your risks, your asks.", "doc": "samreview", "hl": "n"},
+        {"who": "laura", "to": "Sam", "text": "What problem haven't I asked about?", "doc": "samreview", "hl": "q"},
+        {"who": "sam", "to": "Laura", "text": "Our knowledge-base coverage metric counts tags, not usefulness. Here is my proposal to fix it.", "doc": "samreview", "hl": "a"},
+        {"who": "adrian", "text": "She approved it. And afterward, she told me.", "doc": "samreview", "hl": "a"},
+        {"who": "laura", "to": "Adrian", "text": "He argued with the data instead of decorating it. Keep him."}
+      ]},
+      {"title": "Sign-off, with a condition", "lines": [
+        {"who": "adrian", "text": "The final ask, formal handover [[sign-off|sign-off]], she granted on the spot. With one condition, which I've passed to you.", "doc": "samreview", "hl": "s"},
+        {"who": "laura", "to": "Sam", "text": "The question stays on the agenda. Forever.", "doc": "samreview", "hl": "c"}
+      ]},
+      {"title": "PM Lesson", "lines": [
+        {"who": "coach", "text": "The successor's rite of passage is the stakeholder review: their numbers, their asks, and their standing question answered live."},
+        {"who": "coach", "text": "If the stakeholder adds a condition instead of a caveat, the handover is real."}
+      ]}],
+      "check": {"q": "What condition did Laura attach to the handover?", "options": ["Her standing question stays on the agenda forever.", "Adrian must stay for another quarter.", "The SLA must reach 100%."], "answer": 0, "why": "A condition instead of a caveat means the handover is real."}
+    },
+    "day90": {"id": "w13-d90", "title": "Day 90, Thursday: The Handover, and the Last Page", "scenes": [
+      {"title": "Four signatures", "lines": [
+        {"who": "adrian", "text": "We signed the workstream over today. You, me, Priya, Laura.", "doc": "handover", "hl": "sig"},
+        {"who": "adrian", "text": "Four signatures on a one-page document that says: the machine runs, the humans are healthy, the numbers are green, the storm playbook exists, and the ledger answers the rest.", "doc": "handover", "hl": "h1,h2,h3,h4,h5"},
+        {"who": "adrian", "text": "Then the team did what this team does."},
+        {"who": "jordan", "to": "Sam", "text": "A laminated card for you. The four-gate walk. Dan's design.", "doc": "handover", "hl": "g1"},
+        {"who": "chloe", "to": "Sam", "text": "Your first Fiori shadow session is in the queue.", "doc": "handover", "hl": "g2"},
+        {"who": "dan", "to": "Sam", "text": "The trilogy. With a new inscription.", "doc": "handover", "hl": "g3"},
+        {"who": "arjun", "to": "Sam", "text": "Pune's handoff note, in the correct five parts. Addressed to you.", "doc": "handover", "hl": "g4"}
+      ]},
+      {"title": "The right question", "lines": [
+        {"who": "adrian", "text": "My last act as lead: this final page."},
+        {"who": "adrian", "text": "You asked me on Day 1 whether a PM with no security background could run this. The question was wrong, and ninety days taught us both the right one."},
+        {"who": "sam", "text": "Can I run the system that produces the security?"},
+        {"who": "adrian", "text": "The answer, and your last three days proved it, is yes."},
+        {"who": "adrian", "text": "The domain knowledge matters. You now have the trilogy, the course, and ninety days of scar tissue."},
+        {"who": "adrian", "text": "But what this workstream actually needed from its leader was rhythm, evidence, honesty on time, and a team that trusted the process more than the heroics. You have all four.", "doc": "handover", "hl": "four"}
+      ]},
+      {"title": "One promise", "lines": [
+        {"who": "adrian", "text": "One promise back to me. In your first ninety days, find the thing that's fake in your own operation, and fix it out loud."},
+        {"who": "adrian", "text": "Then write your successor a journal like this one. Mistakes first, credit freely given, and a laminated card for the new person."},
+        {"who": "adrian", "text": "That's how the discipline outlives us both."},
+        {"who": "sam", "text": "I promise."},
+        {"who": "adrian", "text": "Adrian Cole. Handover complete. Day 90."}
+      ]},
+      {"title": "PM Lesson, the last one", "lines": [
+        {"who": "coach", "text": "A workstream is a promise system: promised SLAs to the business, promised growth to the team, promised evidence to auditors, and promised numbers to finance."},
+        {"who": "coach", "text": "The leader's entire job is keeping all four promises, simultaneously, boring."},
+        {"who": "coach", "text": "You are now the promise-keeper. The journal ends. The ledger is yours. Run it well."}
+      ]}],
+      "check": {"q": "What four things did the workstream need from its leader?", "options": ["Rhythm, evidence, honesty on time, and a team that trusts the process.", "Deep SAP configuration skill in four modules.", "Longer hours, faster typing, more reports and more meetings."], "answer": 0, "why": "A PM runs the system that produces the security."}
+    }
+  }
+}
