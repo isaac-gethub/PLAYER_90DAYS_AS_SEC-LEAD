@@ -14,7 +14,7 @@
    Navy ink on cool paper, with a brass accent kept for the next action and for defined words. */
 :root{
   --bg:#eef3fa; --surface:#ffffff; --ink:#1c2536; --muted:#46536a; --line:#cfd9e8;
-  --navy:#1f3864; --alert:#e0101f; --head:#1f3864; --btn:#1f3864; --btn-ink:#ffffff;
+  --navy:#1f3864; --alert:#e0101f; --page:#c3d0e6; --edge:#1f3864; --head:#1f3864; --btn:#1f3864; --btn-ink:#ffffff;
   --accent:#e8710a; --accent-ink:#ffffff; --mark:#fde6cf; --bad:#b93221; --bad-bg:#fbe3df; --hl:#fff4dc;
   --sat:55%; --lum:38%;
   --display:Arial,Helvetica,sans-serif;
@@ -22,12 +22,12 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0d1625; --surface:#162238; --ink:#e9eff9; --muted:#9db0ca; --line:#2b3c5a;
-  --alert:#ff6b6b; --head:#e9eff9; --btn:#f0933a; --btn-ink:#1b1204; --accent:#f0933a; --accent-ink:#1b1204; --mark:#4a3712; --bad:#ff8a7a; --bad-bg:#4a1d18; --hl:#33290f;
+  --alert:#ff6b6b; --page:#070d18; --edge:#6f8cc0; --head:#e9eff9; --btn:#f0933a; --btn-ink:#1b1204; --accent:#f0933a; --accent-ink:#1b1204; --mark:#4a3712; --bad:#ff8a7a; --bad-bg:#4a1d18; --hl:#33290f;
   --sat:60%; --lum:70%; color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --bg:#0d1625; --surface:#162238; --ink:#e9eff9; --muted:#9db0ca; --line:#2b3c5a;
-  --alert:#ff6b6b; --head:#e9eff9; --btn:#f0933a; --btn-ink:#1b1204; --accent:#f0933a; --accent-ink:#1b1204; --mark:#4a3712; --bad:#ff8a7a; --bad-bg:#4a1d18; --hl:#33290f;
+  --alert:#ff6b6b; --page:#070d18; --edge:#6f8cc0; --head:#e9eff9; --btn:#f0933a; --btn-ink:#1b1204; --accent:#f0933a; --accent-ink:#1b1204; --mark:#4a3712; --bad:#ff8a7a; --bad-bg:#4a1d18; --hl:#33290f;
   --sat:60%; --lum:70%; color-scheme:dark;
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -283,6 +283,15 @@ th{font-size:.76rem}
 .box,.week>nav.weeks,.week>div:first-of-type,.cols>section,#viewPlayer>div:first-child,#viewRef>.crumb,#viewRef>.tabs{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 #viewRef>.tabs{margin-bottom:0}
 .cols>section .day{background:var(--bg)}
+
+/* Boxes stand out from the page: darker page, white boxes, solid outlines */
+body{background:var(--page)}
+.panel,.week>nav.weeks,.week>div:first-of-type,.cols>section,#viewPlayer>div:first-child,#viewRef>.crumb,#viewRef>.tabs{border:2px solid var(--edge)}
+#stageLine{border:2px solid var(--accent)}
+.overview{border-left:6px solid var(--accent)}
+.day{border:1px solid var(--edge)}
+th,td{border-color:#8fa3c4}
+.controls{border-top:2px solid var(--edge)}
 </style>
 </head>
 <body>
