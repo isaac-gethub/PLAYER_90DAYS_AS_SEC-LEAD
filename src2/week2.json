@@ -1,0 +1,277 @@
+{
+  "n": 2,
+  "title": "Quality Lives in the Review, Not the Intention",
+  "area": "Quality assurance and control oversight",
+  "summary": "Your second week as Lead. You start reading the team's work every week, restore the transport review, check the highest-risk control yourself, and prepare the access review campaign.",
+  "goal": "By Sunday you can describe the weekly quality checks a Lead runs, and explain how you review work you cannot do yourself.",
+  "days": [
+    {
+      "n": 8, "dow": "Monday", "title": "Read the team's tickets against a rubric",
+      "goal": "Today you start the weekly ticket quality sample that you will keep all quarter.",
+      "tasks": [
+        {
+          "title": "Sample five closed tickets per person",
+          "do": "Pick five tickets that each person closed last week and grade each one against the rubric.",
+          "how": ["Check that the symptoms are stated.", "Check that the root cause is stated.", "Check that the fix is described.", "Check that it says where the fix was applied.", "Check that the ticket carries a knowledge-base tag.", "Check that the user confirmed before the ticket was closed."],
+          "output": "A score for each person and a list of the gaps you found."
+        },
+        {
+          "title": "Put the rubric on one page and pin it",
+          "do": "Write the rubric on a single page and pin it in the team channel.",
+          "output": "A one-page rubric everyone can see."
+        },
+        {
+          "title": "Start weekly self-scoring",
+          "do": "Ask every consultant to score two of their own tickets each week against the same rubric.",
+          "output": "Self-scoring starts this week."
+        },
+        {
+          "title": "Tell the team why you are reading their work",
+          "do": "Say the reason plainly: you are making their work visible, because invisible good work gets cut in budget season.",
+          "how": ["Treat what you find as drift, not misconduct. Standards slip when nobody reads the work.", "If a senior offers to have their tickets graded publicly, accept. It sets the bar."],
+          "output": "The team has heard the reason from you."
+        }
+      ],
+      "describe": "On day eight I started sampling five closed tickets per person each week against a one-page rubric: symptoms, root cause, fix, where applied and knowledge-base tag. Each consultant also scores two of their own. I told the team it is to make good work visible.",
+      "quiz": [
+        {"q": "How many closed tickets does the Lead sample per person each week?", "options": ["Five", "One", "Twenty", "All of them"], "answer": 0, "why": "Five per person per week is enough to catch drift within weeks instead of quarters."},
+        {"q": "Which set is the ticket rubric?", "options": ["Symptoms, root cause, fix, where applied, knowledge-base tag", "Priority, owner, age, cost, customer", "Plan, build, test, deploy, review", "Who, what, when, where, why"], "answer": 0, "why": "These five parts make a complete ticket."},
+        {"q": "What reason does the Lead give the team for sampling?", "options": ["To make good work visible so it is not cut", "To find someone to discipline", "Because the auditor demanded it", "To reduce the number of tickets"], "answer": 0, "why": "Visible work is defensible work. Always give the real reason."}
+      ]
+    },
+    {
+      "n": 9, "dow": "Tuesday", "title": "Chair the transport review board",
+      "goal": "Today you run the weekly review of every change going to production.",
+      "tasks": [
+        {
+          "title": "Hold the thirty-minute board",
+          "do": "Meet the Basis engineer and the Lead Consultant for thirty minutes every Tuesday and review every transport bound for production.",
+          "how": ["For each transport ask: what is it?", "Why is it needed?", "What is the risk?", "What is the rollback?", "Who verifies it in production?"],
+          "output": "A decision on every transport: approved or sent back."
+        },
+        {
+          "title": "Send back what is not ready",
+          "do": "Return any transport that cannot answer the five questions, with the reason.",
+          "how": ["Example: a role change with no verification.", "Example: a configuration change with no rollback named.", "A sent-back transport usually takes ten minutes to fix."],
+          "output": "A list of sent-back transports and what each needs."
+        },
+        {
+          "title": "Offer project teams a pre-review slot",
+          "do": "When a project manager says the gate slows a go-live, offer a Monday pre-review so that releases go out on Thursday without delay.",
+          "how": ["Check your reply with your manager before sending.", "Say that the gate is the service.", "Give two options: the pre-review slot, or changes rolled back as incidents, which is slower for everyone."],
+          "output": "The project team has a regular slot."
+        },
+        {
+          "title": "Keep the board log",
+          "do": "Record each transport, the decision and the verifier on one page.",
+          "output": "A dated log. It later serves as audit evidence for changes."
+        }
+      ],
+      "describe": "On day nine I chaired the weekly transport review board. Every production-bound change answers five questions: what, why, risk, rollback and who verifies. I send back what is not ready, and I gave the project team a Monday pre-review slot so that the gate does not delay them.",
+      "quiz": [
+        {"q": "Which five questions does the board ask of each transport?", "options": ["What, why, risk, rollback, who verifies", "Who, when, cost, benefit, sponsor", "Scope, budget, time, quality, staff", "Request, approve, build, test, close"], "answer": 0, "why": "The board's power is procedural, so a Lead can chair it without deep technical knowledge."},
+        {"q": "A project manager complains that the gate slows his go-live. What do you offer?", "options": ["A Monday pre-review slot", "To skip the review for his project", "A longer freeze", "An apology and no change"], "answer": 0, "why": "The pre-review turns friction into a schedule. The gate stays."},
+        {"q": "How much time does the board cost each week?", "options": ["About ninety minutes in total", "A full day", "Five minutes", "Nothing, it is automated"], "answer": 0, "why": "Thirty minutes for three people. A short weekly review beats a quarterly quality crisis."}
+      ]
+    },
+    {
+      "n": 10, "dow": "Wednesday", "title": "Check emergency access yourself",
+      "goal": "Today you check the highest-risk control the team operates: emergency access.",
+      "tasks": [
+        {
+          "title": "Pull the quarter's numbers yourself",
+          "do": "Do not take the report. Pull the last quarter's emergency access figures yourself.",
+          "how": ["Count the sessions.", "Check that every session has a reason code.", "Note the average duration.", "Check that each log review was signed within 24 hours."],
+          "output": "The quarter's figures in your own notes."
+        },
+        {
+          "title": "Read four raw session logs end to end",
+          "do": "Open four session logs and read each one from start to finish.",
+          "how": ["Compare what was done with the reason given.", "Look for anything outside the stated scope."],
+          "output": "You can tell a good summary from a polite one."
+        },
+        {
+          "title": "Look for standing assignments",
+          "do": "Check whether any firefighter ID is permanently assigned to a person. Emergency access should be temporary.",
+          "output": "A list of standing assignments, or confirmation that there are none."
+        },
+        {
+          "title": "Report the gap and the self-correction together",
+          "do": "When someone on your team has already found and fixed a gap, tell the client Security Lead both facts: the gap and the self-removal.",
+          "how": ["Praise the finding, not the flaw.", "How you treat your best person's mistake teaches the team what is safe to admit."],
+          "output": "The client knows both facts from you."
+        }
+      ],
+      "describe": "On day ten I checked emergency access myself. I pulled the quarter's figures, read four raw session logs end to end, and looked for standing assignments. Where a team member had already found and removed a gap, I reported both the gap and the self-correction to the client.",
+      "quiz": [
+        {"q": "Why does the Lead read raw session logs and not only the summary?", "options": ["To be able to tell a good summary from a polite one", "Because summaries are not allowed", "To correct the engineers' spelling", "To replace the log reviewer"], "answer": 0, "why": "For the highest-risk control, the Lead reads raw evidence from time to time."},
+        {"q": "Within what time must an emergency access log be reviewed?", "options": ["24 hours", "One week", "One month", "Before the next audit"], "answer": 0, "why": "The standard in the journal is a signed review within 24 hours."},
+        {"q": "Your best consultant found and removed his own standing firefighter assignment. What do you tell the client?", "options": ["Both the gap and the self-removal", "Nothing, since it is fixed", "Only the gap", "That someone else caused it"], "answer": 0, "why": "Rewarding the self-report buys you the next early warning."}
+      ]
+    },
+    {
+      "n": 11, "dow": "Thursday", "title": "Prepare the access review campaign",
+      "goal": "Today you prepare the user access review campaign, weeks before it launches.",
+      "tasks": [
+        {
+          "title": "Pre-run the analysis",
+          "do": "Have the team pre-run the risk analysis to see what the campaign will surface and where rejections will be concentrated.",
+          "output": "A projected number of rejections and the groups they come from."
+        },
+        {
+          "title": "Model the peak load",
+          "do": "Work out how many access removals a day the team must process at the peak, and who will do them.",
+          "how": ["Take the projected rejections and the length of the window.", "Calculate removals per day at the peak.", "The standard is same-day removal, each one verified.", "Prepare a plan B, a temporary surge rota, in case the projection doubles."],
+          "output": "A capacity figure and a surge plan."
+        },
+        {
+          "title": "Draft the exemption list and get it approved",
+          "do": "List the legitimate exceptions now, and have the client Security Lead approve the list.",
+          "how": ["Example: the quarter-close team.", "Example: named users whose managers are on leave."],
+          "output": "An approved exemption list."
+        },
+        {
+          "title": "Publish the escalation ladder in the launch mail",
+          "do": "Write the consequences for managers who do not respond into the launch communication, so that they are announced, not sprung.",
+          "how": ["Week 1: automatic reminders.", "Week 2: your personal email to those behind.", "Week 3: escalation to their manager, with names.", "Deadline: suspension by published policy."],
+          "output": "A launch mail that contains the ladder."
+        }
+      ],
+      "describe": "On day eleven I prepared the access review campaign. I had the analysis pre-run, modelled the peak number of removals a day, had the exemption list approved, and put the four-step escalation ladder into the launch mail, so that nothing on the hardest day would be a surprise.",
+      "quiz": [
+        {"q": "A campaign is first of all which kind of problem?", "options": ["A capacity problem", "A technical problem", "A legal problem", "A training problem"], "answer": 0, "why": "Campaigns are capacity problems before they are compliance problems. Model the peak load."},
+        {"q": "When is the exemption list agreed?", "options": ["Weeks before the deadline", "On deadline day", "After suspensions", "Never, there are no exceptions"], "answer": 0, "why": "No exceptions at the deadline only works if the legitimate ones were documented earlier."},
+        {"q": "What is the last step of the escalation ladder?", "options": ["Suspension by published policy", "A reminder email", "A meeting with the consultant", "Extending the deadline"], "answer": 0, "why": "Reminders, then the Lead's email, then escalation to the manager's manager, then suspension."}
+      ]
+    },
+    {
+      "n": 12, "dow": "Friday", "title": "Review work you cannot do yourself",
+      "goal": "Today you review a specialist's fix by its evidence, and deal with a key-person risk.",
+      "tasks": [
+        {
+          "title": "Review the ticket as an evidence chain",
+          "do": "Take a ticket whose fix you could not reproduce and check that the record is complete.",
+          "how": ["Is the symptom stated?", "Is the method documented in order?", "Was the fix verified with users before closing?", "Was prevention added to a runbook?", "Is the knowledge-base article tagged?"],
+          "output": "A verdict on the ticket: complete or not."
+        },
+        {
+          "title": "Give the specialist specific feedback",
+          "do": "Tell the specialist what made the ticket good, in specific terms.",
+          "output": "The specialist knows what you valued."
+        },
+        {
+          "title": "Plan a backup for the key person",
+          "do": "Tell the specialist she needs a backup and agree a plan with her.",
+          "how": ["Name the backup.", "Set the shadowing: two incidents a week for six weeks.", "Ask the specialist to write her method on a reference card."],
+          "output": "A named backup, a schedule and a card to be written."
+        }
+      ],
+      "describe": "On day twelve I reviewed a specialist's fix that I could not reproduce. I checked the evidence chain: symptom, method, verification with users, prevention and knowledge captured. I then agreed a backup plan with her, because one person holding all the knowledge is a leadership risk.",
+      "quiz": [
+        {"q": "You cannot understand the technical fix. What do you review?", "options": ["The evidence chain", "Nothing, you trust it", "The engineer's qualifications", "The number of hours spent"], "answer": 0, "why": "Symptom, method, verification, prevention and knowledge captured. A Lead reviews evidence, not engineering."},
+        {"q": "What must happen before a ticket is closed?", "options": ["The fix is verified with the user", "The manager signs it", "A week passes", "The auditor is told"], "answer": 0, "why": "Written or spoken confirmation from the user is part of a complete ticket."},
+        {"q": "What is the right response to a single point of failure?", "options": ["A named backup with a shadowing plan", "Hope she does not leave", "Double her workload", "Hide it from the client"], "answer": 0, "why": "Key-person risk is a leadership problem. The only wrong response is hoping."}
+      ]
+    },
+    {
+      "n": 13, "dow": "Saturday", "title": "Run onshore and offshore as one team",
+      "goal": "Today you hold the quarterly sync with the offshore pod.",
+      "tasks": [
+        {
+          "title": "Ask the offshore team for their honest view",
+          "do": "Hold an extended session with the offshore pod and ask what the onshore team does badly.",
+          "output": "A list of their findings."
+        },
+        {
+          "title": "Fix the context problems",
+          "do": "Fix what leaves the offshore team short of information.",
+          "how": ["Every watch item in a handoff note gets an owner and a date.", "Share the freeze calendar two weeks ahead."],
+          "output": "Two changes to how handoffs and calendars work."
+        },
+        {
+          "title": "Fix credit, publicly and fast",
+          "do": "Name offshore contributions in the client's service review.",
+          "how": ["Go back through the month and find their catches.", "Name them in the next review.", "Give the offshore specialist a monthly slot on the client agenda."],
+          "output": "Offshore work is named in front of the client."
+        },
+        {
+          "title": "Build lead experience for the offshore specialist",
+          "do": "Give the person who wants to lead something to lead.",
+          "how": ["He chairs the offshore triage.", "He presents one item a month to the client's team."],
+          "output": "Two delegated responsibilities with you as the safety net."
+        },
+        {
+          "title": "Put a number on overnight coverage",
+          "do": "Count how many issues the overnight team catches each month before the onshore team starts.",
+          "output": "A figure you can use to defend the offshore budget line."
+        }
+      ],
+      "describe": "On day thirteen I held the quarterly sync with the offshore pod. I fixed context by dating watch items and sharing the freeze calendar early, fixed credit by naming their work in the client review, gave the specialist a triage to chair, and counted the issues overnight coverage catches each month.",
+      "quiz": [
+        {"q": "On what do distributed teams usually fail?", "options": ["Credit and context", "Competence", "Language", "Time zones alone"], "answer": 0, "why": "Fix credit publicly and fast. Fix context with shared calendars and dated watch items."},
+        {"q": "What does every watch item in a handoff note need?", "options": ["An owner and a date", "A ticket number only", "A manager's signature", "A priority colour"], "answer": 0, "why": "Without an owner and a date, a watch item is ambiguous."},
+        {"q": "What is the strongest defence of the offshore budget line?", "options": ["Issues caught per month before the onshore team starts", "The team's friendliness", "The number of people", "The length of their shifts"], "answer": 0, "why": "A counted value defends a budget line better than sentiment."}
+      ]
+    },
+    {
+      "n": 14, "dow": "Sunday", "title": "Write the week-two review",
+      "goal": "Today you write the second weekly review and pick next week's one big thing.",
+      "tasks": [
+        {
+          "title": "Answer the five questions",
+          "do": "Write your answers to the same five questions as last Sunday.",
+          "output": "Ten written lines."
+        },
+        {
+          "title": "Audit the deferred list",
+          "do": "Go through each deferred item. Either schedule it with a date or decide to drop it.",
+          "how": ["A deferred hard conversation gets a date in your diary now."],
+          "output": "Every deferred item has a date or a decision."
+        },
+        {
+          "title": "Choose the one big thing for week three",
+          "do": "Pick one priority. In the journal it was the first monthly baseline report.",
+          "output": "One sentence naming the priority."
+        },
+        {
+          "title": "Plan to report up and sideways together",
+          "do": "Plan for the client Security Lead to see the report in the same hour as your manager.",
+          "output": "A send plan with both names on it."
+        }
+      ],
+      "describe": "On day fourteen I wrote the week-two review, gave every deferred item a date, and chose the first baseline report as next week's one big thing. I planned to send it to my manager and the client Security Lead in the same hour.",
+      "quiz": [
+        {"q": "What do you do with a deferred hard conversation?", "options": ["Give it a date in the diary", "Wait until patience runs out", "Hand it to HR", "Drop it"], "answer": 0, "why": "Hard conversations are calendar items, not moods."},
+        {"q": "Who should see the baseline report at the same time as your manager?", "options": ["The client Security Lead", "The whole client company", "Nobody else", "The auditors only"], "answer": 0, "why": "Managing up is also managing sideways."},
+        {"q": "How many big things do you choose for the coming week?", "options": ["One", "Two", "Five", "None"], "answer": 0, "why": "One. Single-threading your attention keeps the rest from decaying."}
+      ]
+    }
+  ],
+  "interview": [
+    {
+      "q": "How do you assure the quality of your team's tickets each week?",
+      "model": "I sample five closed tickets per person every week and grade each against a one-page rubric: symptoms, root cause, fix, where it was applied, and a knowledge-base tag. I also check that the user confirmed before the ticket was closed. Each consultant scores two of their own tickets weekly, so the standard is shared and not imposed. The rubric is pinned in the team channel. What I usually find is drift, not misconduct, because standards slip when nobody reads the work. I discuss the results with the person; I do not just file them. And I tell the team the real reason: I am making their work visible, because invisible good work gets cut in budget season.",
+      "points": ["Five closed tickets per person each week", "A written one-page rubric with its five parts", "Self-scoring by each consultant", "Results are discussed, not filed", "Treats gaps as drift, not misconduct", "States the reason: visible work is defensible"]
+    },
+    {
+      "q": "Describe the transport review board: who attends, what it checks, and how you handle a project team that says it slows them down.",
+      "model": "It is a thirty-minute meeting every Tuesday with me in the chair, the Basis engineer and the Lead Consultant. Every transport bound for production, from project teams and from our own queue, answers five questions: what it is, why it is needed, the risk, the rollback, and who verifies it in production. The board can send a transport back, and I keep a one-page log of decisions, which later serves as audit evidence. When a project manager says the gate slows a go-live, I do not remove the gate. I offer a Monday pre-review slot so that his releases go out on Thursday without delay, and I explain the alternative: unreviewed changes get rolled back as incidents, which is slower for everyone. The gate is the service.",
+      "points": ["Weekly, thirty minutes, chaired by the Lead with Basis and the Lead Consultant", "Five questions: what, why, risk, rollback, who verifies", "Authority to send a transport back", "A log is kept and serves as audit evidence", "Offers a Monday pre-review slot to project teams", "The gate stays"]
+    },
+    {
+      "q": "You are not a hands-on GRC specialist. How do you review the work of a specialist whose fix you could not reproduce?",
+      "model": "I review the evidence chain, not the engineering. For any ticket I check five things: is the symptom stated, is the method documented in order, was the fix verified with users before closing, was prevention added to a runbook, and was the knowledge captured in a tagged article. If those are present the ticket is complete, whether or not I understand the technical detail. For the highest-risk control, emergency access, I go further and read raw session logs end to end from time to time, so that I can tell a good summary from a polite one. I also give the specialist specific feedback on what made the ticket good.",
+      "points": ["Reviews the evidence chain, not the engineering", "Symptom, method, verification, prevention, knowledge captured", "Verification with the user before closing", "Reads raw logs for the highest-risk control", "Gives specific feedback to the specialist"]
+    },
+    {
+      "q": "How do you prepare a user access review campaign so that the deadline day holds no surprises?",
+      "model": "I start weeks before launch. First the team pre-runs the analysis so that we know roughly how many rejections to expect and where they will come from. Second, I model the peak load: rejections divided by the window gives removals per day, and the standard is same-day removal with verification, so I check who can absorb that and prepare a surge rota in case the number doubles. Third, I draft the exemption list, such as the quarter-close team and users whose managers are on leave, and have the client Security Lead approve it. Fourth, I publish the escalation ladder in the launch mail: reminders in week one, my personal email in week two, escalation to the manager's manager in week three, and suspension by policy at the deadline. The consequence is agreed with the client before it is ever used.",
+      "points": ["Pre-runs the analysis to project rejections", "Models peak removals per day and plans a surge rota", "Same-day removal as the standard", "Exemption list approved in advance by the client Security Lead", "Escalation ladder published in the launch mail", "Consequence agreed before it is used"]
+    },
+    {
+      "q": "One of your best people self-reports a control gap in their own work. What do you do, and why?",
+      "model": "I thank them for the finding and I report it upward honestly. In the journal the Lead Consultant had found his own standing firefighter assignment left over from a cutover, removed it and put it in the report. I made sure the client Security Lead knew both facts: the gap and the fact that he found and removed it himself. I reward the finding, not the flaw. The reason is that how I treat my best person's mistake teaches the whole team what is safe to admit. If self-reporting is punished or hidden, the next gap is found by the auditor instead of by us. Rewarding it buys me the next early warning.",
+      "points": ["Thanks the person and rewards the finding, not the flaw", "Reports both the gap and the self-correction to the client", "Does not hide or downplay it", "Explains that this teaches the team what is safe to admit", "Self-reporting gives early warning before audit"]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "n": 3,
+  "title": "The Machine Under the Machine",
+  "area": "Reporting, learning from failure, ownership and people",
+  "summary": "Your third week as Lead. You issue the first baseline report, run a blameless postmortem, put responsibilities in writing, audit the knowledge base, hold a hard conversation on time, and defend a control without a fight.",
+  "goal": "By Sunday you can describe how a Lead reports, learns from a failure, settles who owns what, and deals with under-performance early.",
+  "days": [
+    {
+      "n": 15, "dow": "Monday", "title": "Issue the first baseline report",
+      "goal": "Today you send the first monthly baseline report to your manager and the client.",
+      "tasks": [
+        {
+          "title": "Write the report on one page from the KPI tree",
+          "do": "Lay out every metric on the KPI tree on a single page with five columns.",
+          "how": ["Column one: the baseline.", "Column two: the change since the baseline.", "Column three: the owner.", "Column four: the action.", "Column five: the date."],
+          "output": "A one-page report."
+        },
+        {
+          "title": "Give every amber and red an owner and a dated action",
+          "do": "For each metric that is not green, name one owner and one action with a date.",
+          "how": ["Example: reopen rate, owned by the Lead Consultant, action: verification calls before closing.", "Example: mitigations about to expire, owned jointly with the client risk owner, action: a re-review meeting booked."],
+          "output": "No amber or red without a name and a date."
+        },
+        {
+          "title": "Send it to your manager and the client in the same hour",
+          "do": "Send the report to the Engagement Manager and the client Security Lead together.",
+          "output": "Both have the same report at the same time."
+        },
+        {
+          "title": "Check that it can be forwarded as it is",
+          "do": "Read the report as someone who was not in any meeting. Would it make sense to them?",
+          "output": "A report the client can forward without writing a cover note."
+        }
+      ],
+      "describe": "On day fifteen I issued the first monthly baseline report: one page built on the KPI tree, with baseline, change, owner, action and date for each metric. Every amber had a named owner and a dated action, and my manager and the client received it in the same hour.",
+      "quiz": [
+        {"q": "What are the five columns of the baseline report?", "options": ["Baseline, change, owner, action, date", "Task, start, finish, cost, status", "Risk, cause, effect, score, rank", "Who, what, when, where, why"], "answer": 0, "why": "The format makes every number explain itself and name who acts."},
+        {"q": "What must every amber or red metric carry?", "options": ["An owner and a dated action", "An apology", "A longer explanation", "A new target"], "answer": 0, "why": "A metric without a name is a wish."},
+        {"q": "What is the sign that the report format works?", "options": ["The client forwards it without a cover note", "It runs to ten pages", "Nobody asks questions", "It has many charts"], "answer": 0, "why": "When your stakeholder forwards it unedited, it is doing its job."}
+      ]
+    },
+    {
+      "n": 16, "dow": "Tuesday", "title": "Run a blameless postmortem",
+      "goal": "Today you chair a postmortem on last month's missed SLA.",
+      "tasks": [
+        {
+          "title": "Start with the timeline",
+          "do": "Build the timeline of the failure from facts before anyone offers a theory.",
+          "output": "An agreed timeline with times."
+        },
+        {
+          "title": "Put a number on the impact",
+          "do": "State how long the ticket waited, how many users were affected and how badly.",
+          "output": "The impact in numbers."
+        },
+        {
+          "title": "Find the root cause in the process",
+          "do": "Ask what made the wrong action easy and the right action hard. Do not name a person as the cause.",
+          "how": ["In the journal the cause was an auto-assignment rule that left out one ticket category during a lunch rotation.", "If someone names a person, bring the room back to the process."],
+          "output": "A root cause stated as a process gap."
+        },
+        {
+          "title": "Agree a corrective action with an owner and a date",
+          "do": "Decide the fix, name the person who owns it and set the date.",
+          "how": ["Blameless does not mean nobody is accountable. The fix has a name on it."],
+          "output": "One fix, one owner, one date, and one line added to the runbook."
+        },
+        {
+          "title": "Schedule the follow-up check",
+          "do": "Book a short review to confirm the fix worked.",
+          "output": "A follow-up in the diary."
+        }
+      ],
+      "describe": "On day sixteen I chaired a blameless postmortem. We built the timeline first, put a number on the impact, found the root cause in the process and not in a person, agreed one corrective action with an owner and a date, and booked a follow-up check.",
+      "quiz": [
+        {"q": "What comes first in a blameless postmortem?", "options": ["The timeline", "The name of the person at fault", "The apology to the client", "The new process"], "answer": 0, "why": "Timeline, then impact, then process root cause, then corrective action, then follow-up."},
+        {"q": "Which question replaces 'who should have done it'?", "options": ["What made the wrong action easy and the right action hard?", "Who was on lunch?", "How do we hide this?", "Why did the client complain?"], "answer": 0, "why": "The room spends its effort on the system, not on a scapegoat."},
+        {"q": "Does blameless mean nobody is accountable?", "options": ["No, the corrective action has a named owner", "Yes, nobody is named anywhere", "Yes, the client takes the blame", "Only seniors are accountable"], "answer": 0, "why": "The cause is a process, but the fix has an owner and a date."}
+      ]
+    },
+    {
+      "n": 17, "dow": "Wednesday", "title": "Put who owns what in writing",
+      "goal": "Today you rewrite the responsibility matrix with the client and name an owner for every metric.",
+      "tasks": [
+        {
+          "title": "List the twenty most common tasks",
+          "do": "Write down the twenty tasks the team and the client handle most often.",
+          "output": "A list of twenty tasks."
+        },
+        {
+          "title": "Rewrite the RACI line by line with the client",
+          "do": "For each task, agree with the client who executes it, who is accountable, and who supervises.",
+          "how": ["Example: password resets. The team executes; the client is accountable.", "Example: role changes in production. The client administrator executes; the team supervises.", "Example: segregation of duties decisions. The client Security Lead owns them.", "Example: emergency access log review. The team owns it."],
+          "output": "An agreed RACI for the twenty tasks."
+        },
+        {
+          "title": "Settle arguments with the evidence trail",
+          "do": "Where the two sides disagree, look at what the records show, not at who is more senior.",
+          "output": "Each disagreement settled and recorded."
+        },
+        {
+          "title": "Publish it, pin it and set a quarterly review",
+          "do": "Put the RACI where new joiners cannot miss it and book a review every quarter.",
+          "output": "A pinned RACI with a review date."
+        },
+        {
+          "title": "Name one owner for every metric on the KPI tree",
+          "do": "Write one person's name beside each metric.",
+          "output": "Every metric has a named owner."
+        }
+      ],
+      "describe": "On day seventeen I rewrote the RACI with the client, line by line, for the twenty most common tasks. We settled disagreements from the evidence trail, I published and pinned it with a quarterly review, and I named one owner for every metric on the KPI tree.",
+      "quiz": [
+        {"q": "For how many tasks is the RACI rewritten line by line?", "options": ["The twenty most common", "Every possible task", "Only the top three", "None, it stays verbal"], "answer": 0, "why": "The twenty most common tasks cover where the daily friction is."},
+        {"q": "How are disagreements about ownership settled?", "options": ["By the evidence trail", "By seniority", "By a vote", "By the Lead alone"], "answer": 0, "why": "The records show who actually does what."},
+        {"q": "Why put the RACI in writing?", "options": ["Verbal agreements do not survive staff turnover", "Auditors enjoy reading it", "It replaces the contract", "To reduce the team's workload"], "answer": 0, "why": "An agreement made in a meeting lasts until the next resignation."}
+      ]
+    },
+    {
+      "n": 18, "dow": "Thursday", "title": "Audit the knowledge base",
+      "goal": "Today you check the quality of the knowledge base and set up its repair.",
+      "tasks": [
+        {
+          "title": "Sample twenty articles against the template",
+          "do": "Pick twenty knowledge-base articles and check each against the standard template.",
+          "how": ["Symptoms.", "Environment.", "Root cause.", "Fix.", "Prevention.", "Owner.", "Date last verified."],
+          "output": "A count: complete, missing prevention, missing date, or unusable."
+        },
+        {
+          "title": "Set a two-week repair sprint",
+          "do": "Do not rewrite everything. Ask each engineer to update three articles in two weeks.",
+          "output": "A bounded sprint with a named share for each person."
+        },
+        {
+          "title": "Ask for an automated freshness report",
+          "do": "Have the team build a monthly report listing articles past their verification date.",
+          "output": "A scheduled monthly report."
+        },
+        {
+          "title": "Explain why it matters",
+          "do": "Tell the team that the knowledge base decides whether a night incident costs one hour or four, and that it trains every future hire.",
+          "output": "The team sees the sprint as their legacy, not as paperwork."
+        }
+      ],
+      "describe": "On day eighteen I sampled twenty knowledge-base articles against the template, set a two-week sprint in which each engineer updates three articles, and asked for an automated monthly report of articles past their verification date.",
+      "quiz": [
+        {"q": "How do you fix a weak knowledge base?", "options": ["A bounded sprint, three articles per engineer", "Rewrite everything yourself", "Delete it and start again", "Leave it until the audit"], "answer": 0, "why": "A bounded sprint gets done. An open-ended campaign does not."},
+        {"q": "Which field shows whether an article is still current?", "options": ["Date last verified", "Author's name", "Word count", "Ticket number"], "answer": 0, "why": "Content with no date cannot be trusted or checked."},
+        {"q": "Why does the knowledge base matter beyond tickets?", "options": ["It is the training material for every new hire", "It replaces the SLA", "It is required for invoicing", "It reduces the team's size"], "answer": 0, "why": "The knowledge base outlives the team and teaches the next joiner."}
+      ]
+    },
+    {
+      "n": 19, "dow": "Friday", "title": "Hold the conversation you have been deferring",
+      "goal": "Today you hold a direct performance conversation and agree a written plan.",
+      "tasks": [
+        {
+          "title": "Prepare the facts",
+          "do": "Collect specific examples with dates and ticket numbers. Facts, not character.",
+          "output": "A short list of dated examples."
+        },
+        {
+          "title": "State the standard and the gap",
+          "do": "Show the written standard, the rubric, and say exactly where the work falls short of it.",
+          "output": "The person knows the standard and the gap."
+        },
+        {
+          "title": "Offer concrete support",
+          "do": "Say what help the person will get to close the gap.",
+          "how": ["Paired ticket reviews with the Lead Consultant twice a week.", "A fifteen-minute check-in with you every week.", "Thirty days."],
+          "output": "A support plan."
+        },
+        {
+          "title": "Set the checkpoint and the bar",
+          "do": "Agree the date of the review and what must be true by then.",
+          "how": ["In the journal the bar was sustained rubric compliance after thirty days."],
+          "output": "A written plan with a date and a bar."
+        },
+        {
+          "title": "Stay with the pattern, not the excuses",
+          "do": "If the person blames outside causes, say calmly that the pattern to change is the story being told about the work as well as the work.",
+          "output": "The person accepts the plan."
+        }
+      ],
+      "describe": "On day nineteen I held a performance conversation that I had scheduled when I first saw the drift. I gave dated facts, the written standard, the gap, the support of paired reviews and weekly check-ins, and a thirty-day checkpoint with a clear bar.",
+      "quiz": [
+        {"q": "What is the order of a performance conversation?", "options": ["Dated facts, written standard, gap, support, checkpoint", "Warning, punishment, dismissal", "Praise, small talk, hint", "Complaint, argument, HR"], "answer": 0, "why": "The support and the checkpoint are what make it a plan and not a complaint."},
+        {"q": "When do you schedule the conversation?", "options": ["When you first see the pattern", "When patience runs out", "At the annual review", "After the client complains"], "answer": 0, "why": "Early is coaching. Late puts you close to termination."},
+        {"q": "What support was given in the journal?", "options": ["Paired reviews twice a week and a weekly check-in for thirty days", "A pay cut", "A transfer to another team", "Extra on-call shifts"], "answer": 0, "why": "Concrete support with a clock turns fear into structure."}
+      ]
+    },
+    {
+      "n": 20, "dow": "Saturday", "title": "Defend a control by making it fast",
+      "goal": "Today you handle a request to bypass a control.",
+      "tasks": [
+        {
+          "title": "Do not grant standing emergency access",
+          "do": "When a project asks for firefighter access to be left switched on for a cutover weekend, decline.",
+          "output": "The request for standing access is not granted."
+        },
+        {
+          "title": "Design the fast alternative",
+          "do": "Offer a route that is just as fast and keeps every action attributable.",
+          "how": ["Named controllers on phone duty for the cutover window.", "A fifteen-minute approval target.", "Emergency changes approved in advance."],
+          "output": "A fast lane for the cutover."
+        },
+        {
+          "title": "Agree the answer with the risk owner first",
+          "do": "Before the request escalates, agree the answer with your Lead Consultant and the client Security Lead.",
+          "how": ["When the escalation reaches the CIO, the client's own risk owner gives the answer."],
+          "output": "The client risk owner is ready to answer."
+        },
+        {
+          "title": "Record it in the decision log",
+          "do": "Write down the request, the decision and the reason.",
+          "output": "An entry in the decision log, for budget season."
+        }
+      ],
+      "describe": "On day twenty a project asked for standing firefighter access for a cutover. I declined and offered a fast lane: named controllers on call with a fifteen-minute approval target. I agreed the answer with the client risk owner beforehand, so the escalation ended when she answered it, and I logged the decision.",
+      "quiz": [
+        {"q": "A project wants emergency access left on all weekend. What do you offer?", "options": ["A fast lane with named controllers and a fifteen-minute approval target", "Standing access, just this once", "Nothing, and no explanation", "A two-week delay"], "answer": 0, "why": "Same speed, full attribution. You make the gate fast; you do not remove it."},
+        {"q": "Why agree the answer with the client risk owner in advance?", "options": ["So the escalation ends when she answers it", "So you can blame her later", "Because she writes the tickets", "To delay the project"], "answer": 0, "why": "Agreement in advance with your stakeholder is worth more than a clever rebuttal."},
+        {"q": "Why keep a decision log?", "options": ["Prevention that is not written down cannot be shown at budget time", "It is required by the vendor", "To embarrass the project manager", "To replace the risk register"], "answer": 0, "why": "Budget season asks what you did. Prevented findings need receipts."}
+      ]
+    },
+    {
+      "n": 21, "dow": "Sunday", "title": "Write the week-three review",
+      "goal": "Today you write the third weekly review.",
+      "tasks": [
+        {
+          "title": "Answer the five questions",
+          "do": "Write your answers to the same five questions.",
+          "output": "Ten written lines."
+        },
+        {
+          "title": "Check that the rhythm is holding",
+          "do": "Ask yourself whether the work is getting more predictable each week. By now your job is rhythm, not heroics.",
+          "output": "An honest answer in writing."
+        },
+        {
+          "title": "Audit the deferred list",
+          "do": "Confirm that every deferred item has an owner and a date.",
+          "output": "An up-to-date deferred list."
+        },
+        {
+          "title": "Choose the one big thing for week four",
+          "do": "Pick one priority. In the journal it was the first monthly service review with the client.",
+          "output": "One sentence naming the priority."
+        }
+      ],
+      "describe": "On day twenty-one I wrote the week-three review. The baseline report, postmortem format, RACI and knowledge-base sprint were in place and a performance plan was running. I chose the month-one service review as next week's one big thing.",
+      "quiz": [
+        {"q": "By day twenty-one, what is the Lead's job?", "options": ["Rhythm, not heroics", "Fixing tickets personally", "Rewriting every process", "Replacing the team"], "answer": 0, "why": "The workstream should be getting more boring every week. Boring is the product."},
+        {"q": "What was the one big thing chosen for week four?", "options": ["The month-one service review with the client", "A new dashboard", "A team offsite", "A reorganisation"], "answer": 0, "why": "It is the first time the Lead presents the workstream formally to the client."},
+        {"q": "What must every deferred item have?", "options": ["An owner and a date", "A budget", "A sponsor's signature", "A ticket priority"], "answer": 0, "why": "Without them, deferred items grow into quarter-end crises."}
+      ]
+    }
+  ],
+  "interview": [
+    {"q": "Describe the monthly report you send to your manager and the client. What is in it, and how do you know it is working?"},
+    {"q": "An SLA was breached last month. Walk me through how you run the postmortem."},
+    {"q": "There is friction between your team and the client about who is responsible for what. How do you resolve it?"},
+    {"q": "One of your consultants is under-performing. What do you do, and when?"},
+    {"q": "A project manager wants to bypass a security control to hit a go-live date, and threatens to escalate. How do you handle it?"}
+  ]
+}

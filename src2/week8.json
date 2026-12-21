@@ -1,0 +1,230 @@
+{
+  "n": 8,
+  "title": "Improvement, Made Visible",
+  "area": "Improvement and visibility",
+  "summary": "With the machine and the people steady, you improve the service and make the improvement visible: automation, an executive dashboard, a verified knowledge base, tuned service levels and training for the business.",
+  "goal": "By Sunday you can describe how a Lead runs improvement as a portfolio and shows its value to the client.",
+  "days": [
+    {
+      "n": 52, "dow": "Monday", "title": "Turn the automation backlog into a programme",
+      "goal": "Today the item deferred since week one becomes a ranked programme.",
+      "tasks": [
+        {
+          "title": "Inventory every recurring manual task",
+          "do": "With the team, list every manual task that repeats.",
+          "output": "A list of recurring manual tasks."
+        },
+        {
+          "title": "Record five facts for each task",
+          "do": "Write the same five facts beside every task.",
+          "how": ["How often it is done.", "How many minutes it takes each time.", "The hours it costs in a year.", "How it could be automated: a saved report, a scheduled job, a script.", "The effort to automate it."],
+          "output": "A table of tasks with five facts each."
+        },
+        {
+          "title": "Rank by return and take the top three",
+          "do": "Order the list by hours saved against effort, and start with the top three in small batches.",
+          "how": ["In the journal: preparing firefighter log reviews, chasing managers in the access review, and assembling the monthly evidence pack."],
+          "output": "A ranked list with three items in progress."
+        },
+        {
+          "title": "Report hours saved every month",
+          "do": "Put automation hours saved next to the ticket counts in your monthly report.",
+          "output": "A new line in the monthly report."
+        }
+      ],
+      "describe": "On day fifty-two I turned the automation backlog into a programme. The team listed every recurring manual task with its frequency, minutes, annual hours, automation method and effort. We ranked them by return, started the top three, and I began reporting hours saved every month.",
+      "quiz": [
+        {"q": "How is the automation list ranked?", "options": ["By return: hours saved against effort", "By who asked first", "By how interesting the task is", "Alphabetically"], "answer": 0, "why": "Run automation as a portfolio and take the best returns first, in small batches."},
+        {"q": "Why report hours saved every month?", "options": ["So that saved time is not mistaken for spare capacity", "To impress the vendor", "To justify overtime", "Because the tool requires it"], "answer": 0, "why": "Otherwise finance absorbs the capacity and wonders why you look less busy."},
+        {"q": "Which fact is recorded for each manual task?", "options": ["Frequency, minutes, annual hours, automation method and effort", "The name of the person who dislikes it", "The room it is done in", "The colour of the report"], "answer": 0, "why": "Those five facts let you rank the list by return."}
+      ]
+    },
+    {
+      "n": 53, "dow": "Tuesday", "title": "Build the dashboard the CIO will see",
+      "goal": "Today you deliver the first version of the executive dashboard.",
+      "tasks": [
+        {
+          "title": "Limit it to five tiles, each answering a question",
+          "do": "Choose at most five tiles. Each one must answer a question the executive actually asks.",
+          "how": ["Are we secure? A tile of open violations with a trend arrow.", "Are we efficient? A tile of cost per ticket with automation savings.", "Use data extracts your Lead Consultant already produces."],
+          "output": "A five-tile dashboard."
+        },
+        {
+          "title": "Show it to your sponsor first",
+          "do": "Show the dashboard to the client Security Lead before anyone else, and add what she asks for.",
+          "how": ["In the journal she asked for one addition: the time taken to remove leavers' access."],
+          "output": "A dashboard that carries your sponsor's own measure."
+        },
+        {
+          "title": "Let your sponsor forward it",
+          "do": "Do not send it to the CIO yourself. Let the client Security Lead send it.",
+          "output": "The dashboard reaches the CIO from her own Security Lead."
+        }
+      ],
+      "describe": "On day fifty-three I delivered a five-tile executive dashboard, each tile answering a question the CIO asks. I showed it to the client Security Lead first, added the measure she is judged on, and she forwarded it to the CIO herself.",
+      "quiz": [
+        {"q": "How many tiles does an executive dashboard have?", "options": ["Five at most", "As many as fit", "One", "Twenty"], "answer": 0, "why": "Each tile maps to a question the executive actually asks."},
+        {"q": "Who sends the dashboard to the CIO?", "options": ["The client Security Lead", "The Delivery Lead", "The vendor", "The junior consultant"], "answer": 0, "why": "Ship through your stakeholder. Let them be the author of your visibility."},
+        {"q": "Why include the sponsor's own measure?", "options": ["It gives her a reason to forward it", "It fills an empty tile", "The tool demands it", "To hide a weak number"], "answer": 0, "why": "A dashboard that no sponsor forwards is a hobby."}
+      ]
+    },
+    {
+      "n": 54, "dow": "Wednesday", "title": "Verify the knowledge-base sprint",
+      "goal": "Today you close the two-week knowledge-base sprint and check that it worked.",
+      "tasks": [
+        {
+          "title": "Score the result",
+          "do": "Measure template compliance again and compare it with the figure before the sprint.",
+          "how": ["In the journal it rose from 55 percent to 96 percent."],
+          "output": "A before and after score."
+        },
+        {
+          "title": "Confirm dates and the automated report",
+          "do": "Check that every article carries a last-verified date and that the monthly stale-article report runs by itself.",
+          "output": "Both confirmed."
+        },
+        {
+          "title": "Treat wrong articles as proof the check works",
+          "do": "When a review finds an article that is simply wrong, correct it and record that the review caught it.",
+          "output": "Corrected articles."
+        },
+        {
+          "title": "Turn the top ten articles into an onboarding path",
+          "do": "Arrange the ten most useful articles as reading for new joiners, and have a junior test it.",
+          "output": "An onboarding path built from the knowledge base."
+        }
+      ],
+      "describe": "On day fifty-four I closed the knowledge-base sprint. Template compliance had risen from 55 to 96 percent, every article had a last-verified date, and the stale-article report ran by itself. The top ten articles became the onboarding path for new joiners.",
+      "quiz": [
+        {"q": "How is knowledge verified?", "options": ["Automated freshness checks plus human sampling", "By trusting the author", "By counting articles", "By deleting old ones"], "answer": 0, "why": "Verify knowledge like code."},
+        {"q": "The sprint found two articles that were wrong. What does that show?", "options": ["The verification habit works", "The sprint failed", "The authors should be disciplined", "The template is wrong"], "answer": 0, "why": "Wrong but dated can be found and fixed. Undated cannot be checked."},
+        {"q": "What three jobs does the knowledge base now do?", "options": ["Incident support, training material and audit evidence", "Billing, payroll and leave", "Marketing, sales and recruitment", "Backup, restore and archive"], "answer": 0, "why": "One artefact serving three purposes is leverage."}
+      ]
+    },
+    {
+      "n": 55, "dow": "Thursday", "title": "Tune the SLA with data",
+      "goal": "Today you review the service levels using data, not anxiety.",
+      "tasks": [
+        {
+          "title": "Look for heroics behind the number",
+          "do": "Ask how the SLA figure is being achieved. A good number protected by people giving up their lunch is hidden debt.",
+          "output": "A note on where the number depends on heroics."
+        },
+        {
+          "title": "Write the coverage model",
+          "do": "State who answers at each hour of the day.",
+          "how": ["Route requests raised in Asia-Pacific hours to the offshore pod, in their morning.", "Make lunch rotations explicit."],
+          "output": "A written coverage model."
+        },
+        {
+          "title": "Add a leading indicator",
+          "do": "Track the share of tickets answered within half of the SLA time.",
+          "how": ["This response buffer predicts breaches about two weeks early."],
+          "output": "A response buffer metric on the tree."
+        },
+        {
+          "title": "Get the client's approval",
+          "do": "Have the client Security Lead approve the changes. The promise to the plants stays the same.",
+          "output": "Approval, with no change to the published SLA."
+        }
+      ],
+      "describe": "On day fifty-five I reviewed the SLA with data. The figure was being protected by lunch-hour heroics, so I wrote a coverage model, routed Asia-Pacific-hours requests to the offshore pod, and added a response buffer metric, tickets answered within half the SLA, as an early warning.",
+      "quiz": [
+        {"q": "What is the response buffer metric?", "options": ["Tickets answered within half of the SLA time", "Tickets answered late", "The number of open tickets", "The size of the team"], "answer": 0, "why": "It is a leading indicator that predicts breaches about two weeks early."},
+        {"q": "SLA compliance is which kind of indicator?", "options": ["Lagging", "Leading", "Financial", "Random"], "answer": 0, "why": "Manage the leading one and the lagging one takes care of itself."},
+        {"q": "What replaces heroics?", "options": ["A written coverage model", "Longer hours", "A bonus", "A stricter SLA"], "answer": 0, "why": "Heroics are invisible debt. A coverage model is visible design."}
+      ]
+    },
+    {
+      "n": 56, "dow": "Friday", "title": "Train the business on a control",
+      "goal": "Today you teach the people who use a control what it is for.",
+      "tasks": [
+        {
+          "title": "Deliver a ninety-minute session",
+          "do": "Run a session for the plant controllers on emergency access.",
+          "how": ["What it is.", "Why reason codes protect them.", "What 'out of scope' means.", "How fast the fast lane really is."],
+          "output": "A delivered session."
+        },
+        {
+          "title": "Run a live drill in the room",
+          "do": "Have one controller request a firefighter ID and another approve it, while everyone watches the log appear.",
+          "output": "The room has seen the control work."
+        },
+        {
+          "title": "Measure by the questions asked",
+          "do": "Judge the session by the questions people ask, not by the number of slides.",
+          "output": "A list of the questions asked."
+        }
+      ],
+      "describe": "On day fifty-six I trained eight plant controllers on emergency access in a ninety-minute session with a live drill. A control that users fear is bypassed or hidden; one they understand is used correctly. I measured success by the questions they asked.",
+      "quiz": [
+        {"q": "Where do controls usually fail?", "options": ["At the user-education layer", "In the configuration", "In the contract", "In the database"], "answer": 0, "why": "Budget business-facing training for every control you own."},
+        {"q": "What happens to a control that users fear?", "options": ["It is bypassed or hidden", "It works better", "It is audited less", "It is cheaper"], "answer": 0, "why": "Users who understand a control use it correctly."},
+        {"q": "How do you measure the success of the training?", "options": ["By the questions asked", "By the number of slides", "By the length of the session", "By attendance alone"], "answer": 0, "why": "Questions show that fear has turned into understanding."}
+      ]
+    },
+    {
+      "n": 57, "dow": "Saturday", "title": "Review the improvements and stop one",
+      "goal": "Today you review the month's improvements as a portfolio.",
+      "tasks": [
+        {
+          "title": "Review each improvement against the KPI tree",
+          "do": "For every initiative, check what it moved on the tree.",
+          "output": "A result beside each initiative."
+        },
+        {
+          "title": "Decide keep, stop or defer for each",
+          "do": "Give every initiative one of three decisions, with the reason.",
+          "output": "A decision and reason for each."
+        },
+        {
+          "title": "Stop a weak initiative openly",
+          "do": "When something consumed time and solved nothing, end it and tell the team.",
+          "how": ["In the journal a chatbot triage pilot was stopped after a week."],
+          "output": "One initiative stopped, in the open."
+        }
+      ],
+      "describe": "On day fifty-seven I reviewed the month's improvements against the KPI tree and gave each a keep, stop or defer decision with reasons. I stopped a chatbot triage pilot openly, because stopping is a skill and the team copies what the leader ends as well as what the leader praises.",
+      "quiz": [
+        {"q": "What are the three portfolio decisions?", "options": ["Keep, stop or defer", "Hire, fire or promote", "Buy, build or rent", "Plan, do or check"], "answer": 0, "why": "Review improvement like a portfolio, with reasons and visible return."},
+        {"q": "Why stop a weak initiative openly?", "options": ["It teaches the team that stopping is a skill, not a failure", "To punish its owner", "To reduce the report length", "The client demands it"], "answer": 0, "why": "Teams learn risk-taking from what you end as well as what you celebrate."},
+        {"q": "Against what are improvements reviewed?", "options": ["The KPI tree", "The vendor's roadmap", "Last year's plan", "The team's preferences"], "answer": 0, "why": "An improvement that moves nothing on the tree is a candidate to stop."}
+      ]
+    },
+    {
+      "n": 58, "dow": "Sunday", "title": "Write the week-eight review",
+      "goal": "Today you check the health of the takeover by its deferred list.",
+      "tasks": [
+        {
+          "title": "Answer the five questions",
+          "do": "Write your answers to the same five questions.",
+          "output": "Ten written lines."
+        },
+        {
+          "title": "Check the deferred list",
+          "do": "Look at how long the deferred list is. By now it should be empty.",
+          "how": ["If it is long, audit your weeks for firefighting. Something upstream is still broken."],
+          "output": "An empty list, or a named cause."
+        },
+        {
+          "title": "Choose the one big thing for week nine",
+          "do": "Pick strategy: the architecture memo, the roadmap and the budget conversation.",
+          "output": "One sentence naming the priority."
+        }
+      ],
+      "describe": "On day fifty-eight I wrote the week-eight review. The improvement programme had landed and, for the first time, the deferred list was empty. I chose strategy inputs as week nine's one big thing: the architecture memo, the roadmap and the budget.",
+      "quiz": [
+        {"q": "What does an empty deferred list at Day 58 show?", "options": ["The takeover is healthy", "Nothing is being tracked", "The team is idle", "The audit is over"], "answer": 0, "why": "It is the takeover-health measure that nobody tracks."},
+        {"q": "The deferred list is long at this point. What do you do?", "options": ["Audit your weeks for firefighting", "Add more items", "Delete it", "Hand it to the client"], "answer": 0, "why": "Something upstream is still broken."},
+        {"q": "What is week nine about?", "options": ["Strategy: memo, roadmap and budget", "Hiring", "A second audit", "A holiday"], "answer": 0, "why": "The machine runs; now aim it."}
+      ]
+    }
+  ],
+  "interview": [
+    {"q": "How do you decide what to automate in a support team, and how do you show its value?"},
+    {"q": "You are asked to build a dashboard for the CIO. How do you design it and get it used?"},
+    {"q": "Your SLA compliance looks healthy. How do you know whether it really is?"},
+    {"q": "Why would a Delivery Lead spend time training business users on a control, and how would you do it?"},
+    {"q": "How do you review improvement initiatives, and when do you stop one?"}
+  ]
+}

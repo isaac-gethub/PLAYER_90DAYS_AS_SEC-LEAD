@@ -292,6 +292,27 @@ body{background:var(--page)}
 .day{border:1px solid var(--edge)}
 th,td{border-color:#8fa3c4}
 .controls{border-top:2px solid var(--edge)}
+
+/* Document box: the table scrolls inside the box, both ways, with its scroll bars always in view */
+td:first-child{white-space:normal;min-width:7.5em}
+.tblwrap{overflow:auto;border:1px solid #8fa3c4}
+.tblwrap table{border-collapse:separate;border-spacing:0}
+.tblwrap th,.tblwrap td{border-width:0 1px 1px 0}
+.tblwrap th{position:sticky;top:0;z-index:1}
+.tblwrap::-webkit-scrollbar{height:12px;width:12px}
+.tblwrap::-webkit-scrollbar-thumb{background:#7f93b5;border-radius:6px;border:2px solid #e3e9f3}
+.tblwrap::-webkit-scrollbar-track{background:#e3e9f3}
+@media (min-width:880px){
+  .desk{display:flex;flex-direction:column;max-height:calc(100vh - 228px);overflow:hidden}
+  #paneDoc,#paneDoc>div:first-child{display:flex;flex-direction:column;min-height:0}
+  #paneDoc{flex:1;overflow-y:auto}
+  #paneDoc>div:first-child{flex:1}
+  .tblwrap{flex:1;min-height:110px}
+  #paneWords{overflow-y:auto;min-height:0}
+  .desk .chips{position:static;border-top:0;padding:0;margin:8px 0 0}
+}
+.modlink{color:#fff;font-size:.82rem;font-weight:700;text-decoration:none;border:1px solid #8fa3c4;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.modlink:hover{background:#2c4a80}
 </style>
 </head>
 <body>
@@ -299,6 +320,7 @@ th,td{border-color:#8fa3c4}
 <header class="top">
   <div class="wrap">
     <button class="brand" id="home" type="button">Ninety Days at the Helm<small>GRC and Security Lead watch-along</small></button>
+    <a class="modlink" href="advanced.html">Module 2: Advanced Course</a>
     <label class="opt" for="pauseWords"><input type="checkbox" id="pauseWords"> Pause on new words</label>
     <label class="opt" for="gapSec">Pause between lines <input type="number" id="gapSec" min="1" max="6" step="1" value="2" inputmode="numeric"> seconds</label>
     <span class="opt" id="who"></span>
@@ -346,7 +368,7 @@ th,td{border-color:#8fa3c4}
   </div>
   <section class="panel offl" id="wOff" hidden>
     <h2>Use on your phone without internet</h2>
-    <p id="offs">Download the narration once (about 23 MB, so use Wi-Fi). After that the app runs with no internet and does not ask you to sign in again on this device.</p>
+    <p id="offs">Download the narration for both modules once (about 52 MB, so use Wi-Fi). After that the app runs with no internet and does not ask you to sign in again on this device.</p>
     <div class="dlbar" id="dlbar" hidden><i id="dlp"></i></div>
     <div class="row"><button class="go" id="bDl" type="button">Download for offline</button><button class="go alt" id="bInst" type="button" hidden>Install app on this device</button></div>
   </section>
@@ -762,12 +784,21 @@ $('who').onclick = e => {
 const AUDC = 'helm-audio-v1';
 const canOffline = !PREVIEW && 'caches' in window && 'serviceWorker' in navigator && location.protocol.indexOf('http') === 0;
 let dlBusy = false, installEvt = null;
-function audioList(){ return weekNums.flatMap(n => partKeys(WEEKS[n].week).map(k => WEEKS[n].week[k].audio)); }
+function audioList1(){ return weekNums.flatMap(n => partKeys(WEEKS[n].week).map(k => WEEKS[n].week[k].audio)); }
 function offUi(){
   $('wOff').hidden = PREVIEW; if (PREVIEW) return;
   if (!canOffline){ $('offs').textContent = 'This browser cannot store the app for offline use. Use Chrome on Android, or Safari on iPhone.'; $('bDl').hidden = true; return; }
-  let ok = false; try { ok = localStorage.getItem('helm_dl') === '1'; } catch (e) {}
+  let ok = false; try { ok = localStorage.getItem('helm_dl') === '2'; } catch (e) {}
   if (ok){ $('offs').innerHTML = '<b>Ready for offline use on this device.</b> Add the app to your home screen, then open it from there with or without internet.'; $('bDl').textContent = 'Check or repeat download'; }
+}
+// Module 2 (Advanced Course): one file per day. Weeks follow the journal: week 4 runs Day 22 to 30.
+function audioList(){
+  const out = audioList1();
+  for (let d = 1; d <= 90; d++){
+    const w = d <= 21 ? Math.ceil(d / 7) : d <= 30 ? 4 : d >= 87 ? 13 : 5 + Math.floor((d - 31) / 7);
+    out.push('audio2/m2-w' + w + '-d' + d + '.mp3');
+  }
+  return out;
 }
 function download(){
   if (dlBusy) return;
@@ -789,7 +820,7 @@ function download(){
     return Promise.all([one(), one(), one(), one()]).then(() => {
       dlBusy = false; $('bDl').disabled = false;
       if (fail){ $('offs').textContent = fail + ' files did not download. Check your connection and tap the button again; it continues where it stopped.'; return; }
-      try { localStorage.setItem('helm_dl', '1'); } catch (e) {}
+      try { localStorage.setItem('helm_dl', '2'); } catch (e) {}
       $('dlbar').hidden = true; offUi();
     });
   }).catch(() => { dlBusy = false; $('bDl').disabled = false; $('offs').textContent = 'The download could not start. Check your connection and try again.'; });

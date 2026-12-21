@@ -1,0 +1,231 @@
+{
+  "n": 9,
+  "title": "Money, Strategy and the Month-Two Close",
+  "area": "Reporting, strategy, budget and vendors",
+  "summary": "You close month two with numbers that tell a story, put an architecture recommendation through a structured challenge, defer a decision properly, build the budget request, and score your tooling vendors.",
+  "goal": "By Sunday you can describe how a Lead reports results, handles strategy questions, and argues for budget.",
+  "days": [
+    {
+      "n": 59, "dow": "Monday", "title": "Report month two against the baseline",
+      "goal": "Today you report the second month as changes against the Day 5 baseline.",
+      "tasks": [
+        {
+          "title": "Set every number beside its baseline",
+          "do": "For each metric on the KPI tree, show the Day 5 value, today's value and the change.",
+          "how": ["Example: first-response SLA from 96.8 percent to 98.9 percent.", "Example: reopen rate from 4.2 percent to 2.1 percent.", "Example: ticket volume down 9 percent."],
+          "output": "A scorecard of changes."
+        },
+        {
+          "title": "Give the reason for each change",
+          "do": "Beside each change, write why it moved.",
+          "how": ["Example: volume is down because preventive work removed two ticket classes."],
+          "output": "A reason beside every change."
+        },
+        {
+          "title": "Include the people numbers",
+          "do": "Report resignations, promotions and the status of any performance plan.",
+          "output": "The people line of the scorecard."
+        },
+        {
+          "title": "Write the one-line story",
+          "do": "Sum the month up in one sentence for the client's deck.",
+          "how": ["In the journal: the workstream is getting cheaper, safer and calmer at the same time."],
+          "output": "One sentence."
+        }
+      ],
+      "describe": "On day fifty-nine I reported month two as changes against the Day 5 baseline, each with its reason: volume down 9 percent, first-response SLA up to 98.9 percent, reopen rate halved. I added the people numbers and summed the month up in one line for the client.",
+      "quiz": [
+        {"q": "How is every monthly number reported?", "options": ["As a change against its baseline", "As a raw number alone", "As a percentage of budget", "As a rank among teams"], "answer": 0, "why": "A number without its baseline is an anecdote. With it, it is a trend."},
+        {"q": "What goes beside each change?", "options": ["The reason it moved", "The name of someone to blame", "A target for next year", "Nothing"], "answer": 0, "why": "Saying why volume fell teaches the client what they are buying."},
+        {"q": "Which people numbers are reported?", "options": ["Resignations, promotions and plan status", "Salaries", "Ages", "Hours of overtime only"], "answer": 0, "why": "The people branch is part of the scorecard."}
+      ]
+    },
+    {
+      "n": 60, "dow": "Tuesday", "title": "Challenge the recommendation before it goes up",
+      "goal": "Today an architecture recommendation arrives, and you put it through a structured challenge.",
+      "tasks": [
+        {
+          "title": "Check that success criteria are fixed in advance",
+          "do": "Before anything else, confirm that the memo states what success means and what the fallback is.",
+          "how": ["In the journal: a 60-day pilot at one plant, with limits on identity sync time, response time and ticket change, and the existing system kept as a fallback."],
+          "output": "Success criteria and a fallback, written in the memo."
+        },
+        {
+          "title": "Assign named people to attack each layer",
+          "do": "Run a formal review in which each person attacks one part of the proposal.",
+          "how": ["One specialist attacks the identity path.", "The Basis engineer attacks connectivity.", "The client Security Lead attacks the leaver scenario: is access cut off end to end within the hour?"],
+          "output": "A list of weaknesses found."
+        },
+        {
+          "title": "Turn every attack into a test criterion",
+          "do": "Add each weakness to the memo as something the pilot must measure.",
+          "output": "A stronger memo."
+        },
+        {
+          "title": "Send it under your stakeholder's signature",
+          "do": "Have the memo go to the steering group with the client Security Lead's signature above your firm's name.",
+          "output": "A signed memo."
+        }
+      ],
+      "describe": "On day sixty I put the Lead Consultant's pilot recommendation through a structured challenge. Named people attacked the identity path, connectivity and the leaver scenario, and each attack became a test criterion. The memo went to the steering group under the client Security Lead's signature.",
+      "quiz": [
+        {"q": "What is the Lead's contribution to a technical recommendation?", "options": ["Running the structured challenge review", "Writing the technical analysis", "Approving it without reading", "Sending it to the vendor"], "answer": 0, "why": "The Lead Consultant's analysis makes it correct. The review makes it robust."},
+        {"q": "What happens to each attack found in the review?", "options": ["It becomes a test criterion", "It is ignored", "It ends the proposal", "It is hidden from the client"], "answer": 0, "why": "Every weakness is turned into something the pilot must measure."},
+        {"q": "Whose signature gets a recommendation implemented?", "options": ["The client stakeholder's", "The vendor's", "The junior consultant's", "Nobody's"], "answer": 0, "why": "Correct and signed means implemented."}
+      ]
+    },
+    {
+      "n": 61, "dow": "Wednesday", "title": "Defer a decision properly",
+      "goal": "Today your manager asks whether to evaluate a new product now, and the honest answer is not yet.",
+      "tasks": [
+        {
+          "title": "Say not this quarter, and say why",
+          "do": "Give the honest answer with the reasons.",
+          "how": ["In the journal the team was in the middle of a pilot, a campaign and an audit.", "A six-week evaluation deserves an empty runway."],
+          "output": "A clear answer with reasons."
+        },
+        {
+          "title": "Set the trigger",
+          "do": "State the conditions under which the evaluation will start.",
+          "how": ["Example: the pilot result is known and there are two free weeks."],
+          "output": "A defined trigger and a target quarter."
+        },
+        {
+          "title": "Name the owner and start a small pre-read",
+          "do": "Assign one person a scoped piece of reading now. Choose someone whose growth path fits.",
+          "output": "A named owner with a pre-read."
+        }
+      ],
+      "describe": "On day sixty-one my manager asked whether to evaluate a new product now. I said not this quarter, because we were mid-pilot, mid-campaign and mid-audit. I booked it for next quarter with a defined trigger and gave one person a scoped pre-read.",
+      "quiz": [
+        {"q": "What makes a deferral a strategy and not a shrug?", "options": ["A trigger, a date and an owner", "A polite tone", "A long email", "Silence"], "answer": 0, "why": "Not yet, here is when and who, is a strategy. Great idea, someday, is a shrug."},
+        {"q": "Why was the evaluation not started at once?", "options": ["The team was mid-pilot, mid-campaign and mid-audit", "The product was bad", "The manager forgot", "There was no budget"], "answer": 0, "why": "A six-week analysis needs an empty runway."},
+        {"q": "Who is given the pre-read?", "options": ["Someone whose growth path fits it", "Whoever is free", "The newest joiner", "Nobody"], "answer": 0, "why": "The offshore specialist would likely operate the product later."}
+      ]
+    },
+    {
+      "n": 62, "dow": "Thursday", "title": "Build the budget request",
+      "goal": "Today you draft next quarter's budget request with your manager.",
+      "tasks": [
+        {
+          "title": "List the lines you are asking for",
+          "do": "Write each budget line separately.",
+          "how": ["Offshore coverage.", "The new senior seat.", "The dashboard licence.", "Training and certification."],
+          "output": "A list of budget lines."
+        },
+        {
+          "title": "Give every line a consumer and a metric",
+          "do": "Beside each line, name who uses it and which metric it moves.",
+          "how": ["Offshore coverage: issues caught overnight before the onshore team starts.", "The dashboard licence: the CIO is now using the dashboard. Use is the argument."],
+          "output": "A consumer and a metric for every line."
+        },
+        {
+          "title": "Test each line",
+          "do": "Ask of every line: who will notice this is gone in ninety days?",
+          "how": ["If nobody, cut it.", "If the CIO, defend it."],
+          "output": "Each line kept or cut, with the reason."
+        },
+        {
+          "title": "Do not cut training",
+          "do": "Keep the training line. Certifications are how the client prices the team.",
+          "output": "Training stays in the request."
+        }
+      ],
+      "describe": "On day sixty-two I drafted the budget request with my manager: offshore coverage, the senior seat, the dashboard licence and training. Every line had a named consumer and a metric it moves, and I tested each by asking who would notice it gone in ninety days.",
+      "quiz": [
+        {"q": "What must every budget line have?", "options": ["A named consumer and a metric it moves", "A round number", "A vendor quote only", "The CIO's initials"], "answer": 0, "why": "Lines that survive have a consumer, a metric and a link to revenue or risk."},
+        {"q": "Which question tests whether to cut a line?", "options": ["Who will notice this is gone in ninety days?", "How much does it cost?", "Who asked for it?", "Is it new?"], "answer": 0, "why": "If nobody will notice, cut. If the CIO will, defend."},
+        {"q": "Why is training defended?", "options": ["Certifications are how the client prices the team", "The team enjoys it", "It is cheap", "It fills quiet weeks"], "answer": 0, "why": "Training is revenue-shaped."}
+      ]
+    },
+    {
+      "n": 63, "dow": "Friday", "title": "Score the tooling vendors",
+      "goal": "Today you review the vendors whose tools your team depends on.",
+      "tasks": [
+        {
+          "title": "Score each vendor on four things",
+          "do": "Use the same scorecard for every tooling vendor.",
+          "how": ["Value: incidents caused against incidents caught.", "Cost.", "Responsiveness.", "Fit with their roadmap."],
+          "output": "A written scorecard for each vendor."
+        },
+        {
+          "title": "Open a conversation where there is a gap",
+          "do": "Where a tool falls short, raise it with the vendor's product team.",
+          "output": "A feature conversation started."
+        },
+        {
+          "title": "Set a trigger for re-evaluation",
+          "do": "Write down what would make you look at replacing the tool. Do not change platforms in anger.",
+          "output": "A re-evaluation trigger."
+        }
+      ],
+      "describe": "On day sixty-three I scored our tooling vendors on value, cost, responsiveness and roadmap fit. Where the monitoring tool fell short I opened a feature conversation with its product team and set a trigger for re-evaluation.",
+      "quiz": [
+        {"q": "Which four things are on the vendor scorecard?", "options": ["Value, cost, responsiveness, roadmap fit", "Logo, colour, slogan, website", "Size, age, location, staff", "Price only"], "answer": 0, "why": "You manage vendors with evidence, as auditors manage you."},
+        {"q": "How is a vendor's value measured?", "options": ["Incidents caused against incidents caught", "Number of sales calls", "Length of the contract", "Number of features"], "answer": 0, "why": "A tool earns its place by what it catches."},
+        {"q": "When do you change platforms?", "options": ["When a written trigger is met, never in anger", "After one bad week", "Every year", "When a salesperson calls"], "answer": 0, "why": "Scorecards and triggers keep the decision calm."}
+      ]
+    },
+    {
+      "n": 64, "dow": "Saturday", "title": "Protect a thinking day",
+      "goal": "Today you do no system checks and think about next quarter.",
+      "tasks": [
+        {
+          "title": "Do not check the systems",
+          "do": "The team is healthy and the freeze holds. Stay away from the queue.",
+          "output": "No checks made."
+        },
+        {
+          "title": "Read ahead",
+          "do": "Read the material you will need for next quarter's evaluation.",
+          "output": "Reading done."
+        },
+        {
+          "title": "Sketch next quarter's roadmap on paper",
+          "do": "Write the handful of things next quarter should deliver.",
+          "output": "A one-page roadmap draft."
+        }
+      ],
+      "describe": "On day sixty-four I made no system checks. I read ahead for next quarter's evaluation and sketched the roadmap on paper. A leader needs one protected thinking day a month, or strategy becomes a copy of last quarter.",
+      "quiz": [
+        {"q": "How often should a Lead protect a thinking day?", "options": ["Once a month", "Never", "Every day", "Once a year"], "answer": 0, "why": "Guard it like an on-call shift."},
+        {"q": "What happens without unscheduled thinking time?", "options": ["Strategy becomes a copy of last quarter", "Nothing", "The audit fails", "The SLA improves"], "answer": 0, "why": "The strategy layer needs time that is not booked."},
+        {"q": "What does the Lead produce on the thinking day?", "options": ["A roadmap draft for next quarter", "A closed ticket queue", "A new rota", "An invoice"], "answer": 0, "why": "A one-page sketch of what next quarter should deliver."}
+      ]
+    },
+    {
+      "n": 65, "dow": "Sunday", "title": "Write the week-nine review",
+      "goal": "Today you prepare to ask your manager the hard question.",
+      "tasks": [
+        {
+          "title": "Answer the five questions",
+          "do": "Write your answers to the same five questions.",
+          "output": "Ten written lines."
+        },
+        {
+          "title": "Prepare the halfway question",
+          "do": "Plan to ask your manager directly: am I building something that outlasts me?",
+          "output": "The question in your notes for the meeting."
+        },
+        {
+          "title": "Choose the one big thing for week ten",
+          "do": "Pick the month-two service review and the halfway health check with your manager.",
+          "output": "One sentence naming the priority."
+        }
+      ],
+      "describe": "On day sixty-five I wrote the week-nine review. The memo was signed, the evaluation deferred with a trigger, the budget drafted and the vendors scored. I prepared to ask my manager directly whether I was building something that would outlast me.",
+      "quiz": [
+        {"q": "What question does the Lead ask the manager halfway through?", "options": ["Am I building something that outlasts me?", "Can I have a pay rise?", "Who is my replacement?", "When does the contract end?"], "answer": 0, "why": "The answer shapes everything done in the second half."},
+        {"q": "What was week ten's priority?", "options": ["The month-two service review and the halfway health check", "A reorganisation", "A new vendor", "An office move"], "answer": 0, "why": "Both happen in the first two days of week ten."},
+        {"q": "What had strategy week produced?", "options": ["A signed memo, a deferral with a trigger, a budget draft and vendor scores", "A new team", "An audit finding", "A price cut"], "answer": 0, "why": "The machine runs; the week aimed it."}
+      ]
+    }
+  ],
+  "interview": [
+    {"q": "How do you present monthly results to a client so that they mean something?"},
+    {"q": "Your lead consultant proposes a significant architecture change. As a non-technical lead, how do you make sure the recommendation is sound and gets adopted?"},
+    {"q": "Your manager asks whether the team should evaluate a new product now, and you think the timing is wrong. What do you say?"},
+    {"q": "How do you build and defend a budget request for your workstream?"},
+    {"q": "How do you manage the vendors whose tools your team relies on?"}
+  ]
+}

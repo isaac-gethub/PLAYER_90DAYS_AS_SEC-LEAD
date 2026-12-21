@@ -1,0 +1,248 @@
+{
+  "n": 6,
+  "title": "The Bridge and the Aftermath",
+  "area": "Incidents, escalation and care for the team",
+  "summary": "You command an incident bridge, own a gap in your own process, press a vendor, handle an escalation aimed at your team, publish the severity matrix, and look after the people who absorbed the pressure.",
+  "goal": "By Sunday you can describe how a Lead commands an incident, handles escalations in both directions, and looks after the team afterwards.",
+  "days": [
+    {
+      "n": 38, "dow": "Monday", "title": "Command the incident bridge",
+      "goal": "Today you run a simulated plant-down incident as bridge commander.",
+      "tasks": [
+        {
+          "title": "Declare and classify",
+          "do": "Within two minutes, declare the incident, give it a priority and open the bridge.",
+          "output": "A declared P1 with an open bridge."
+        },
+        {
+          "title": "Assign owners",
+          "do": "Give each line of work one named owner.",
+          "how": ["One team on error analysis.", "The Lead Consultant on the access angle.", "The client administrator on communication to the plant."],
+          "output": "Every line of work has a name."
+        },
+        {
+          "title": "Keep the bridge to facts and owners",
+          "do": "Allow facts and owners only on the bridge. Stop theories.",
+          "output": "A clean timeline of facts."
+        },
+        {
+          "title": "Hold ten-minute checkpoints",
+          "do": "Every ten minutes ask each owner for status, or escalate.",
+          "output": "A status at each checkpoint."
+        },
+        {
+          "title": "Agree the downgrade criteria in advance",
+          "do": "Say at the start what must be true before the incident is downgraded.",
+          "how": ["Example: the plant confirms that posting has resumed. Then it becomes a P2, then it closes."],
+          "output": "Downgrade criteria stated before the fix."
+        },
+        {
+          "title": "Debrief and name the gap",
+          "do": "After the drill, find the part nobody owned.",
+          "how": ["In the journal the promised business update every fifteen minutes slipped twice.", "The fix: a communications lead role, written on the bridge card."],
+          "output": "One named gap and a change to the bridge card."
+        }
+      ],
+      "describe": "On day thirty-eight I commanded a simulated plant-down incident. I declared and classified it, assigned owners, kept the bridge to facts, held ten-minute checkpoints and agreed the downgrade criteria in advance. The debrief found that nobody owned business updates, so a communications lead was added to the bridge card.",
+      "quiz": [
+        {"q": "What is the first step of incident command?", "options": ["Declare and classify", "Find the cause", "Call the CIO", "Write the report"], "answer": 0, "why": "Declare, classify and open the bridge within two minutes."},
+        {"q": "What is allowed on the bridge?", "options": ["Facts and owners only", "Theories and guesses", "Blame", "Side conversations"], "answer": 0, "why": "Timeline discipline keeps the bridge useful."},
+        {"q": "What does a drill really test?", "options": ["The parts nobody owned", "The speed of the network", "The auditor's patience", "The team's typing"], "answer": 0, "why": "The deliverable of every drill is a named gap."}
+      ]
+    },
+    {
+      "n": 39, "dow": "Tuesday", "title": "Own your own gap",
+      "goal": "Today you run the postmortem on the drill and name a hole in your own process.",
+      "tasks": [
+        {
+          "title": "Find the process gap behind the failure",
+          "do": "Trace the drill's root cause back to the process that should have caught it.",
+          "how": ["In the journal the transport board checked the role change but not whether the role had generated correctly."],
+          "output": "The process gap, stated plainly."
+        },
+        {
+          "title": "Name it as yours, first, in front of the team",
+          "do": "If the gap is in something you built, say so before anyone else speaks.",
+          "how": ["Example wording: the process gap is mine. I built the gate too narrow.", "Do not let a subordinate absorb it as a technical detail."],
+          "output": "The team has heard you own it."
+        },
+        {
+          "title": "Fix it the same day",
+          "do": "Extend the board's rubric and update the bridge card today.",
+          "how": ["A generation-health check is added for role transports.", "Two runbook lines.", "Owner: you. Due: today."],
+          "output": "The corrective actions closed the same day."
+        }
+      ],
+      "describe": "On day thirty-nine I ran the postmortem on the drill. The root cause was a hole in my own transport board, which checked roles but not whether they had generated correctly. I named the gap as mine in front of the team, and extended the rubric and the bridge card the same day.",
+      "quiz": [
+        {"q": "In a postmortem, whose process gaps are named first?", "options": ["The leader's own", "The most junior person's", "The client's", "Nobody's"], "answer": 0, "why": "The team learns what is safe to admit from what the leader signs."},
+        {"q": "What happens if a subordinate absorbs the leader's gap?", "options": ["The team learns that ownership flows downhill", "Nothing changes", "The audit improves", "The client is pleased"], "answer": 0, "why": "You buy silence at the price of the next incident."},
+        {"q": "When were the corrective actions due?", "options": ["The same day", "Next quarter", "After the audit", "When time allowed"], "answer": 0, "why": "Owner: the Lead. Due and closed that day."}
+      ]
+    },
+    {
+      "n": 40, "dow": "Wednesday", "title": "Press the vendor properly",
+      "goal": "Today you manage an escalation to the software vendor.",
+      "tasks": [
+        {
+          "title": "Re-confirm your evidence",
+          "do": "Before contacting the vendor, have a specialist check that the steps to reproduce the fault and the traces are still valid.",
+          "output": "Fresh evidence."
+        },
+        {
+          "title": "Restate the business impact honestly",
+          "do": "Ask for the incident to be re-prioritised, with the current business impact documented. Do not exaggerate.",
+          "output": "An updated impact statement."
+        },
+        {
+          "title": "Ask for a fix date in writing",
+          "do": "Request a written commitment to a date.",
+          "output": "A written fix date."
+        },
+        {
+          "title": "Keep the internal workaround running",
+          "do": "Protect the business with your own workaround while you press the vendor.",
+          "output": "The business is not waiting on the vendor."
+        },
+        {
+          "title": "Calendar every promise",
+          "do": "Log each contact and each promise with its date, assign someone to verify the fix, and check each promised date weekly.",
+          "output": "An escalation calendar."
+        }
+      ],
+      "describe": "On day forty I managed an escalation to the vendor. I had the evidence re-confirmed, restated the business impact honestly, asked for a fix date in writing, kept our workaround running, and put every promised date in the escalation calendar.",
+      "quiz": [
+        {"q": "What do you ask the vendor for?", "options": ["A fix date in writing", "A verbal reassurance", "A discount", "A new account manager"], "answer": 0, "why": "Every promise written, every deadline checked weekly."},
+        {"q": "What protects the business while you press the vendor?", "options": ["Your own workaround, running in parallel", "Waiting patiently", "Turning the system off", "Blaming the vendor publicly"], "answer": 0, "why": "Run the internal track in parallel."},
+        {"q": "How do you describe the business impact to the vendor?", "options": ["Honestly, with documentation", "As dramatically as possible", "Not at all", "By copying another customer"], "answer": 0, "why": "An honest, documented upgrade of impact is what moves a vendor queue."}
+      ]
+    },
+    {
+      "n": 41, "dow": "Thursday", "title": "Handle an escalation aimed at you",
+      "goal": "Today a senior person at the client escalates a complaint about your team.",
+      "tasks": [
+        {
+          "title": "Verify the timeline first",
+          "do": "Before replying, establish exactly what happened and when. Most escalations end on the facts.",
+          "output": "A dated timeline."
+        },
+        {
+          "title": "Respond through your stakeholder",
+          "do": "Draft the reply with the client Security Lead and let it go from her. Never go around her.",
+          "output": "A reply sent by the client Security Lead."
+        },
+        {
+          "title": "Do not defend and do not blame",
+          "do": "Attach the timeline. Do not call the complainant wrong.",
+          "output": "A reply with no defensiveness."
+        },
+        {
+          "title": "Offer a named lane",
+          "do": "Give the complainant a faster route and a named person.",
+          "how": ["Offer the pre-review slot again.", "Assign a named reviewer to their programme's transports for the next quarter."],
+          "output": "The complainant has speed and a named contact. The gate has not moved."
+        }
+      ],
+      "describe": "On day forty-one a director escalated that our gate had delayed his cutover. I verified the timeline first, replied through the client Security Lead without defensiveness, and offered a named reviewer for his programme. He got speed and a named person, and the gate did not move.",
+      "quiz": [
+        {"q": "What do you do first when someone escalates against your team?", "options": ["Verify the timeline", "Apologise at once", "Escalate back", "Remove the control"], "answer": 0, "why": "Most escalations die on the facts."},
+        {"q": "Through whom do you respond?", "options": ["Your client stakeholder", "Directly to the complainant's manager", "The whole distribution list", "Nobody"], "answer": 0, "why": "Respond through your stakeholder, never around them."},
+        {"q": "What turns a complainant into a user of your process?", "options": ["A faster lane and a named person", "A longer explanation", "A formal warning", "Ignoring them"], "answer": 0, "why": "Escalations are often about anxiety, not facts."}
+      ]
+    },
+    {
+      "n": 42, "dow": "Friday", "title": "Publish the severity matrix",
+      "goal": "Today you end the arguments about what each priority means.",
+      "tasks": [
+        {
+          "title": "Write the matrix in business language",
+          "do": "Describe each priority in terms of the business's pain, on one page.",
+          "how": ["P1: a plant or the close is stopped. 15-minute response, bridge, continuous work.", "P2: a department is impaired or the close is at risk. 1 hour.", "P3: one person, and a workaround exists. 4 hours.", "P4: requests. 3 days."],
+          "output": "A one-page severity matrix."
+        },
+        {
+          "title": "Attach a real example to each level",
+          "do": "Use incidents the client will remember.",
+          "output": "One real example per level."
+        },
+        {
+          "title": "Publish it through the client's voice",
+          "do": "Present it in the client Security Lead's weekly meeting and have her endorse it publicly.",
+          "how": ["Then send it to project leads and plant controllers.", "Pin it in the bridge channel."],
+          "output": "A matrix that is seen as the client's own."
+        }
+      ],
+      "describe": "On day forty-two I published a one-page severity matrix written in the business's own language, with a real example for each level. I presented it through the client Security Lead, who endorsed it, then sent it to project leads and plant controllers and pinned it in the bridge channel.",
+      "quiz": [
+        {"q": "In business language, what is a P1?", "options": ["A plant or the close is stopped", "One person is affected", "A request for access", "A slow report"], "answer": 0, "why": "Money is burning: 15-minute response, a bridge and continuous work."},
+        {"q": "Through whom is the matrix published?", "options": ["The client Security Lead", "The vendor", "The Lead alone", "Human Resources"], "answer": 0, "why": "Your voice alone makes it vendor policy. Her endorsement makes it theirs."},
+        {"q": "What is attached to each level?", "options": ["A real example from the client", "A cost estimate", "A penalty", "A code number"], "answer": 0, "why": "Arguments about priority ended because the examples were theirs."}
+      ]
+    },
+    {
+      "n": 43, "dow": "Saturday", "title": "Look after the team",
+      "goal": "Today you check who absorbed the pressure of the last two weeks.",
+      "tasks": [
+        {
+          "title": "Do a residue check",
+          "do": "Ask yourself three questions about the team.",
+          "how": ["Who absorbed heat?", "Who lost sleep?", "Who is carrying extra work?"],
+          "output": "A short list of names."
+        },
+        {
+          "title": "Make short calls that are not about work",
+          "do": "Call each person on the list.",
+          "how": ["Acknowledge what happened.", "Name one specific strength.", "Ask: what do you need next week?"],
+          "output": "Each person has been heard."
+        },
+        {
+          "title": "Adjust the roster and deadlines visibly",
+          "do": "Change something real for the people who carried the load.",
+          "how": ["Compensatory time off.", "A lighter week.", "A moved deadline for stretch work."],
+          "output": "Visible changes to the roster."
+        }
+      ],
+      "describe": "On day forty-three I checked who had absorbed heat, lost sleep or was carrying extra work. I made short calls that were not about work, and visibly adjusted the roster and deadlines: compensatory time, a lighter week and a moved deadline.",
+      "quiz": [
+        {"q": "What are the three questions of a residue check?", "options": ["Who absorbed heat, who lost sleep, who is carrying extra", "Who is late, who is absent, who is slow", "Who is senior, who is junior, who is new", "Who caused it, who fixed it, who knew"], "answer": 0, "why": "Check the people after the machine stops smoking."},
+        {"q": "What are the calls about?", "options": ["Acknowledgment, one strength, and what they need", "Open tickets", "Next quarter's targets", "Their mistakes"], "answer": 0, "why": "A reset costs an hour. Burnout costs a resignation."},
+        {"q": "Why adjust rosters and deadlines visibly?", "options": ["It shows that sustainability is managed, not preached", "To reduce the wage bill", "The client asked for it", "To punish the others"], "answer": 0, "why": "The team sees that carrying a load is noticed and balanced."}
+      ]
+    },
+    {
+      "n": 44, "dow": "Sunday", "title": "Write the week-six review",
+      "goal": "Today you plan a people week after two weeks on process.",
+      "tasks": [
+        {
+          "title": "Answer the five questions",
+          "do": "Write your answers to the same five questions.",
+          "output": "Ten written lines."
+        },
+        {
+          "title": "Alternate machine weeks and people weeks",
+          "do": "After weeks spent on process, plan a week spent on the people.",
+          "output": "Next week is marked as a people week."
+        },
+        {
+          "title": "Choose the one big thing for week seven",
+          "do": "Pick the mid-cycle people work: reviews, a performance checkpoint, a growth plan and a backup check.",
+          "output": "One sentence naming the priority."
+        }
+      ],
+      "describe": "On day forty-four I wrote the week-six review. After two weeks on audit, incidents and escalations, I planned week seven as a people week: mid-cycle reviews, a performance checkpoint, a growth plan and a backup verification.",
+      "quiz": [
+        {"q": "What does the Lead alternate deliberately?", "options": ["Machine weeks and people weeks", "Day shifts and night shifts", "Onshore and offshore managers", "Reports and dashboards"], "answer": 0, "why": "Both rhythms belong on the calendar."},
+        {"q": "What happens to a workstream that only tunes process?", "options": ["It loses the people who can run it", "It becomes cheaper", "It passes every audit", "Nothing"], "answer": 0, "why": "Process without people work leaves nobody able to run it."},
+        {"q": "What was week seven chosen to be?", "options": ["A people week", "An audit week", "A budget week", "A vendor week"], "answer": 0, "why": "The machine runs; now tune the humans."}
+      ]
+    }
+  ],
+  "interview": [
+    {"q": "A plant reports that posting is blocked during quarter-close. You are the bridge commander. What do you do?"},
+    {"q": "In a postmortem you discover that the root cause was a gap in a process you designed yourself. How do you handle it?"},
+    {"q": "A senior client executive escalates that your security gate delayed his project. How do you respond?"},
+    {"q": "People in the client organisation keep arguing about ticket priority. How do you fix that?"},
+    {"q": "After a heavy fortnight of incidents and escalations, what do you do for your team?"},
+    {"q": "A vendor's fix for a recurring fault has slipped. How do you manage the escalation?"}
+  ]
+}

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3864">
+<title>Ninety Days at the Helm: Module 2, Advanced Course</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+
+/* Plan: a story stage on the left, a working desk (document + words) on the right; one column on phones.
+   Navy ink on cool paper, with a brass accent kept for the next action and for defined words. */
+:root{
+  --bg:#eef3fa; --surface:#ffffff; --ink:#1c2536; --muted:#46536a; --line:#cfd9e8;
+  --navy:#1f3864; --alert:#e0101f; --page:#c3d0e6; --edge:#1f3864; --head:#1f3864; --btn:#1f3864; --btn-ink:#ffffff;
+  --accent:#e8710a; --accent-ink:#ffffff; --mark:#fde6cf; --bad:#b93221; --bad-bg:#fbe3df; --hl:#fff4dc;
+  --sat:55%; --lum:38%;
+  --display:Arial,Helvetica,sans-serif;
+  --body:Arial,Helvetica,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1625; --surface:#162238; --ink:#e9eff9; --muted:#9db0ca; --line:#2b3c5a;
+  --alert:#ff6b6b; --page:#070d18; --edge:#6f8cc0; --head:#e9eff9; --btn:#f0933a; --btn-ink:#1b1204; --accent:#f0933a; --accent-ink:#1b1204; --mark:#4a3712; --bad:#ff8a7a; --bad-bg:#4a1d18; --hl:#33290f;
+  --sat:60%; --lum:70%; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d1625; --surface:#162238; --ink:#e9eff9; --muted:#9db0ca; --line:#2b3c5a;
+  --alert:#ff6b6b; --page:#070d18; --edge:#6f8cc0; --head:#e9eff9; --btn:#f0933a; --btn-ink:#1b1204; --accent:#f0933a; --accent-ink:#1b1204; --mark:#4a3712; --bad:#ff8a7a; --bad-bg:#4a1d18; --hl:#33290f;
+  --sat:60%; --lum:70%; color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance;color:var(--head)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+
+/* Top bar */
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:64px;flex-wrap:wrap;padding-block:14px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.3rem;color:#fff;background:none;border:0;padding:0;text-align:left}
+.brand small{display:block;font-family:var(--body);font-weight:400;font-size:.9rem;color:#d6e0f0;margin-top:3px}
+.opt{display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--muted)}
+.opt input{width:18px;height:18px;accent-color:var(--accent)}
+.top .opt{color:#d6e0f0}
+
+/* Sign in */
+.login{max-width:420px;margin:32px auto;display:grid;gap:8px}
+.login h1{font-size:1.5rem}
+.login label{font-weight:600;font-size:.9rem;margin-top:6px}
+.login input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.offl{display:grid;gap:8px}
+.offl p{margin:0;color:var(--muted);max-width:62ch}
+.dlbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.dlbar i{display:block;height:100%;width:0;background:var(--accent)}
+#who button{background:#fff;color:#1f3864;border:0;border-radius:8px;padding:6px 12px;font-size:.88rem;font-weight:700;margin-left:8px}
+/* Week screen */
+.weeks{display:flex;gap:6px;flex-wrap:wrap}
+.weeks button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.weeks button{background:var(--surface)}
+.weeks button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.week{padding:28px 0 60px;display:grid;gap:24px}
+.eyebrow{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.week h1{font-size:clamp(1.7rem,4.5vw,2.6rem);margin-top:6px}
+.week .sum{max-width:62ch;color:var(--muted);margin:10px 0 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.overview{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.overview{border-left:5px solid var(--accent)}
+.overview p{margin:4px 0 0;color:var(--muted);max-width:52ch}
+.go{background:var(--btn);color:var(--btn-ink);border:0;border-radius:8px;padding:12px 18px;font-weight:700;white-space:nowrap}
+.go.alt{background:none;color:var(--head);border:1px solid var(--head)}
+.cols{display:grid;gap:24px}
+.days{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.day{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.day .num{font-family:var(--display);font-weight:700;font-size:1.25rem;min-width:2ch;text-align:center}
+.day .dow{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.day .ttl{font-weight:600}
+.day .tag{font-size:.8rem;color:var(--muted);white-space:nowrap}
+button.day:hover,button.day:focus{border-color:var(--head);box-shadow:0 2px 8px rgba(31,56,100,.15)}
+button.day .num,button.day .ttl{color:var(--head)}
+button.day .tag{color:var(--accent);font-weight:700}
+div.day{opacity:.62}
+.people{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.person{display:flex;gap:10px;align-items:center}
+.av{--h:215;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--surface);background:hsl(var(--h) var(--sat) var(--lum))}
+.person b{display:block;font-weight:600}
+.person div span{font-size:.85rem;color:var(--muted)}
+
+/* Player */
+.player{padding:18px 0 140px;display:grid;gap:16px}
+.crumb{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.back{background:none;border:0;padding:0;color:var(--accent);font-weight:700}
+.crumb h1{font-size:clamp(1.25rem,3.4vw,1.7rem)}
+.scene{color:var(--muted);font-size:.9rem}
+.grid{display:grid;gap:16px;align-items:start;grid-template-areas:"line" "desk" "script"}
+.a-line{grid-area:line;min-width:0}
+.desk{grid-area:desk;min-width:0}
+.a-script{grid-area:script;min-width:0}
+.speaker{display:flex;gap:12px;align-items:center}
+.speaker .av{width:52px;height:52px;font-size:1.05rem}
+.speaker b{font-family:var(--display);font-size:1.15rem}
+.speaker .role{font-size:.85rem;color:var(--muted)}
+.to{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--muted);vertical-align:middle}
+#stageLine{background:var(--hl);border-color:var(--accent)}
+#stageLine .word{background:var(--surface)}
+.caption{font-size:clamp(1.15rem,2.9vw,1.45rem);line-height:1.4;margin:14px 0 0;max-width:34em}
+.term{background:var(--mark);border:0;border-bottom:2px solid var(--accent);border-radius:4px 4px 0 0;padding:0 3px;font:inherit;color:inherit}
+.words{display:grid;gap:8px;margin-top:14px}
+.word{border-left:4px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0;padding:8px 12px}
+.word b{display:block}
+.word .again{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-left:6px}
+.word .new{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-left:6px}
+.word p{margin:2px 0 0;font-size:.93rem}
+.hint{margin:12px 0 0;font-size:.9rem;color:var(--accent);font-weight:600}
+.script{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.script button{display:grid;grid-template-columns:5.2em 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:6px 8px;font-size:.9rem;color:var(--muted)}
+.script b{font-weight:600}
+.script .on{background:var(--hl);color:var(--ink)}
+.h3{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;font-family:var(--body);margin-bottom:8px}
+
+/* Desk */
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.dochead{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.dochead h2{font-size:1.15rem}
+.kind{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.blank{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:.82rem;font-weight:600}
+.note{color:var(--muted);font-size:.9rem;margin:6px 0 10px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600;font-size:.8rem}
+td:first-child{font-weight:600;white-space:nowrap}
+tr.hl td{background:var(--hl)}
+tr.red td:last-child{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.isblank .v{visibility:hidden}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:8.5em 1fr 3em;gap:10px;align-items:center;font-size:.88rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:16px;border-radius:4px;background:var(--line)}
+.bar:last-child i{background:var(--accent)}
+.bar:last-child{font-weight:600}
+.sample{font-size:.78rem;color:var(--muted);margin:10px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips button{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.82rem}
+.empty{color:var(--muted);font-size:.93rem;margin:0}
+
+/* Check and finish */
+.check h2{font-size:1.2rem;margin-bottom:10px}
+.check .o{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+.check .o.right{border-color:#2e7d4f;box-shadow:inset 4px 0 0 #2e7d4f}
+.check .o.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.check p{margin:12px 0 0}
+
+/* Controls */
+.controls{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:5}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.controls .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-block:10px;flex-wrap:wrap}
+.count{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.count b{color:var(--ink)}
+.btns{display:flex;gap:8px}
+.btns button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 16px;font-weight:600;min-width:84px}
+.btns .next{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.btns button:disabled{opacity:.4;cursor:default}
+
+@media (min-width:880px){
+  .cols{grid-template-columns:1.5fr 1fr}
+  .grid{grid-template-columns:1.1fr 1fr;grid-template-areas:"line desk" "script desk"}
+  .desk{position:sticky;top:12px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .week{padding:20px 16px 60px}
+  .player{padding:16px 16px 150px}
+  .panel{padding:14px}
+  .day{grid-template-columns:auto 1fr;row-gap:2px}
+  .day .tag{grid-column:2}
+  .go{width:100%}
+  .controls .wrap{justify-content:center}
+  .btns{width:100%}
+  .btns button{flex:1;min-width:0;padding:12px 8px}
+  .script button{grid-template-columns:1fr}
+  .bar{grid-template-columns:6.5em 1fr 2.6em}
+  table{font-size:.84rem}
+  th,td{padding:6px 7px}
+  td:first-child{white-space:normal}
+}
+
+/* Compact player: the line being read and the document lead; everything else stays quiet */
+body:has(#viewPlayer:not([hidden])) .top .wrap,body:has(#viewRef:not([hidden])) .top .wrap{min-height:0;padding-block:6px}
+body:has(#viewPlayer:not([hidden])) .brand,body:has(#viewRef:not([hidden])) .brand{font-size:1rem}
+body:has(#viewPlayer:not([hidden])) .brand small,body:has(#viewRef:not([hidden])) .brand small{display:none}
+body:has(#viewPlayer:not([hidden])) .top .opt{font-size:.8rem}
+body:has(#viewPlayer:not([hidden])) #who button{padding:3px 10px;font-size:.8rem}
+.week h1{font-size:clamp(1.35rem,3.2vw,1.9rem)}
+.player{padding-block:10px 84px;gap:8px}
+.crumb{gap:8px}
+.crumb h1{font-size:1.05rem}
+.back{font-size:.85rem}
+.scene{font-size:.8rem;margin:0}
+.grid{gap:10px}
+.player .panel{padding:12px 14px}
+.speaker{gap:10px}
+.speaker .av{width:34px;height:34px;font-size:.8rem}
+.speaker b{font-size:.95rem}
+.speaker .role{font-size:.78rem}
+.caption{font-size:clamp(1.05rem,2vw,1.22rem);line-height:1.4;margin-top:8px}
+.words{gap:6px;margin-top:8px}
+.word{padding:5px 10px}
+.word b{font-size:.88rem}
+.word p{font-size:.84rem;line-height:1.35}
+.hint{margin-top:8px;font-size:.84rem}
+.h3{font-size:.7rem;margin-bottom:4px}
+.script button{padding:3px 6px;font-size:.8rem;line-height:1.35}
+.tabs{margin-bottom:8px}
+.tabs button{padding:3px 11px;font-size:.78rem}
+.kind{font-size:.68rem}
+.dochead h2{font-size:1.05rem}
+.blank{padding:3px 9px;font-size:.76rem}
+.note{font-size:.82rem;margin:3px 0 6px}
+table{font-size:.86rem}
+th,td{padding:4px 8px}
+th{font-size:.76rem}
+.sample{font-size:.72rem;margin-top:6px}
+.chips{margin-top:8px;gap:5px}
+.chips button{padding:2px 8px;font-size:.76rem}
+.controls .wrap{padding-block:6px}
+.count{font-size:.8rem}
+.btns button{padding:7px 14px;min-width:76px;font-size:.9rem}
+@media (min-width:880px){
+  .desk{top:8px;max-height:calc(100vh - 72px);overflow:auto}
+  .desk .chips{position:sticky;bottom:-12px;background:var(--surface);padding:6px 0 12px;margin-bottom:-12px;border-top:1px solid var(--line)}
+}
+@media (max-width:600px){ .player{padding-block:8px 120px} }
+.btns button.cue{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 0 0 3px var(--mark)}
+
+/* Document waiting for review */
+#docHint{margin:0 0 8px;padding:6px 10px;background:var(--hl);border-left:4px solid var(--accent);border-radius:0 8px 8px 0}
+#paneDoc.review .dochead h2{color:var(--accent)}
+/* Pause length field */
+#gapSec{width:3.2em;font:inherit;padding:2px 4px;border:0;border-radius:6px;text-align:center;background:#fff;color:#1f3864}
+/* Compact week screen */
+.top .wrap{min-height:0;padding-block:8px}
+.brand{font-size:1.1rem}
+.brand small{font-size:.8rem;margin-top:1px}
+.top .opt{font-size:.82rem}
+.week{padding-block:12px 40px;gap:12px}
+.weeks{gap:5px}
+.weeks button{padding:3px 11px;font-size:.8rem}
+.eyebrow{font-size:.7rem}
+.week h1{font-size:clamp(1.15rem,2.4vw,1.45rem);margin-top:2px}
+.week .sum{font-size:.9rem;margin-top:4px;max-width:90ch}
+.week h2{font-size:1.02rem}
+.week .panel{padding:10px 14px}
+.overview p{font-size:.86rem;margin-top:2px}
+.go{padding:8px 14px;font-size:.9rem}
+.cols{gap:16px}
+.days{gap:5px;margin-top:6px}
+.day{padding:5px 12px;gap:10px;border-radius:8px}
+.day .num{font-size:1rem}
+.day .dow{font-size:.66rem}
+.day .ttl{font-size:.9rem}
+.day .tag{font-size:.74rem}
+.people{gap:5px;margin-top:6px}
+.person .av{width:28px;height:28px;font-size:.68rem}
+.person b{font-size:.86rem;display:inline}
+.person div span{font-size:.76rem}
+.person div span::before{content:" · "}
+.offl p{font-size:.84rem}
+@media (max-width:600px){ .week{padding-block:10px 40px} .person b{display:block} .person div span::before{content:""} }
+
+/* Review cue: document title and the instruction share one bold red style */
+#paneDoc.review .dochead h2,#docHint,#hint.rev{color:var(--alert);font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.3}
+#docHint{background:none;border-left:4px solid var(--alert);border-radius:0;padding:2px 0 2px 10px}
+/* Every section sits in its own box */
+.box,.week>nav.weeks,.week>div:first-of-type,.cols>section,#viewPlayer>div:first-child,#viewRef>.crumb,#viewRef>.tabs{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+#viewRef>.tabs{margin-bottom:0}
+.cols>section .day{background:var(--bg)}
+
+/* Boxes stand out from the page: darker page, white boxes, solid outlines */
+body{background:var(--page)}
+.panel,.week>nav.weeks,.week>div:first-of-type,.cols>section,#viewPlayer>div:first-child,#viewRef>.crumb,#viewRef>.tabs{border:2px solid var(--edge)}
+#stageLine{border:2px solid var(--accent)}
+.overview{border-left:6px solid var(--accent)}
+.day{border:1px solid var(--edge)}
+th,td{border-color:#8fa3c4}
+.controls{border-top:2px solid var(--edge)}
+
+/* Document box: the table scrolls inside the box, both ways, with its scroll bars always in view */
+td:first-child{white-space:normal;min-width:7.5em}
+.tblwrap{overflow:auto;border:1px solid #8fa3c4}
+.tblwrap table{border-collapse:separate;border-spacing:0}
+.tblwrap th,.tblwrap td{border-width:0 1px 1px 0}
+.tblwrap th{position:sticky;top:0;z-index:1}
+.tblwrap::-webkit-scrollbar{height:12px;width:12px}
+.tblwrap::-webkit-scrollbar-thumb{background:#7f93b5;border-radius:6px;border:2px solid #e3e9f3}
+.tblwrap::-webkit-scrollbar-track{background:#e3e9f3}
+@media (min-width:880px){
+  .desk{display:flex;flex-direction:column;max-height:calc(100vh - 228px);overflow:hidden}
+  #paneDoc,#paneDoc>div:first-child{display:flex;flex-direction:column;min-height:0}
+  #paneDoc{flex:1;overflow-y:auto}
+  #paneDoc>div:first-child{flex:1}
+  .tblwrap{flex:1;min-height:110px}
+  #paneWords{overflow-y:auto;min-height:0}
+  .desk .chips{position:static;border-top:0;padding:0;margin:8px 0 0}
+}
+.modlink{color:#fff;font-size:.82rem;font-weight:700;text-decoration:none;border:1px solid #8fa3c4;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.modlink:hover{background:#2c4a80}
+
+/* ---- Module 2 ---- */
+.modlink{color:#fff;font-size:.82rem;font-weight:700;text-decoration:none;border:1px solid #8fa3c4;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.modlink:hover{background:#2c4a80}
+.m2 .weeks button:disabled{opacity:.45;cursor:not-allowed}
+.goalbox{border-left:6px solid var(--accent)}
+.goalbox p{margin:2px 0 0;font-size:.9rem}
+.day .done{font-size:.74rem;font-weight:700;color:var(--ok)}
+.task{background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:10px 14px}
+.task h3{font-size:1rem}
+.task .no{color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.task p{margin:4px 0 0;font-size:.95rem}
+.task ol{margin:4px 0 0;padding-left:1.3em;font-size:.9rem}
+.task li{padding:1px 4px;border-radius:5px}
+.task .lbl{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.task .outp{background:var(--bg);border-radius:6px;padding:4px 8px}
+.task label.tick{display:flex;gap:8px;align-items:center;font-size:.84rem;font-weight:700;margin-top:8px;color:var(--head)}
+.task label.tick input{width:17px;height:17px;accent-color:var(--accent)}
+.now{background:var(--hl)!important;outline:2px solid var(--accent);border-radius:6px}
+.task.nowtask{border-color:var(--accent)}
+.tasks{display:grid;gap:10px}
+.m2grid{display:grid;gap:10px;align-items:start}
+@media (min-width:880px){.m2grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.side{position:sticky;top:8px}}
+.side .panel+.panel{margin-top:10px}
+.side ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:.86rem}
+.side li{display:flex;gap:8px;align-items:flex-start}
+.side li span.cb{flex:none;width:16px;height:16px;border:2px solid var(--edge);border-radius:4px;margin-top:2px}
+.side li.ticked span.cb{background:var(--ok);border-color:var(--ok)}
+.descr{font-size:.95rem;margin:4px 0 0}
+.quiz .q{margin-top:10px}
+.quiz .q b{display:block;font-size:.95rem;margin-bottom:4px}
+.quiz label{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:1px solid var(--line);border-radius:8px;margin-top:4px;font-size:.9rem;cursor:pointer}
+.quiz label.right{border-color:var(--ok);background:#e8f5ec}
+.quiz label.wrong{border-color:var(--bad);background:#fbeaea}
+.quiz .why{font-size:.84rem;color:var(--muted);margin:4px 0 0}
+.result{font-weight:700;margin-top:10px}
+.iq{background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:12px 14px}
+.iq h3{font-size:1.02rem}
+.iq textarea{width:100%;min-height:150px;margin-top:8px;font:inherit;font-size:.95rem;padding:8px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical}
+.iq .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.iq .row button{padding:7px 14px;border-radius:8px;border:1px solid var(--edge);background:var(--surface);font-weight:700;font-size:.88rem}
+.iq .row button.main{background:var(--btn);color:var(--btn-ink)}
+.iq .row button.rec.on{background:var(--alert);color:#fff;border-color:var(--alert)}
+.iq .msg{font-size:.84rem;color:var(--muted)}
+.score{display:flex;gap:12px;align-items:center;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--bg)}
+.score b{font-size:1.6rem;color:var(--head)}
+.score.pass{background:#e8f5ec}.score.fail{background:#fbeaea}
+.fb h4{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
+.fb ul{margin:0;padding-left:1.2em;font-size:.9rem}
+.fb li.hit{color:var(--ok);font-weight:700}.fb li.miss{color:var(--bad)}
+.model{border-left:5px solid var(--accent);background:var(--hl);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.93rem;margin-top:4px}
+.iqnav{display:flex;gap:6px;flex-wrap:wrap}
+.iqnav button{padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.8rem;font-weight:700}
+.iqnav button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
+.iqnav button.passed{border-color:var(--ok)}
+:root{--ok:#1e7a3c;--bad:#b3261e}
+.m2 .day .dow{display:block}
+.m2 .player>div:first-child{background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:10px 14px}
+body:has(#viewDay:not([hidden])) .top .wrap,body:has(#viewIq:not([hidden])) .top .wrap{min-height:0;padding-block:6px}
+body:has(#viewDay:not([hidden])) .brand small,body:has(#viewIq:not([hidden])) .brand small{display:none}
+body:has(#viewDay:not([hidden])) .brand,body:has(#viewIq:not([hidden])) .brand{font-size:1rem}
+</style>
+</head>
+<body class="m2">
+<header class="top"><div class="wrap">
+  <button class="brand" id="home">Ninety Days at the Helm<small>Module 2: Advanced Course. Do the job, day by day.</small></button>
+  <a class="modlink" href="index.html">Module 1: Watch the story</a>
+  <label class="opt" for="gapSec">Pause between lines <input type="number" id="gapSec" min="1" max="6" step="1" value="2" inputmode="numeric"> seconds</label>
+  <div id="who"></div>
+</div></header>
+
+<main class="wrap week" id="viewWeek">
+  <nav class="weeks" id="weeks" aria-label="Weeks"></nav>
+  <div>
+    <div class="eyebrow" id="wEyebrow"></div>
+    <h1 id="wTitle"></h1>
+    <p class="sum" id="wSum"></p>
+  </div>
+  <section class="panel goalbox"><h2>What you must be able to do by the end of this week</h2><p id="wGoal"></p></section>
+  <div class="cols">
+    <section><h2>The days, in order</h2><div class="days" id="days"></div></section>
+    <section>
+      <h2>How each day works</h2>
+      <ul class="people" style="list-style:disc;padding-left:1.2em;font-size:.88rem;display:block">
+        <li>Listen to the coach read the day's tasks and the short how-to for each.</li>
+        <li>Tick each task when you can do it.</li>
+        <li>Read "How to describe today's duties" aloud until you can say it without the screen.</li>
+        <li>Answer the check questions.</li>
+        <li>At the end of the week, answer the interview questions. Your answers are graded and the model answer is shown.</li>
+      </ul>
+      <h2 style="margin-top:14px">Week-end interview</h2>
+      <p class="sum" id="iqSum" style="font-size:.88rem;margin:4px 0 8px"></p>
+      <button class="go" id="goInterview">Start the interview</button>
+    </section>
+  </div>
+</main>
+
+<main class="wrap player" id="viewDay" hidden>
+  <div>
+    <div class="crumb"><button class="back" id="backWeek">&larr; Week</button><h1 id="dTitle"></h1></div>
+    <p class="scene" id="dGoal"></p>
+  </div>
+  <div class="m2grid">
+    <div class="tasks" id="tasks"></div>
+    <div class="side">
+      <section class="panel"><div class="h3">Today's tasks</div><ul id="checklist"></ul></section>
+      <section class="panel" id="descrBox"><div class="h3">How to describe today's duties</div><p class="descr" id="descr"></p></section>
+      <section class="panel quiz" id="quizBox"><div class="h3">Check questions</div><div id="quiz"></div>
+        <button class="go" id="quizGo" style="margin-top:10px">Check my answers</button><p class="result" id="quizRes" hidden></p></section>
+    </div>
+  </div>
+</main>
+
+<main class="wrap player" id="viewIq" hidden>
+  <div>
+    <div class="crumb"><button class="back" id="backWeek2">&larr; Week</button><h1 id="iqTitle"></h1></div>
+    <p class="scene">Type your answer, or press Record and speak it. Pass mark 70. The model answer appears after your answer is graded.</p>
+  </div>
+  <section class="panel"><div class="iqnav" id="iqNav"></div></section>
+  <section class="iq" id="iqCard"></section>
+</main>
+
+<div class="controls" id="controls" hidden>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="wrap">
+    <div class="count" id="count"></div>
+    <div class="hint" id="hint" style="margin:0;flex:1;text-align:center" hidden></div>
+    <div class="btns"><button type="button" id="prev">Previous</button><button type="button" id="toggle">Play</button><button type="button" id="next" class="next">Next</button></div>
+  </div>
+</div>
+<audio id="audio" preload="auto"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="data2/week1.js"></script>
+<script src="data2/week2.js"></script>
+<script src="data2/week3.js"></script>
+<script src="data2/week4.js"></script>
+<script src="data2/week5.js"></script>
+<script src="data2/week6.js"></script>
+<script src="data2/week7.js"></script>
+<script src="data2/week8.js"></script>
+<script src="data2/week9.js"></script>
+<script src="data2/week10.js"></script>
+<script src="data2/week11.js"></script>
+<script src="data2/week12.js"></script>
+<script src="data2/week13.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CFG = {url: 'https://blfgwysgekfqhcafofhe.supabase.co', key: 'sb_publishable_ThLetpd4hj49fjce-kXoFA_v4ghwIqV'};
+const WEEKS = window.HELM_M2 || {}, TOTAL_WEEKS = 13, PASS = 70;
+const PREVIEW = /claude|anthropic/i.test(location.hostname);
+let SB = null, USER = null;
+try { SB = supabase.createClient(CFG.url, CFG.key); } catch (e) { SB = null; }
+try { USER = JSON.parse(localStorage.getItem('helm_user') || 'null'); } catch (e) { USER = null; }
+if (!USER && !PREVIEW) location.replace('index.html');
+if (USER) { $('who').innerHTML = esc(USER.email || '') + ' <button id="so">Sign out</button>';
+  $('so').onclick = async () => { try { await SB.auth.signOut(); } catch (e) {} localStorage.removeItem('helm_user'); location.replace('index.html'); }; }
+
+// ---- saved progress: on the device at once, and in the TIB database when signed in
+const LS = 'helm_m2';
+let store = {days: {}, ticks: {}, best: {}};
+try { store = Object.assign(store, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} };
+async function uid(){ try { const r = await SB.auth.getUser(); return r.data.user ? r.data.user.id : null; } catch (e) { return null; } }
+async function loadRemote(){
+  const id = await uid(); if (!id) return;
+  try {
+    const d = await SB.from('helm_m2_days').select('day,quiz_score,quiz_total');
+    (d.data || []).forEach(r => { store.days[r.day] = {s: r.quiz_score, t: r.quiz_total}; });
+    const a = await SB.from('helm_m2_attempts').select('question_id,score');
+    (a.data || []).forEach(r => { store.best[r.question_id] = Math.max(store.best[r.question_id] || 0, r.score); });
+    save(); renderWeek();
+  } catch (e) {}
+}
+
+// ---- pause between lines (shared with Module 1)
+let GAP_S = 2;
+function setGap(v, keep){ v = Math.round(+v); if (!(v >= 1)) v = 2; v = Math.max(1, Math.min(6, v)); GAP_S = v; $('gapSec').value = v; if (keep){ try { localStorage.setItem('helm.gap', String(v)); } catch (e) {} } }
+try { setGap(localStorage.getItem('helm.gap') || 2); } catch (e) { setGap(2); }
+$('gapSec').onchange = e => setGap(e.target.value, true);
+
+// ---- week screen
+let W = +Object.keys(WEEKS)[0] || 1, week = WEEKS[W];
+function show(view){ ['viewWeek','viewDay','viewIq'].forEach(v => $(v).hidden = v !== view); $('controls').hidden = view !== 'viewDay'; window.scrollTo(0, 0); }
+function renderWeek(){
+  week = WEEKS[W];
+  $('weeks').innerHTML = Array.from({length: TOTAL_WEEKS}, (_, i) => i + 1).map(n =>
+    `<button data-w="${n}" aria-pressed="${n === W}" ${WEEKS[n] ? '' : 'disabled title="Not built yet"'}>Week ${n}</button>`).join('');
+  $('weeks').querySelectorAll('button').forEach(b => b.onclick = () => { W = +b.dataset.w; renderWeek(); });
+  $('wEyebrow').textContent = 'Module 2 · Week ' + week.n + ' · ' + week.area;
+  $('wTitle').textContent = week.title; $('wSum').textContent = week.summary; $('wGoal').textContent = week.goal;
+  $('days').innerHTML = week.days.map(d => { const r = store.days[d.n];
+    return `<button class="day" data-day="${d.n}"><span class="num">${d.n}</span><span><span class="dow">${esc(d.dow)}</span><span class="ttl">${esc(d.title)}</span></span>
+      <span class="tag">${r ? `<span class="done">Done · ${r.s} of ${r.t}</span>` : `${d.tasks.length} tasks, about ${Math.max(1, Math.round(d.dur / 60))} ${Math.round(d.dur / 60) <= 1 ? 'minute' : 'minutes'}`}</span></button>`; }).join('');
+  $('days').querySelectorAll('button').forEach(b => b.onclick = () => openDay(+b.dataset.day));
+  const passed = week.interview.filter(q => (store.best[q.id] || 0) >= PASS).length;
+  $('iqSum').textContent = `${week.interview.length} questions on this week's duties. Passed so far: ${passed} of ${week.interview.length}.`;
+  show('viewWeek');
+}
+$('home').onclick = () => { stop(); renderWeek(); };
+$('backWeek').onclick = () => { stop(); renderWeek(); };
+$('backWeek2').onclick = () => { stopRec(); renderWeek(); };
+
+// ---- day screen and narration
+const audio = $('audio');
+let day = null, lines = [], idx = 0, playing = false, ended = false, gapT = null, gapPaused = false;
+const clearGap = () => { if (gapT){ clearTimeout(gapT); gapT = null; } gapPaused = false; };
+function stop(){ clearGap(); audio.pause(); playing = false; }
+function el(ln){
+  if (ln.k === 'goal') return $('dGoal');
+  if (ln.k === 'describe') return $('descr');
+  const t = $('tasks').children[ln.i]; if (!t) return null;
+  return ln.k === 'task' ? t.querySelector('.head') : ln.k === 'out' ? t.querySelector('.outp') : t.querySelectorAll('li')[ln.j];
+}
+function openDay(n){
+  day = week.days.find(d => d.n === n); lines = day.lines; ended = false;
+  $('dTitle').innerHTML = `<span style="color:var(--accent);font-size:.8em">Week ${week.n}</span> Day ${day.n}, ${esc(day.dow)}: ${esc(day.title)}`;
+  $('dGoal').textContent = day.goal;
+  $('tasks').innerHTML = day.tasks.map((t, i) => `<article class="task"><div class="head"><div class="no">Task ${i + 1} of ${day.tasks.length}</div><h3>${esc(t.title)}</h3><p>${esc(t.do)}</p></div>
+    ${t.how ? `<div class="lbl">How to do it</div><ol>${t.how.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+    <div class="lbl">What you should have at the end</div><p class="outp">${esc(t.output)}</p>
+    <label class="tick"><input type="checkbox" data-i="${i}" ${store.ticks[day.n + '.' + i] ? 'checked' : ''}> I can do this task</label></article>`).join('');
+  $('tasks').querySelectorAll('input').forEach(c => c.onchange = () => { store.ticks[day.n + '.' + c.dataset.i] = c.checked; save(); checklist(); });
+  $('descr').textContent = day.describe;
+  checklist(); renderQuiz();
+  // Fetch the whole file first so that jumping between lines works on any host.
+  const want = day.audio; audio.src = want;
+  fetch(want).then(r => r.blob()).then(b => { if (day && day.audio === want && !playing){ audio.src = URL.createObjectURL(b); try { audio.currentTime = lines[idx].t[0]; } catch (x) {} } }).catch(() => {});
+  show('viewDay'); line(0, false);
+}
+function checklist(){
+  $('checklist').innerHTML = day.tasks.map((t, i) => `<li class="${store.ticks[day.n + '.' + i] ? 'ticked' : ''}"><span class="cb"></span>${esc(t.title)}</li>`).join('');
+}
+function line(i, autoplay){
+  clearGap(); idx = Math.max(0, Math.min(lines.length - 1, i)); ended = false;
+  document.querySelectorAll('.now').forEach(e => e.classList.remove('now'));
+  document.querySelectorAll('.nowtask').forEach(e => e.classList.remove('nowtask'));
+  const ln = lines[idx], e = el(ln);
+  if (e){ e.classList.add('now'); if (ln.i != null) $('tasks').children[ln.i].classList.add('nowtask');
+    const r = e.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 90) e.scrollIntoView({block: 'center', behavior: 'smooth'}); }
+  $('count').textContent = `Line ${idx + 1} of ${lines.length}`;
+  $('prog').style.width = ((idx + 1) / lines.length * 100) + '%';
+  $('hint').hidden = true; $('next').textContent = idx === lines.length - 1 ? 'Finish' : 'Next';
+  try { audio.currentTime = ln.t[0]; } catch (x) {}
+  if (autoplay) play(); else setPlaying(false);
+}
+function setPlaying(p){ playing = p; $('toggle').textContent = p ? 'Pause' : 'Play'; cue(); }
+function cue(){ $('next').classList.toggle('cue', ended); $('toggle').classList.toggle('cue', !ended && !playing); }
+function play(){ const p = audio.play(); setPlaying(true); if (p && p.catch) p.catch(() => setPlaying(false)); }
+function finish(){ clearGap(); audio.pause(); ended = true; setPlaying(false);
+  $('hint').textContent = 'Tick the tasks you can do, then answer the check questions.'; $('hint').hidden = false;
+  $('quizBox').scrollIntoView({block: 'center', behavior: 'smooth'}); }
+function lineEnded(){
+  if (idx === lines.length - 1){ finish(); return; }
+  audio.pause();
+  $('hint').textContent = 'Next line in ' + GAP_S + (GAP_S === 1 ? ' second' : ' seconds') + '. Press Next to move on now.'; $('hint').hidden = false;
+  gapT = setTimeout(() => { gapT = null; line(idx + 1, true); }, GAP_S * 1000);
+}
+function sync(){ if (playing && day && !ended && !gapT && audio.currentTime >= lines[idx].t[1] - 0.02) lineEnded(); requestAnimationFrame(sync); }
+requestAnimationFrame(sync);
+audio.addEventListener('ended', () => { if (playing && !gapT) lineEnded(); });
+$('toggle').onclick = () => {
+  if (playing){ if (gapT){ clearGap(); gapPaused = true; } audio.pause(); setPlaying(false); $('hint').hidden = true; }
+  else if (ended){ line(0, true); }
+  else if (gapPaused){ line(idx + 1, true); }
+  else play();
+};
+$('next').onclick = () => { if (ended || idx === lines.length - 1){ finish(); } else line(idx + 1, playing || !!gapT); };
+$('prev').onclick = () => line(idx - 1, playing || !!gapT);
+
+// ---- check questions
+function renderQuiz(){
+  $('quiz').innerHTML = day.quiz.map((q, i) => `<div class="q" data-q="${i}"><b>${i + 1}. ${esc(q.q)}</b>${q.options.map((o, j) =>
+    `<label><input type="radio" name="q${i}" value="${j}"> <span>${esc(o)}</span></label>`).join('')}<p class="why" hidden></p></div>`).join('');
+  $('quizRes').hidden = true; $('quizGo').hidden = false;
+}
+$('quizGo').onclick = async () => {
+  const picks = day.quiz.map((q, i) => { const c = document.querySelector(`input[name="q${i}"]:checked`); return c ? +c.value : -1; });
+  if (picks.includes(-1)){ $('quizRes').textContent = 'Answer every question first.'; $('quizRes').hidden = false; return; }
+  let s = 0;
+  day.quiz.forEach((q, i) => { const box = $('quiz').children[i], labs = box.querySelectorAll('label');
+    labs.forEach(l => l.classList.remove('right', 'wrong'));
+    labs[q.answer].classList.add('right'); if (picks[i] === q.answer) s++; else labs[picks[i]].classList.add('wrong');
+    const w = box.querySelector('.why'); w.textContent = q.why; w.hidden = false; });
+  const prev = store.days[day.n]; if (!prev || s >= prev.s) store.days[day.n] = {s, t: day.quiz.length}; save();
+  $('quizRes').textContent = `You scored ${s} of ${day.quiz.length}. ` + (s === day.quiz.length ? 'Day complete.' : 'Read the reasons, then try again.'); $('quizRes').hidden = false;
+  const id = await uid();
+  if (id){ try { await SB.from('helm_m2_days').upsert({user_id: id, day: day.n, quiz_score: store.days[day.n].s, quiz_total: day.quiz.length, completed_at: new Date().toISOString()}); } catch (e) {} }
+};
+
+// ---- week-end interview
+let qi = 0, rec = null, recBase = '';
+const drafts = {};
+$('goInterview').onclick = () => { $('iqTitle').textContent = `Week ${week.n} interview`; qi = 0; show('viewIq'); renderIq(); };
+function renderIq(){
+  stopRec();
+  $('iqNav').innerHTML = week.interview.map((q, i) => `<button data-i="${i}" aria-pressed="${i === qi}" class="${(store.best[q.id] || 0) >= PASS ? 'passed' : ''}">Question ${i + 1}${store.best[q.id] != null ? ' · ' + store.best[q.id] : ''}</button>`).join('');
+  $('iqNav').querySelectorAll('button').forEach(b => b.onclick = () => { keep(); qi = +b.dataset.i; renderIq(); });
+  const q = week.interview[qi], canRec = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  $('iqCard').innerHTML = `<div class="task" style="border:0;padding:0"><div class="no">Question ${qi + 1} of ${week.interview.length}</div><h3>${esc(q.q)}</h3></div>
+    <textarea id="ans" placeholder="Type your answer here, as you would say it in an interview.">${esc(drafts[q.id] || '')}</textarea>
+    <div class="row"><button class="rec" id="recBtn" ${canRec ? '' : 'disabled'}>Record answer</button><button class="main" id="gradeBtn">Grade my answer</button><span class="msg" id="iqMsg">${canRec ? '' : 'Recording needs Chrome or Edge. You can still type.'}</span></div>
+    <div id="fb"></div>`;
+  $('recBtn').onclick = toggleRec; $('gradeBtn').onclick = grade;
+}
+const keep = () => { const a = $('ans'); if (a) drafts[week.interview[qi].id] = a.value; };
+function stopRec(){ if (rec){ try { rec.stop(); } catch (e) {} rec = null; } const b = $('recBtn'); if (b){ b.classList.remove('on'); b.textContent = 'Record answer'; } }
+let spoke = false;
+function toggleRec(){
+  if (rec){ stopRec(); return; }
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
+  rec = new R(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
+  recBase = $('ans').value ? $('ans').value.trim() + ' ' : ''; let fin = '';
+  rec.onresult = e => { let inter = ''; for (let i = e.resultIndex; i < e.results.length; i++){ const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else inter += t; }
+    $('ans').value = recBase + fin + inter; spoke = true; };
+  rec.onerror = e => { $('iqMsg').textContent = e.error === 'not-allowed' ? 'Allow the microphone for this page, then press Record again.' : 'Recording stopped. Press Record to continue.'; stopRec(); };
+  rec.onend = () => { if (rec) stopRec(); };
+  try { rec.start(); $('recBtn').classList.add('on'); $('recBtn').textContent = 'Stop recording'; $('iqMsg').textContent = 'Listening. Speak your answer, then press Stop and correct the text.'; } catch (e) { rec = null; }
+}
+async function grade(){
+  stopRec(); keep();
+  const q = week.interview[qi], ans = $('ans').value.trim();
+  if (ans.length < 20){ $('iqMsg').textContent = 'Write or record a fuller answer first.'; return; }
+  $('gradeBtn').disabled = true; $('iqMsg').textContent = 'Grading your answer. This takes a few seconds.';
+  try {
+    const s = await SB.auth.getSession(), tok = s.data.session && s.data.session.access_token;
+    if (!tok){ $('iqMsg').innerHTML = 'Your sign-in has expired. <a href="index.html">Sign in again</a>, then return to this question.'; $('gradeBtn').disabled = false; return; }
+    const r = await fetch(CFG.url + '/functions/v1/helm-grade', {method: 'POST', headers: {'Content-Type': 'application/json', apikey: CFG.key, Authorization: 'Bearer ' + tok},
+      body: JSON.stringify({question_id: q.id, answer_text: ans, input_mode: spoke ? 'voice' : 'typed'})});
+    const d = await r.json();
+    if (!d.success){ $('iqMsg').textContent = d.error || 'Grading failed. Try again.'; $('gradeBtn').disabled = false; return; }
+    store.best[q.id] = Math.max(store.best[q.id] || 0, d.score); save(); showFeedback(d); $('iqMsg').textContent = 'Graded. You can improve your answer and grade it again.';
+  } catch (e) { $('iqMsg').textContent = 'Could not reach the grading service. Check your internet connection and try again.'; }
+  $('gradeBtn').disabled = false; spoke = false;
+}
+function showFeedback(d){
+  const f = d.feedback || {}, hit = new Set(f.key_points_hit || []);
+  const list = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>None noted.</li>';
+  $('fb').innerHTML = `<div class="score ${d.score >= PASS ? 'pass' : 'fail'}"><b>${d.score}</b><span><strong>${d.score >= PASS ? 'Pass' : 'Not yet'}</strong> (pass mark ${PASS}). ${esc(f.verdict || '')}</span></div>
+    <div class="fb"><h4>What was good</h4><ul>${list(f.strengths)}</ul><h4>What is missing</h4><ul>${list(f.gaps)}</ul>
+    <h4>Key points</h4><ul>${(d.key_points || []).map(k => `<li class="${hit.has(k) ? 'hit' : 'miss'}">${hit.has(k) ? 'Covered: ' : 'Missed: '}${esc(k)}</li>`).join('')}</ul>
+    <h4>How to improve</h4><p style="margin:0;font-size:.9rem">${esc(f.better_answer_tip || '')}</p>
+    <h4>Model answer</h4><p class="model">${esc(d.model_answer || '')}</p></div>`;
+  const nav = $('iqNav').children[qi]; if (nav){ nav.textContent = `Question ${qi + 1} · ${store.best[week.interview[qi].id]}`; nav.classList.toggle('passed', store.best[week.interview[qi].id] >= PASS); }
+}
+
+renderWeek(); loadRemote();
+if ('serviceWorker' in navigator && !PREVIEW) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

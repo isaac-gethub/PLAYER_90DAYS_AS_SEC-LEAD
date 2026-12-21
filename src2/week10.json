@@ -1,0 +1,242 @@
+{
+  "n": 10,
+  "title": "The Calm Before the Real Storm",
+  "area": "Service review, honesty checks, escalation and preparation for peak",
+  "summary": "You run the second service review, test your own operation for what is fragile or fake, publish the escalation ladder, remove a report, and prepare for three weeks in which audit fieldwork, the access review and a quarter-close arrive together.",
+  "goal": "By Sunday you can describe how a Lead tests the operation's honesty and prepares the team for a peak period.",
+  "days": [
+    {
+      "n": 66, "dow": "Monday", "title": "Run the month-two service review",
+      "goal": "Today you run the second monthly service review, in twenty-five minutes.",
+      "tasks": [
+        {
+          "title": "Cover numbers, risks, outcomes and asks",
+          "do": "Use the same skeleton as month one, and add the outcome of anything decided since.",
+          "how": ["Numbers: all green, or amber with owners.", "Risks: the updated register.", "Outcomes: for example, the pilot memo was approved.", "Asks: two this time, each with a date."],
+          "output": "A completed review."
+        },
+        {
+          "title": "Bring a problem she has not asked about",
+          "do": "Answer the standing item with one problem, already framed with a plan and a price.",
+          "how": ["In the journal: a visibility gap in the monitoring tool, proposed as next quarter's assessment pilot."],
+          "output": "One problem presented with a plan."
+        },
+        {
+          "title": "Ask what the team should stop doing",
+          "do": "End with a new question: what should we stop doing?",
+          "output": "Her answer."
+        },
+        {
+          "title": "Stop it on the spot",
+          "do": "When she names something, end it there and then, with an owner and a replacement.",
+          "how": ["In the journal a duplicate weekly report still produced by hand was stopped and replaced by a dashboard export."],
+          "output": "One piece of low-value work ended."
+        }
+      ],
+      "describe": "On day sixty-six I ran the month-two service review in twenty-five minutes: numbers, risks, outcomes and two asks. I brought a problem the client had not asked about, with a plan and a price, and ended by asking what we should stop doing. A duplicate manual report was stopped on the spot.",
+      "quiz": [
+        {"q": "Which new question is added to the service review?", "options": ["What should we stop doing?", "Can we extend the contract?", "Who should we hire?", "Is the SLA too strict?"], "answer": 0, "why": "Reviews that end low-value work are reviews people trust."},
+        {"q": "How do you present a problem the client has not asked about?", "options": ["With a plan and a price", "As a surprise", "As someone else's fault", "In a separate meeting next quarter"], "answer": 0, "why": "She liked being given a problem with a plan and a price."},
+        {"q": "What happened to the duplicate manual report?", "options": ["It was stopped on the spot and replaced by a dashboard export", "It was doubled", "It was sent to more people", "Nothing"], "answer": 0, "why": "Ending work in front of the stakeholder proves the review saves effort."}
+      ]
+    },
+    {
+      "n": 67, "dow": "Tuesday", "title": "Test what is fragile, fake and dependent on you",
+      "goal": "Today you answer three hard questions about your own operation, with your manager.",
+      "tasks": [
+        {
+          "title": "Name what is fragile",
+          "do": "Say what would break under pressure.",
+          "how": ["In the journal: the backup covered 80 percent of the specialist's work, not the unusual 20 percent."],
+          "output": "A list of fragile points."
+        },
+        {
+          "title": "Name what is fake",
+          "do": "Say what looks good but is not. Every metric is eventually gamed unless someone checks it.",
+          "how": ["In the journal: the knowledge-base coverage metric counted tags, not usefulness.", "The fix: a usefulness score based on sampling."],
+          "output": "One metric named, with its fix."
+        },
+        {
+          "title": "Run the absence test",
+          "do": "Ask what would break if you were gone tomorrow.",
+          "how": ["In the journal: the ledger was 70 percent complete, and only two people could command a bridge.", "The fix: two more people shadow the next two drills."],
+          "output": "A list of what depends on you, with fixes."
+        },
+        {
+          "title": "Set the cadence",
+          "do": "Do this check monthly by yourself and quarterly with your manager, and check one metric each quarter for whether it is fake.",
+          "output": "The check is in the calendar."
+        }
+      ],
+      "describe": "On day sixty-seven I answered three questions with my manager: what is fragile, what is fake, and what breaks if I am gone tomorrow. The knowledge-base metric counted tags and not usefulness, and only two of us could command a bridge. Each answer got a fix.",
+      "quiz": [
+        {"q": "What are the three questions of the halfway check?", "options": ["What is fragile, what is fake, what breaks if I am gone", "Who, what, when", "Cost, time, quality", "Past, present, future"], "answer": 0, "why": "A leader who cannot answer what is fake is managing a press release."},
+        {"q": "What was fake about the knowledge-base metric?", "options": ["It counted tags, not usefulness", "It was too low", "Nobody read it", "It was in the wrong colour"], "answer": 0, "why": "Every metric gets gamed unless someone checks its truth."},
+        {"q": "How often is one metric checked for whether it is fake?", "options": ["Every quarter", "Never", "Every day", "Once in the contract"], "answer": 0, "why": "The rule from this day: one metric per quarter."}
+      ]
+    },
+    {
+      "n": 68, "dow": "Wednesday", "title": "Publish the escalation ladder",
+      "goal": "Today you put the escalation path in writing for your team and the client.",
+      "tasks": [
+        {
+          "title": "Write the rungs",
+          "do": "List each level of escalation in order.",
+          "how": ["One: the consultant owns the ticket and the SLA clock runs.", "Two: the pod lead, for P2s, repeats and judgment calls.", "Three: you, for P1s, the bridge and anything the client can see.", "Four: a joint call between your Engagement Manager and the client Security Lead.", "Five: the CIO, with a facts pack and numbers only."],
+          "output": "Five rungs in order."
+        },
+        {
+          "title": "Give each rung a trigger, a name and a time limit",
+          "do": "For every rung, write what moves an issue to it, who the person is, and how long it may stay there.",
+          "output": "A complete ladder."
+        },
+        {
+          "title": "Add the automatic rule",
+          "do": "Write a rule that moves an issue up without anyone deciding.",
+          "how": ["Any P1 with no owner after 30 minutes moves up a rung, whatever the cause."],
+          "output": "An automatic escalation rule."
+        },
+        {
+          "title": "Publish it to both sides",
+          "do": "Give the ladder to your team and to the client's team.",
+          "output": "Both sides have the same ladder."
+        }
+      ],
+      "describe": "On day sixty-eight I published the escalation ladder: consultant, pod lead, me, a joint call between my manager and the client Security Lead, then the CIO. Each rung has a trigger, a named person and a time limit, and any P1 with no owner after thirty minutes moves up automatically.",
+      "quiz": [
+        {"q": "What does each rung of the ladder have?", "options": ["A trigger, a named person and a time limit", "A budget", "A password", "A separate SLA"], "answer": 0, "why": "Emergencies improvise badly. Ladders do not."},
+        {"q": "What is the automatic rule?", "options": ["A P1 with no owner in 30 minutes moves up a rung", "Every ticket goes to the CIO", "Nothing escalates at weekends", "Only the client can escalate"], "answer": 0, "why": "It moves regardless of cause, without anyone having to decide."},
+        {"q": "What does the CIO receive at the top rung?", "options": ["A facts pack with numbers only", "A long narrative", "Every ticket", "An apology"], "answer": 0, "why": "The executive rung is time-limited and factual."}
+      ]
+    },
+    {
+      "n": 69, "dow": "Thursday", "title": "Remove something",
+      "goal": "Today you simplify by deleting a report nobody reads.",
+      "tasks": [
+        {
+          "title": "Find a recurring report nobody reads",
+          "do": "Look for a regular email or report that has no reader.",
+          "how": ["In the journal: a 40-line queue email sent twice a week."],
+          "output": "One candidate for removal."
+        },
+        {
+          "title": "Replace it with something shorter",
+          "do": "Stop it, and point people to the dashboard plus a three-line Friday summary.",
+          "output": "The report is gone."
+        },
+        {
+          "title": "Set the substitution rule",
+          "do": "From now on, every new recurring report or meeting must name the one it replaces.",
+          "output": "A written rule."
+        }
+      ],
+      "describe": "On day sixty-nine I deleted a twice-weekly forty-line queue email that nobody read and replaced it with the dashboard link and a three-line Friday summary. I set a rule that every new recurring report must name the one it replaces.",
+      "quiz": [
+        {"q": "What is the substitution rule?", "options": ["A new recurring report must name the one it replaces", "Every report needs two authors", "Reports are sent twice", "No reports on Fridays"], "answer": 0, "why": "Recurring communications pile up unless each addition carries a deletion."},
+        {"q": "What replaced the queue email?", "options": ["The dashboard link and a three-line Friday summary", "A longer email", "A daily meeting", "Nothing at all"], "answer": 0, "why": "Each report retired returns attention to the ones that matter."},
+        {"q": "Who noticed the report had gone?", "options": ["Almost nobody", "The CIO", "The auditors", "Every plant"], "answer": 0, "why": "One engineer admitted relief. Nobody else noticed."}
+      ]
+    },
+    {
+      "n": 70, "dow": "Friday", "title": "Provision for the storm",
+      "goal": "Today you prepare for weeks in which fieldwork, the access review and a quarter-close overlap.",
+      "tasks": [
+        {
+          "title": "Pre-stage the evidence",
+          "do": "Assemble the evidence packs now and check each against its manifest.",
+          "output": "Evidence packs ready."
+        },
+        {
+          "title": "Have communications and decisions agreed in advance",
+          "do": "Draft the campaign communications and get them approved. Agree the suspension decision and the exemption list before the deadline.",
+          "output": "Approved communications and pre-agreed decisions."
+        },
+        {
+          "title": "Publish the surge rota",
+          "do": "Tell everyone their station for the peak.",
+          "how": ["Who processes rejections.", "Who handles escalations.", "Where you will be: on the bridge and with the auditors."],
+          "output": "A published surge rota."
+        },
+        {
+          "title": "Freeze your own new initiatives",
+          "do": "Declare that the team starts nothing new until the peak has passed.",
+          "output": "A self-imposed freeze with an end date."
+        },
+        {
+          "title": "Onboard early",
+          "do": "If someone is joining, have their onboarding path built before the peak starts.",
+          "output": "An onboarding path ready for day one."
+        }
+      ],
+      "describe": "On day seventy I prepared for the peak. I pre-staged the evidence packs, had the campaign communications and the suspension decision agreed in advance, published the surge rota, froze our own new initiatives until the peak had passed, and had the new joiner's onboarding path ready.",
+      "quiz": [
+        {"q": "When are peak weeks survived?", "options": ["In the preparation week", "During the peak itself", "Afterwards", "By luck"], "answer": 0, "why": "Storms are survived in the provisioning week, not the storm week."},
+        {"q": "What does the Lead freeze before the peak?", "options": ["The team's own new initiatives", "All tickets", "Salaries", "The audit"], "answer": 0, "why": "No self-inflicted change until the peak has passed."},
+        {"q": "What does the surge rota tell people?", "options": ["Their station during the peak", "Their bonus", "Their leave dates", "Their grade"], "answer": 0, "why": "When the storm hits, everyone already knows their station."}
+      ]
+    },
+    {
+      "n": 71, "dow": "Saturday", "title": "Record how you spend a week",
+      "goal": "Today you write down your real weekly time budget for the ledger.",
+      "tasks": [
+        {
+          "title": "Write your weekly hours by category",
+          "do": "Record how many hours each kind of work takes in a normal week.",
+          "how": ["Standups and reviews: 5.", "Quality sampling: 2.", "Stakeholder communication: 4.", "Escalations and incidents: 3, though this varies.", "One-on-ones: 3.", "Planning and reporting: 4.", "Improvement and strategy: 3.", "Unscheduled buffer: 3."],
+          "output": "A weekly time budget."
+        },
+        {
+          "title": "Keep the buffer free",
+          "do": "Do not book the buffer. It is what absorbs the P1 that always comes.",
+          "output": "A protected buffer."
+        },
+        {
+          "title": "Put it in the ledger",
+          "do": "Add the time budget to the handover ledger so your successor starts with it.",
+          "output": "A ledger entry."
+        }
+      ],
+      "describe": "On day seventy-one I recorded my weekly time budget in the ledger: standups and reviews, quality sampling, stakeholder communication, incidents, one-on-ones, planning, improvement, and an unscheduled buffer that I never book, because it is what absorbs the P1.",
+      "quiz": [
+        {"q": "What is the unscheduled buffer for?", "options": ["Absorbing the P1 that always comes", "Lunch", "Training courses", "Extra meetings"], "answer": 0, "why": "A leader booked at 100 percent cannot absorb an incident."},
+        {"q": "What happens when a fully booked Lead meets an incident?", "options": ["The incident chooses what gets dropped", "Nothing changes", "The incident waits", "The client pays more"], "answer": 0, "why": "And it always chooses something expensive."},
+        {"q": "Where is the time budget recorded?", "options": ["In the handover ledger", "Nowhere", "On the invoice", "In the audit file"], "answer": 0, "why": "It is part of what the successor needs."}
+      ]
+    },
+    {
+      "n": 72, "dow": "Sunday", "title": "Write the week-ten review",
+      "goal": "Today you check whether the team is ready.",
+      "tasks": [
+        {
+          "title": "Answer the five questions",
+          "do": "Write your answers to the same five questions.",
+          "output": "Ten written lines."
+        },
+        {
+          "title": "Test readiness",
+          "do": "Ask whether everything in the coming weeks already has an owner and a date.",
+          "how": ["If the answer is yes, your one big thing for next week is nothing. That is what ready feels like."],
+          "output": "An honest readiness answer."
+        },
+        {
+          "title": "Plan the next three weeks in one line each",
+          "do": "Write the purpose of each of the next three weeks.",
+          "output": "Three lines."
+        }
+      ],
+      "describe": "On day seventy-two I wrote the week-ten review. Audit, campaign, close and the new hire were all staged, each with an owner and a date, so my one big thing for the next week was nothing. That is what operational readiness feels like.",
+      "quiz": [
+        {"q": "What does it mean when the one big thing is 'nothing'?", "options": ["Everything is already staged with an owner and a date", "The Lead has been idle", "The team is too small", "The plan has failed"], "answer": 0, "why": "It is the definition of operational readiness."},
+        {"q": "What creates that readiness?", "options": ["Weeks of preparation", "A large team", "A lenient auditor", "Luck"], "answer": 0, "why": "Most workstreams never experience it. The difference is provisioning."},
+        {"q": "What must everything in the coming weeks have?", "options": ["An owner and a date", "A budget code", "A sponsor's signature", "A slide"], "answer": 0, "why": "Without them, something will surface as a surprise in the peak."}
+      ]
+    }
+  ],
+  "interview": [
+    {"q": "How do you keep a monthly service review useful to the client over time?"},
+    {"q": "How do you check that your own operation is as healthy as its metrics say?"},
+    {"q": "Describe the escalation ladder you would publish for a support workstream."},
+    {"q": "Three heavy events are about to overlap: audit fieldwork, an access review deadline and a quarter-close. How do you prepare?"},
+    {"q": "How do you plan your own working week as a Delivery Lead?"}
+  ]
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3864">
+<title>Ninety Days at the Helm: Module 2, Advanced Course</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+/*BASE_CSS*/
+/* ---- Module 2 ---- */
+.modlink{color:#fff;font-size:.82rem;font-weight:700;text-decoration:none;border:1px solid #8fa3c4;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.modlink:hover{background:#2c4a80}
+.m2 .weeks button:disabled{opacity:.45;cursor:not-allowed}
+.goalbox{border-left:6px solid var(--accent)}
+.goalbox p{margin:2px 0 0;font-size:.9rem}
+.day .done{font-size:.74rem;font-weight:700;color:var(--ok)}
+.task{background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:10px 14px}
+.task h3{font-size:1rem}
+.task .no{color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.task p{margin:4px 0 0;font-size:.95rem}
+.task ol{margin:4px 0 0;padding-left:1.3em;font-size:.9rem}
+.task li{padding:1px 4px;border-radius:5px}
+.task .lbl{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.task .outp{background:var(--bg);border-radius:6px;padding:4px 8px}
+.task label.tick{display:flex;gap:8px;align-items:center;font-size:.84rem;font-weight:700;margin-top:8px;color:var(--head)}
+.task label.tick input{width:17px;height:17px;accent-color:var(--accent)}
+.now{background:var(--hl)!important;outline:2px solid var(--accent);border-radius:6px}
+.task.nowtask{border-color:var(--accent)}
+.tasks{display:grid;gap:10px}
+.m2grid{display:grid;gap:10px;align-items:start}
+@media (min-width:880px){.m2grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.side{position:sticky;top:8px}}
+.side .panel+.panel{margin-top:10px}
+.side ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:.86rem}
+.side li{display:flex;gap:8px;align-items:flex-start}
+.side li span.cb{flex:none;width:16px;height:16px;border:2px solid var(--edge);border-radius:4px;margin-top:2px}
+.side li.ticked span.cb{background:var(--ok);border-color:var(--ok)}
+.descr{font-size:.95rem;margin:4px 0 0}
+.quiz .q{margin-top:10px}
+.quiz .q b{display:block;font-size:.95rem;margin-bottom:4px}
+.quiz label{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:1px solid var(--line);border-radius:8px;margin-top:4px;font-size:.9rem;cursor:pointer}
+.quiz label.right{border-color:var(--ok);background:#e8f5ec}
+.quiz label.wrong{border-color:var(--bad);background:#fbeaea}
+.quiz .why{font-size:.84rem;color:var(--muted);margin:4px 0 0}
+.result{font-weight:700;margin-top:10px}
+.iq{background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:12px 14px}
+.iq h3{font-size:1.02rem}
+.iq textarea{width:100%;min-height:150px;margin-top:8px;font:inherit;font-size:.95rem;padding:8px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical}
+.iq .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.iq .row button{padding:7px 14px;border-radius:8px;border:1px solid var(--edge);background:var(--surface);font-weight:700;font-size:.88rem}
+.iq .row button.main{background:var(--btn);color:var(--btn-ink)}
+.iq .row button.rec.on{background:var(--alert);color:#fff;border-color:var(--alert)}
+.iq .msg{font-size:.84rem;color:var(--muted)}
+.score{display:flex;gap:12px;align-items:center;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--bg)}
+.score b{font-size:1.6rem;color:var(--head)}
+.score.pass{background:#e8f5ec}.score.fail{background:#fbeaea}
+.fb h4{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
+.fb ul{margin:0;padding-left:1.2em;font-size:.9rem}
+.fb li.hit{color:var(--ok);font-weight:700}.fb li.miss{color:var(--bad)}
+.model{border-left:5px solid var(--accent);background:var(--hl);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.93rem;margin-top:4px}
+.iqnav{display:flex;gap:6px;flex-wrap:wrap}
+.iqnav button{padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.8rem;font-weight:700}
+.iqnav button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
+.iqnav button.passed{border-color:var(--ok)}
+:root{--ok:#1e7a3c;--bad:#b3261e}
+.m2 .day .dow{display:block}
+.m2 .player>div:first-child{background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:10px 14px}
+body:has(#viewDay:not([hidden])) .top .wrap,body:has(#viewIq:not([hidden])) .top .wrap{min-height:0;padding-block:6px}
+body:has(#viewDay:not([hidden])) .brand small,body:has(#viewIq:not([hidden])) .brand small{display:none}
+body:has(#viewDay:not([hidden])) .brand,body:has(#viewIq:not([hidden])) .brand{font-size:1rem}
+</style>
+</head>
+<body class="m2">
+<header class="top"><div class="wrap">
+  <button class="brand" id="home">Ninety Days at the Helm<small>Module 2: Advanced Course. Do the job, day by day.</small></button>
+  <a class="modlink" href="index.html">Module 1: Watch the story</a>
+  <label class="opt" for="gapSec">Pause between lines <input type="number" id="gapSec" min="1" max="6" step="1" value="2" inputmode="numeric"> seconds</label>
+  <div id="who"></div>
+</div></header>
+
+<main class="wrap week" id="viewWeek">
+  <nav class="weeks" id="weeks" aria-label="Weeks"></nav>
+  <div>
+    <div class="eyebrow" id="wEyebrow"></div>
+    <h1 id="wTitle"></h1>
+    <p class="sum" id="wSum"></p>
+  </div>
+  <section class="panel goalbox"><h2>What you must be able to do by the end of this week</h2><p id="wGoal"></p></section>
+  <div class="cols">
+    <section><h2>The days, in order</h2><div class="days" id="days"></div></section>
+    <section>
+      <h2>How each day works</h2>
+      <ul class="people" style="list-style:disc;padding-left:1.2em;font-size:.88rem;display:block">
+        <li>Listen to the coach read the day's tasks and the short how-to for each.</li>
+        <li>Tick each task when you can do it.</li>
+        <li>Read "How to describe today's duties" aloud until you can say it without the screen.</li>
+        <li>Answer the check questions.</li>
+        <li>At the end of the week, answer the interview questions. Your answers are graded and the model answer is shown.</li>
+      </ul>
+      <h2 style="margin-top:14px">Week-end interview</h2>
+      <p class="sum" id="iqSum" style="font-size:.88rem;margin:4px 0 8px"></p>
+      <button class="go" id="goInterview">Start the interview</button>
+    </section>
+  </div>
+</main>
+
+<main class="wrap player" id="viewDay" hidden>
+  <div>
+    <div class="crumb"><button class="back" id="backWeek">&larr; Week</button><h1 id="dTitle"></h1></div>
+    <p class="scene" id="dGoal"></p>
+  </div>
+  <div class="m2grid">
+    <div class="tasks" id="tasks"></div>
+    <div class="side">
+      <section class="panel"><div class="h3">Today's tasks</div><ul id="checklist"></ul></section>
+      <section class="panel" id="descrBox"><div class="h3">How to describe today's duties</div><p class="descr" id="descr"></p></section>
+      <section class="panel quiz" id="quizBox"><div class="h3">Check questions</div><div id="quiz"></div>
+        <button class="go" id="quizGo" style="margin-top:10px">Check my answers</button><p class="result" id="quizRes" hidden></p></section>
+    </div>
+  </div>
+</main>
+
+<main class="wrap player" id="viewIq" hidden>
+  <div>
+    <div class="crumb"><button class="back" id="backWeek2">&larr; Week</button><h1 id="iqTitle"></h1></div>
+    <p class="scene">Type your answer, or press Record and speak it. Pass mark 70. The model answer appears after your answer is graded.</p>
+  </div>
+  <section class="panel"><div class="iqnav" id="iqNav"></div></section>
+  <section class="iq" id="iqCard"></section>
+</main>
+
+<div class="controls" id="controls" hidden>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="wrap">
+    <div class="count" id="count"></div>
+    <div class="hint" id="hint" style="margin:0;flex:1;text-align:center" hidden></div>
+    <div class="btns"><button type="button" id="prev">Previous</button><button type="button" id="toggle">Play</button><button type="button" id="next" class="next">Next</button></div>
+  </div>
+</div>
+<audio id="audio" preload="auto"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<!--DATA_SCRIPTS-->
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CFG = {url: 'https://blfgwysgekfqhcafofhe.supabase.co', key: 'sb_publishable_ThLetpd4hj49fjce-kXoFA_v4ghwIqV'};
+const WEEKS = window.HELM_M2 || {}, TOTAL_WEEKS = 13, PASS = 70;
+const PREVIEW = /claude|anthropic/i.test(location.hostname);
+let SB = null, USER = null;
+try { SB = supabase.createClient(CFG.url, CFG.key); } catch (e) { SB = null; }
+try { USER = JSON.parse(localStorage.getItem('helm_user') || 'null'); } catch (e) { USER = null; }
+if (!USER && !PREVIEW) location.replace('index.html');
+if (USER) { $('who').innerHTML = esc(USER.email || '') + ' <button id="so">Sign out</button>';
+  $('so').onclick = async () => { try { await SB.auth.signOut(); } catch (e) {} localStorage.removeItem('helm_user'); location.replace('index.html'); }; }
+
+// ---- saved progress: on the device at once, and in the TIB database when signed in
+const LS = 'helm_m2';
+let store = {days: {}, ticks: {}, best: {}};
+try { store = Object.assign(store, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} };
+async function uid(){ try { const r = await SB.auth.getUser(); return r.data.user ? r.data.user.id : null; } catch (e) { return null; } }
+async function loadRemote(){
+  const id = await uid(); if (!id) return;
+  try {
+    const d = await SB.from('helm_m2_days').select('day,quiz_score,quiz_total');
+    (d.data || []).forEach(r => { store.days[r.day] = {s: r.quiz_score, t: r.quiz_total}; });
+    const a = await SB.from('helm_m2_attempts').select('question_id,score');
+    (a.data || []).forEach(r => { store.best[r.question_id] = Math.max(store.best[r.question_id] || 0, r.score); });
+    save(); renderWeek();
+  } catch (e) {}
+}
+
+// ---- pause between lines (shared with Module 1)
+let GAP_S = 2;
+function setGap(v, keep){ v = Math.round(+v); if (!(v >= 1)) v = 2; v = Math.max(1, Math.min(6, v)); GAP_S = v; $('gapSec').value = v; if (keep){ try { localStorage.setItem('helm.gap', String(v)); } catch (e) {} } }
+try { setGap(localStorage.getItem('helm.gap') || 2); } catch (e) { setGap(2); }
+$('gapSec').onchange = e => setGap(e.target.value, true);
+
+// ---- week screen
+let W = +Object.keys(WEEKS)[0] || 1, week = WEEKS[W];
+function show(view){ ['viewWeek','viewDay','viewIq'].forEach(v => $(v).hidden = v !== view); $('controls').hidden = view !== 'viewDay'; window.scrollTo(0, 0); }
+function renderWeek(){
+  week = WEEKS[W];
+  $('weeks').innerHTML = Array.from({length: TOTAL_WEEKS}, (_, i) => i + 1).map(n =>
+    `<button data-w="${n}" aria-pressed="${n === W}" ${WEEKS[n] ? '' : 'disabled title="Not built yet"'}>Week ${n}</button>`).join('');
+  $('weeks').querySelectorAll('button').forEach(b => b.onclick = () => { W = +b.dataset.w; renderWeek(); });
+  $('wEyebrow').textContent = 'Module 2 · Week ' + week.n + ' · ' + week.area;
+  $('wTitle').textContent = week.title; $('wSum').textContent = week.summary; $('wGoal').textContent = week.goal;
+  $('days').innerHTML = week.days.map(d => { const r = store.days[d.n];
+    return `<button class="day" data-day="${d.n}"><span class="num">${d.n}</span><span><span class="dow">${esc(d.dow)}</span><span class="ttl">${esc(d.title)}</span></span>
+      <span class="tag">${r ? `<span class="done">Done · ${r.s} of ${r.t}</span>` : `${d.tasks.length} tasks, about ${Math.max(1, Math.round(d.dur / 60))} ${Math.round(d.dur / 60) <= 1 ? 'minute' : 'minutes'}`}</span></button>`; }).join('');
+  $('days').querySelectorAll('button').forEach(b => b.onclick = () => openDay(+b.dataset.day));
+  const passed = week.interview.filter(q => (store.best[q.id] || 0) >= PASS).length;
+  $('iqSum').textContent = `${week.interview.length} questions on this week's duties. Passed so far: ${passed} of ${week.interview.length}.`;
+  show('viewWeek');
+}
+$('home').onclick = () => { stop(); renderWeek(); };
+$('backWeek').onclick = () => { stop(); renderWeek(); };
+$('backWeek2').onclick = () => { stopRec(); renderWeek(); };
+
+// ---- day screen and narration
+const audio = $('audio');
+let day = null, lines = [], idx = 0, playing = false, ended = false, gapT = null, gapPaused = false;
+const clearGap = () => { if (gapT){ clearTimeout(gapT); gapT = null; } gapPaused = false; };
+function stop(){ clearGap(); audio.pause(); playing = false; }
+function el(ln){
+  if (ln.k === 'goal') return $('dGoal');
+  if (ln.k === 'describe') return $('descr');
+  const t = $('tasks').children[ln.i]; if (!t) return null;
+  return ln.k === 'task' ? t.querySelector('.head') : ln.k === 'out' ? t.querySelector('.outp') : t.querySelectorAll('li')[ln.j];
+}
+function openDay(n){
+  day = week.days.find(d => d.n === n); lines = day.lines; ended = false;
+  $('dTitle').innerHTML = `<span style="color:var(--accent);font-size:.8em">Week ${week.n}</span> Day ${day.n}, ${esc(day.dow)}: ${esc(day.title)}`;
+  $('dGoal').textContent = day.goal;
+  $('tasks').innerHTML = day.tasks.map((t, i) => `<article class="task"><div class="head"><div class="no">Task ${i + 1} of ${day.tasks.length}</div><h3>${esc(t.title)}</h3><p>${esc(t.do)}</p></div>
+    ${t.how ? `<div class="lbl">How to do it</div><ol>${t.how.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+    <div class="lbl">What you should have at the end</div><p class="outp">${esc(t.output)}</p>
+    <label class="tick"><input type="checkbox" data-i="${i}" ${store.ticks[day.n + '.' + i] ? 'checked' : ''}> I can do this task</label></article>`).join('');
+  $('tasks').querySelectorAll('input').forEach(c => c.onchange = () => { store.ticks[day.n + '.' + c.dataset.i] = c.checked; save(); checklist(); });
+  $('descr').textContent = day.describe;
+  checklist(); renderQuiz();
+  // Fetch the whole file first so that jumping between lines works on any host.
+  const want = day.audio; audio.src = want;
+  fetch(want).then(r => r.blob()).then(b => { if (day && day.audio === want && !playing){ audio.src = URL.createObjectURL(b); try { audio.currentTime = lines[idx].t[0]; } catch (x) {} } }).catch(() => {});
+  show('viewDay'); line(0, false);
+}
+function checklist(){
+  $('checklist').innerHTML = day.tasks.map((t, i) => `<li class="${store.ticks[day.n + '.' + i] ? 'ticked' : ''}"><span class="cb"></span>${esc(t.title)}</li>`).join('');
+}
+function line(i, autoplay){
+  clearGap(); idx = Math.max(0, Math.min(lines.length - 1, i)); ended = false;
+  document.querySelectorAll('.now').forEach(e => e.classList.remove('now'));
+  document.querySelectorAll('.nowtask').forEach(e => e.classList.remove('nowtask'));
+  const ln = lines[idx], e = el(ln);
+  if (e){ e.classList.add('now'); if (ln.i != null) $('tasks').children[ln.i].classList.add('nowtask');
+    const r = e.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 90) e.scrollIntoView({block: 'center', behavior: 'smooth'}); }
+  $('count').textContent = `Line ${idx + 1} of ${lines.length}`;
+  $('prog').style.width = ((idx + 1) / lines.length * 100) + '%';
+  $('hint').hidden = true; $('next').textContent = idx === lines.length - 1 ? 'Finish' : 'Next';
+  try { audio.currentTime = ln.t[0]; } catch (x) {}
+  if (autoplay) play(); else setPlaying(false);
+}
+function setPlaying(p){ playing = p; $('toggle').textContent = p ? 'Pause' : 'Play'; cue(); }
+function cue(){ $('next').classList.toggle('cue', ended); $('toggle').classList.toggle('cue', !ended && !playing); }
+function play(){ const p = audio.play(); setPlaying(true); if (p && p.catch) p.catch(() => setPlaying(false)); }
+function finish(){ clearGap(); audio.pause(); ended = true; setPlaying(false);
+  $('hint').textContent = 'Tick the tasks you can do, then answer the check questions.'; $('hint').hidden = false;
+  $('quizBox').scrollIntoView({block: 'center', behavior: 'smooth'}); }
+function lineEnded(){
+  if (idx === lines.length - 1){ finish(); return; }
+  audio.pause();
+  $('hint').textContent = 'Next line in ' + GAP_S + (GAP_S === 1 ? ' second' : ' seconds') + '. Press Next to move on now.'; $('hint').hidden = false;
+  gapT = setTimeout(() => { gapT = null; line(idx + 1, true); }, GAP_S * 1000);
+}
+function sync(){ if (playing && day && !ended && !gapT && audio.currentTime >= lines[idx].t[1] - 0.02) lineEnded(); requestAnimationFrame(sync); }
+requestAnimationFrame(sync);
+audio.addEventListener('ended', () => { if (playing && !gapT) lineEnded(); });
+$('toggle').onclick = () => {
+  if (playing){ if (gapT){ clearGap(); gapPaused = true; } audio.pause(); setPlaying(false); $('hint').hidden = true; }
+  else if (ended){ line(0, true); }
+  else if (gapPaused){ line(idx + 1, true); }
+  else play();
+};
+$('next').onclick = () => { if (ended || idx === lines.length - 1){ finish(); } else line(idx + 1, playing || !!gapT); };
+$('prev').onclick = () => line(idx - 1, playing || !!gapT);
+
+// ---- check questions
+function renderQuiz(){
+  $('quiz').innerHTML = day.quiz.map((q, i) => `<div class="q" data-q="${i}"><b>${i + 1}. ${esc(q.q)}</b>${q.options.map((o, j) =>
+    `<label><input type="radio" name="q${i}" value="${j}"> <span>${esc(o)}</span></label>`).join('')}<p class="why" hidden></p></div>`).join('');
+  $('quizRes').hidden = true; $('quizGo').hidden = false;
+}
+$('quizGo').onclick = async () => {
+  const picks = day.quiz.map((q, i) => { const c = document.querySelector(`input[name="q${i}"]:checked`); return c ? +c.value : -1; });
+  if (picks.includes(-1)){ $('quizRes').textContent = 'Answer every question first.'; $('quizRes').hidden = false; return; }
+  let s = 0;
+  day.quiz.forEach((q, i) => { const box = $('quiz').children[i], labs = box.querySelectorAll('label');
+    labs.forEach(l => l.classList.remove('right', 'wrong'));
+    labs[q.answer].classList.add('right'); if (picks[i] === q.answer) s++; else labs[picks[i]].classList.add('wrong');
+    const w = box.querySelector('.why'); w.textContent = q.why; w.hidden = false; });
+  const prev = store.days[day.n]; if (!prev || s >= prev.s) store.days[day.n] = {s, t: day.quiz.length}; save();
+  $('quizRes').textContent = `You scored ${s} of ${day.quiz.length}. ` + (s === day.quiz.length ? 'Day complete.' : 'Read the reasons, then try again.'); $('quizRes').hidden = false;
+  const id = await uid();
+  if (id){ try { await SB.from('helm_m2_days').upsert({user_id: id, day: day.n, quiz_score: store.days[day.n].s, quiz_total: day.quiz.length, completed_at: new Date().toISOString()}); } catch (e) {} }
+};
+
+// ---- week-end interview
+let qi = 0, rec = null, recBase = '';
+const drafts = {};
+$('goInterview').onclick = () => { $('iqTitle').textContent = `Week ${week.n} interview`; qi = 0; show('viewIq'); renderIq(); };
+function renderIq(){
+  stopRec();
+  $('iqNav').innerHTML = week.interview.map((q, i) => `<button data-i="${i}" aria-pressed="${i === qi}" class="${(store.best[q.id] || 0) >= PASS ? 'passed' : ''}">Question ${i + 1}${store.best[q.id] != null ? ' · ' + store.best[q.id] : ''}</button>`).join('');
+  $('iqNav').querySelectorAll('button').forEach(b => b.onclick = () => { keep(); qi = +b.dataset.i; renderIq(); });
+  const q = week.interview[qi], canRec = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  $('iqCard').innerHTML = `<div class="task" style="border:0;padding:0"><div class="no">Question ${qi + 1} of ${week.interview.length}</div><h3>${esc(q.q)}</h3></div>
+    <textarea id="ans" placeholder="Type your answer here, as you would say it in an interview.">${esc(drafts[q.id] || '')}</textarea>
+    <div class="row"><button class="rec" id="recBtn" ${canRec ? '' : 'disabled'}>Record answer</button><button class="main" id="gradeBtn">Grade my answer</button><span class="msg" id="iqMsg">${canRec ? '' : 'Recording needs Chrome or Edge. You can still type.'}</span></div>
+    <div id="fb"></div>`;
+  $('recBtn').onclick = toggleRec; $('gradeBtn').onclick = grade;
+}
+const keep = () => { const a = $('ans'); if (a) drafts[week.interview[qi].id] = a.value; };
+function stopRec(){ if (rec){ try { rec.stop(); } catch (e) {} rec = null; } const b = $('recBtn'); if (b){ b.classList.remove('on'); b.textContent = 'Record answer'; } }
+let spoke = false;
+function toggleRec(){
+  if (rec){ stopRec(); return; }
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
+  rec = new R(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
+  recBase = $('ans').value ? $('ans').value.trim() + ' ' : ''; let fin = '';
+  rec.onresult = e => { let inter = ''; for (let i = e.resultIndex; i < e.results.length; i++){ const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else inter += t; }
+    $('ans').value = recBase + fin + inter; spoke = true; };
+  rec.onerror = e => { $('iqMsg').textContent = e.error === 'not-allowed' ? 'Allow the microphone for this page, then press Record again.' : 'Recording stopped. Press Record to continue.'; stopRec(); };
+  rec.onend = () => { if (rec) stopRec(); };
+  try { rec.start(); $('recBtn').classList.add('on'); $('recBtn').textContent = 'Stop recording'; $('iqMsg').textContent = 'Listening. Speak your answer, then press Stop and correct the text.'; } catch (e) { rec = null; }
+}
+async function grade(){
+  stopRec(); keep();
+  const q = week.interview[qi], ans = $('ans').value.trim();
+  if (ans.length < 20){ $('iqMsg').textContent = 'Write or record a fuller answer first.'; return; }
+  $('gradeBtn').disabled = true; $('iqMsg').textContent = 'Grading your answer. This takes a few seconds.';
+  try {
+    const s = await SB.auth.getSession(), tok = s.data.session && s.data.session.access_token;
+    if (!tok){ $('iqMsg').innerHTML = 'Your sign-in has expired. <a href="index.html">Sign in again</a>, then return to this question.'; $('gradeBtn').disabled = false; return; }
+    const r = await fetch(CFG.url + '/functions/v1/helm-grade', {method: 'POST', headers: {'Content-Type': 'application/json', apikey: CFG.key, Authorization: 'Bearer ' + tok},
+      body: JSON.stringify({question_id: q.id, answer_text: ans, input_mode: spoke ? 'voice' : 'typed'})});
+    const d = await r.json();
+    if (!d.success){ $('iqMsg').textContent = d.error || 'Grading failed. Try again.'; $('gradeBtn').disabled = false; return; }
+    store.best[q.id] = Math.max(store.best[q.id] || 0, d.score); save(); showFeedback(d); $('iqMsg').textContent = 'Graded. You can improve your answer and grade it again.';
+  } catch (e) { $('iqMsg').textContent = 'Could not reach the grading service. Check your internet connection and try again.'; }
+  $('gradeBtn').disabled = false; spoke = false;
+}
+function showFeedback(d){
+  const f = d.feedback || {}, hit = new Set(f.key_points_hit || []);
+  const list = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>None noted.</li>';
+  $('fb').innerHTML = `<div class="score ${d.score >= PASS ? 'pass' : 'fail'}"><b>${d.score}</b><span><strong>${d.score >= PASS ? 'Pass' : 'Not yet'}</strong> (pass mark ${PASS}). ${esc(f.verdict || '')}</span></div>
+    <div class="fb"><h4>What was good</h4><ul>${list(f.strengths)}</ul><h4>What is missing</h4><ul>${list(f.gaps)}</ul>
+    <h4>Key points</h4><ul>${(d.key_points || []).map(k => `<li class="${hit.has(k) ? 'hit' : 'miss'}">${hit.has(k) ? 'Covered: ' : 'Missed: '}${esc(k)}</li>`).join('')}</ul>
+    <h4>How to improve</h4><p style="margin:0;font-size:.9rem">${esc(f.better_answer_tip || '')}</p>
+    <h4>Model answer</h4><p class="model">${esc(d.model_answer || '')}</p></div>`;
+  const nav = $('iqNav').children[qi]; if (nav){ nav.textContent = `Question ${qi + 1} · ${store.best[week.interview[qi].id]}`; nav.classList.toggle('passed', store.best[week.interview[qi].id] >= PASS); }
+}
+
+renderWeek(); loadRemote();
+if ('serviceWorker' in navigator && !PREVIEW) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

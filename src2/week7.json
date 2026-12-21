@@ -1,0 +1,231 @@
+{
+  "n": 7,
+  "title": "The People Week",
+  "area": "People leadership",
+  "summary": "A week spent on the people. You hold mid-cycle reviews, close a performance plan, move a junior up a step, prove a backup works, formalise a promotion, and rebuild the rota.",
+  "goal": "By Sunday you can describe how a Lead develops, retains and deploys the people in the team.",
+  "days": [
+    {
+      "n": 45, "dow": "Monday", "title": "Hold mid-cycle reviews with everyone",
+      "goal": "Today you hold a short career review with every team member.",
+      "tasks": [
+        {
+          "title": "Ask each person two questions",
+          "do": "Meet each team member briefly and ask the same two questions.",
+          "how": ["What do you want to be doing in twelve months?", "What is in the way?"],
+          "output": "Two answers from every person, in writing."
+        },
+        {
+          "title": "Answer each want with a concrete assignment",
+          "do": "Honour what each person asks for with something in the calendar, not a compliment.",
+          "how": ["Wants architecture authority: chairs the weekly design slot.", "Wants client-facing experience: presents at the next service review.", "Wants real incidents: second chair on the next P2.", "Wants stability after carrying key-person pressure: the backup completion date becomes your KPI, not theirs."],
+          "output": "One assignment per person."
+        },
+        {
+          "title": "Draft the succession map",
+          "do": "From the twelve-month answers, write who could step into which role.",
+          "output": "A first succession map."
+        }
+      ],
+      "describe": "On day forty-five I held a mid-cycle review with each person, asking what they want to be doing in twelve months and what is in the way. I answered each want with a concrete assignment, and the answers gave me the first succession map.",
+      "quiz": [
+        {"q": "What are the two questions of the mid-cycle review?", "options": ["Where do you want to be in twelve months, and what is in the way", "What went wrong, and whose fault was it", "How many tickets, and how fast", "Are you happy, and will you stay"], "answer": 0, "why": "They give you the succession map, the retention plan and the delegation list in one pass."},
+        {"q": "How do you honour what someone asks for?", "options": ["With an assignment in the calendar", "With praise", "With a promise for next year", "With a certificate"], "answer": 0, "why": "Honour the asks with calendar, not compliments."},
+        {"q": "What do the twelve-month answers produce?", "options": ["The succession map", "The budget", "The audit plan", "The SLA matrix"], "answer": 0, "why": "Nobody on the team should be surprised by their own career."}
+      ]
+    },
+    {
+      "n": 46, "dow": "Tuesday", "title": "Close the performance plan",
+      "goal": "Today, thirty days on, you give the verdict on the performance plan.",
+      "tasks": [
+        {
+          "title": "Bring the evidence first",
+          "do": "Review the last two weeks of ticket samples against the rubric before you say anything about the outcome.",
+          "how": ["Rubric compliance.", "Verification calls done properly.", "Knowledge-base tags complete."],
+          "output": "The evidence on one page."
+        },
+        {
+          "title": "Check for the deeper change",
+          "do": "Listen for whether the person now owns the causes of their own work, not only the mechanics.",
+          "how": ["In the journal the sign was one-on-one answers that began with 'I'."],
+          "output": "A judgment on ownership."
+        },
+        {
+          "title": "Give the verdict and close the plan",
+          "do": "If the bar is met, close the plan formally and restart the path it had paused, such as on-call readiness.",
+          "output": "A closed plan."
+        },
+        {
+          "title": "Schedule the next checkpoint",
+          "do": "Book a follow-up in six weeks to confirm the change holds.",
+          "output": "A six-week checkpoint in the diary."
+        }
+      ],
+      "describe": "On day forty-six I gave the verdict on the thirty-day performance plan. I brought the evidence first, checked that the person now owned the causes of his own work, closed the plan, restarted his on-call readiness, and booked a six-week checkpoint.",
+      "quiz": [
+        {"q": "What comes first on verdict day?", "options": ["The evidence", "The verdict", "An apology", "A new plan"], "answer": 0, "why": "Evidence the change, then close it."},
+        {"q": "What shows that a performance plan really worked?", "options": ["The person changes the story they tell about their work", "Tickets close faster for a week", "The person stops talking", "The manager stops checking"], "answer": 0, "why": "The real bar is ownership of causation, not ticket mechanics."},
+        {"q": "What follows a successfully closed plan?", "options": ["A checkpoint in six weeks", "Nothing more", "An immediate promotion", "A second plan"], "answer": 0, "why": "The checkpoint confirms that the change holds."}
+      ]
+    },
+    {
+      "n": 47, "dow": "Wednesday", "title": "Move a junior up one step",
+      "goal": "Today a junior moves from shadowing to second chair on a real ticket.",
+      "tasks": [
+        {
+          "title": "Give a real, low-risk ticket with a coach",
+          "do": "Assign the junior a genuine P3, with a more senior colleague coaching.",
+          "output": "The junior is working a real ticket."
+        },
+        {
+          "title": "Observe from a distance",
+          "do": "Follow progress from the standup only. Do not hover.",
+          "output": "The junior works without you over their shoulder."
+        },
+        {
+          "title": "Debrief with one praise and one correction",
+          "do": "Afterwards, say one thing done well and one thing to change.",
+          "how": ["Praise example: he stated his hypothesis before acting.", "Correction example: the ticket timeline was written afterwards from memory. Write timestamps as you go."],
+          "output": "A short debrief."
+        },
+        {
+          "title": "Make the growth path visible",
+          "do": "Show the junior the next steps of the path, with reading for each.",
+          "output": "The junior can see the staircase."
+        }
+      ],
+      "describe": "On day forty-seven a junior moved from shadowing to second chair on a real P3, with a senior coaching and me observing only from the standup. I debriefed with one praise and one correction, and showed him the next steps of his growth path.",
+      "quiz": [
+        {"q": "What is the order of staged exposure?", "options": ["Second chair before first chair, observed before solo", "Solo first, then coaching", "Only shadowing, for a year", "Straight to P1 incidents"], "answer": 0, "why": "Growth plans need staged exposure with a safety net."},
+        {"q": "What is the debrief rule?", "options": ["One praise and one correction", "Three criticisms", "Praise only", "No debrief unless something failed"], "answer": 0, "why": "It is short enough to do every time."},
+        {"q": "What was wrong with a timeline written afterwards from memory?", "options": ["Timestamps must be written as you go", "It was too long", "It named a person", "Nothing"], "answer": 0, "why": "During work the log is written live, or it cannot be trusted."}
+      ]
+    },
+    {
+      "n": 48, "dow": "Thursday", "title": "Prove the backup works",
+      "goal": "Today you close a key-person risk properly.",
+      "tasks": [
+        {
+          "title": "Have the backup handle a real incident alone",
+          "do": "Let the backup run a full P2 from start to finish, including verification with users.",
+          "output": "A solo performance by the backup."
+        },
+        {
+          "title": "Keep the expert in the room as an observer only",
+          "do": "The specialist watches and takes notes. She does not fix it.",
+          "output": "The specialist's notes."
+        },
+        {
+          "title": "Update the risk register with a maintenance clause",
+          "do": "Mark the dependency as mitigated, and add a rule to keep the skill alive.",
+          "how": ["Example: the backup shadows two incidents a month from now on, because skills decay without practice."],
+          "output": "An updated risk register."
+        },
+        {
+          "title": "Move the freed expert to higher-value work",
+          "do": "Now that her load can be shared, give the specialist better work.",
+          "output": "A new assignment for the specialist."
+        }
+      ],
+      "describe": "On day forty-eight I closed the key-person risk. The backup handled a full P2 alone while the specialist only observed. I marked the risk as mitigated with a maintenance clause of two shadowed incidents a month, and moved the specialist to higher-value work.",
+      "quiz": [
+        {"q": "When is a key-person risk closed?", "options": ["When the backup has demonstrated the work alone", "When a plan is written", "When the specialist promises to stay", "When training is booked"], "answer": 0, "why": "It closes only with a demonstrated solo performance."},
+        {"q": "Why add a maintenance cadence?", "options": ["Skills decay without practice", "Auditors require it", "To fill the calendar", "To test the specialist"], "answer": 0, "why": "The backup keeps shadowing two incidents a month."},
+        {"q": "What is the dividend of removing a key-person risk?", "options": ["Capacity: the expert can do better work", "A smaller team", "A lower SLA", "Fewer reports"], "answer": 0, "why": "De-risking lets your best people do better work."}
+      ]
+    },
+    {
+      "n": 49, "dow": "Friday", "title": "Formalise growth before the market does",
+      "goal": "Today you make a team member's future visible by formalising a lead role.",
+      "tasks": [
+        {
+          "title": "Get approval for the role",
+          "do": "Agree the new role with your Engagement Manager: the title, what the person chairs, and a regular client-facing slot.",
+          "output": "An approved role with a start date."
+        },
+        {
+          "title": "Tell the person at their own convenient time",
+          "do": "Give the news by video at the person's own evening, not at your morning.",
+          "output": "The conversation held at their time."
+        },
+        {
+          "title": "Learn from the near-miss",
+          "do": "Ask yourself who else on the team cannot see their future here.",
+          "how": ["In the journal the specialist had an unreturned recruiter call. He was waiting to see what the firm would do.", "You cannot counter-offer your way out of a visibility problem."],
+          "output": "A list of people whose future you need to make visible."
+        }
+      ],
+      "describe": "On day forty-nine I had the offshore specialist formalised as pod lead, with a title, the triage chair and a monthly client slot, and told him at his own evening time. He had an unreturned recruiter call, which showed that people leave for invisible futures before they leave for money.",
+      "quiz": [
+        {"q": "When do you formalise someone's growth?", "options": ["Before the market prices it", "After they resign", "At the next contract renewal", "Only when asked"], "answer": 0, "why": "If someone hears their value only when they resign, you have already lost them."},
+        {"q": "At what time do you hold a big conversation with an offshore colleague?", "options": ["Their convenient time", "Your morning", "Whenever the calendar is free", "During their night"], "answer": 0, "why": "The conversation itself is the message."},
+        {"q": "Why do people usually leave first?", "options": ["They cannot see their future", "Money", "The commute", "The tools"], "answer": 0, "why": "You cannot counter-offer your way out of a visibility problem."}
+      ]
+    },
+    {
+      "n": 50, "dow": "Saturday", "title": "Rebuild the rota and write the leave rules",
+      "goal": "Today you rebuild the on-call rota around what the team can now do.",
+      "tasks": [
+        {
+          "title": "Rebuild the rota around new capability",
+          "do": "Place each person where their current ability fits.",
+          "how": ["Someone newly cleared for weekend duty has a paired first shift.", "The new backup joins the escalation path.", "The junior goes on the second-chair rotation."],
+          "output": "A new rota."
+        },
+        {
+          "title": "Check the balance",
+          "do": "Confirm that on-call load is spread about evenly, and that quarter-close weeks are carried by seniors by design.",
+          "output": "A balanced rota."
+        },
+        {
+          "title": "Write the leave rules",
+          "do": "Write down the simple constraints that prevent a dangerous overlap.",
+          "how": ["No more than one of the three key specialists away in the same fortnight.", "Offshore cover never below two during close weeks."],
+          "output": "Written leave rules."
+        }
+      ],
+      "describe": "On day fifty I rebuilt the on-call rota around the team's new capability, checked that load was even and that seniors carry close weeks, and wrote the leave rules: never more than one of the three key specialists away at once, and offshore cover never below two in close weeks.",
+      "quiz": [
+        {"q": "Rota design is a form of what?", "options": ["Risk design", "Payroll", "Marketing", "Audit"], "answer": 0, "why": "Distribute load and protect the close weeks."},
+        {"q": "Which rule prevents a dangerous overlap?", "options": ["No more than one of the three key specialists away in the same fortnight", "Nobody may take leave", "Leave only in December", "Seniors never take leave"], "answer": 0, "why": "Holiday overlaps are the quietest cause of support failures."},
+        {"q": "How does a newly cleared person take a first weekend shift?", "options": ["Paired", "Alone", "At a P1 level", "Without a handoff"], "answer": 0, "why": "The first shift is paired, as a safety net."}
+      ]
+    },
+    {
+      "n": 51, "dow": "Sunday", "title": "Write the week-seven review",
+      "goal": "Today you test whether every seat on the team has a replacement.",
+      "tasks": [
+        {
+          "title": "Answer the five questions",
+          "do": "Write your answers to the same five questions.",
+          "output": "Ten written lines."
+        },
+        {
+          "title": "Run the replacement test",
+          "do": "For every seat, answer: who replaces this person tomorrow?",
+          "how": ["If you cannot answer for a seat, that is next week's priority."],
+          "output": "A name beside every seat, or a gap."
+        },
+        {
+          "title": "Choose the one big thing for week eight",
+          "do": "Pick the improvement programme: the automation backlog, the dashboard and the knowledge-base check.",
+          "output": "One sentence naming the priority."
+        }
+      ],
+      "describe": "On day fifty-one I wrote the week-seven review and ran the replacement test: for every seat, who replaces this person tomorrow. With the people work done, I chose the improvement programme as week eight's one big thing.",
+      "quiz": [
+        {"q": "Which question must you be able to answer for every seat by Day 51?", "options": ["Who replaces this person tomorrow?", "How much do they earn?", "When did they join?", "What is their grade?"], "answer": 0, "why": "If you cannot answer it, that is next week's one big thing."},
+        {"q": "What did the people week produce?", "options": ["Reviews, a closed plan, a growth step, a verified backup, a formalised lead and a new rota", "A new contract", "An audit report", "A product launch"], "answer": 0, "why": "The machine now has better people in it than on Day 1."},
+        {"q": "What was chosen for week eight?", "options": ["The improvement programme", "A second people week", "A hiring freeze", "A reorganisation"], "answer": 0, "why": "Automation, the dashboard and the knowledge-base check."}
+      ]
+    }
+  ],
+  "interview": [
+    {"q": "How do you run mid-cycle reviews with your team, and what do you get out of them?"},
+    {"q": "A consultant has been on a thirty-day performance plan. How do you decide and deliver the outcome?"},
+    {"q": "How do you develop a junior consultant safely?"},
+    {"q": "How do you remove a key-person dependency, and how do you know it is really closed?"},
+    {"q": "How do you retain good people, especially those in offshore teams?"},
+    {"q": "How do you design an on-call rota and leave rules for a support team?"}
+  ]
+}

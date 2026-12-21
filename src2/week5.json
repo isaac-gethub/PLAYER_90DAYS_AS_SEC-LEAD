@@ -1,0 +1,247 @@
+{
+  "n": 5,
+  "title": "Audit Season Opens",
+  "area": "Audit readiness and audit response",
+  "summary": "Internal Audit arrives. You give your governance a paper trail, turn evidence into a routine, check the accepted risks, rehearse the walkthrough, and answer your first finding properly.",
+  "goal": "By Sunday you can describe how a Lead prepares for an audit, hosts a walkthrough, and responds to a finding.",
+  "days": [
+    {
+      "n": 31, "dow": "Monday", "title": "Open the audit and install minutes",
+      "goal": "Today Internal Audit starts, and you give your meetings a written record.",
+      "tasks": [
+        {
+          "title": "Hold the audit kickoff",
+          "do": "Meet Internal Audit and find out what they will test. Expect them to test your management system, not only the tickets.",
+          "how": ["Ask what they want to see.", "Expect requests for your rubric, your sampling logs and your meeting records."],
+          "output": "A list of what the auditors will ask for."
+        },
+        {
+          "title": "Give them what exists, and say plainly what does not",
+          "do": "Hand over the rubric, sampling logs and transport board log. If you have no meeting minutes, say so.",
+          "output": "An honest list of gaps."
+        },
+        {
+          "title": "Install three-line standup minutes",
+          "do": "From today, record each standup in three lines.",
+          "how": ["Decisions.", "Owners.", "Dates."],
+          "output": "Standup minutes start today."
+        },
+        {
+          "title": "Keep a log for the board and the weekly review",
+          "do": "Keep a one-page log of the transport board and a written entry for each weekly review.",
+          "output": "Three kinds of record now exist."
+        }
+      ],
+      "describe": "On day thirty-one Internal Audit opened, and they were testing the leadership layer as well as the tickets. We had run governance on habit, not records, so I installed three-line standup minutes of decisions, owners and dates, a transport board log and weekly review entries.",
+      "quiz": [
+        {"q": "What do auditors test besides the technical controls?", "options": ["The management system", "The team's salaries", "The office layout", "The vendor's code"], "answer": 0, "why": "They asked for the rubric, the sampling logs and the governance records."},
+        {"q": "What are the three lines of standup minutes?", "options": ["Decisions, owners, dates", "Attendees, apologies, time", "Problems, causes, blame", "Start, middle, end"], "answer": 0, "why": "Light records are breadcrumbs that auditors can follow to facts."},
+        {"q": "What happens to governance that is only verbal?", "options": ["For audit purposes it does not exist", "Auditors accept it on trust", "It counts double", "It is stronger than written records"], "answer": 0, "why": "Without records, auditors follow impressions, and impressions are worse."}
+      ]
+    },
+    {
+      "n": 32, "dow": "Tuesday", "title": "Turn evidence into a routine",
+      "goal": "Today you make each kind of audit evidence a repeatable export.",
+      "tasks": [
+        {
+          "title": "List the evidence categories",
+          "do": "Write down every category of evidence the fieldwork will need. In the journal there were ten.",
+          "output": "A list of evidence categories."
+        },
+        {
+          "title": "Give each category four things",
+          "do": "For every category, set up the same four things.",
+          "how": ["An export routine: a saved report or query.", "A named owner.", "A refresh cadence.", "A manifest template listing what is in the pack."],
+          "output": "A table of categories, each with its four things."
+        },
+        {
+          "title": "Have the missing reports built as scheduled jobs",
+          "do": "Where no report exists, ask the team to build one that runs on a schedule and emails itself.",
+          "how": ["In the journal two were missing: mitigating-control effectiveness with evidence age, and timeliness of firefighter log reviews."],
+          "output": "Scheduled reports for the gaps."
+        },
+        {
+          "title": "Send the same reports to yourself",
+          "do": "Put yourself on the distribution list, so that each report is a management tool first and audit evidence second.",
+          "output": "The reports arrive in your inbox every month."
+        }
+      ],
+      "describe": "On day thirty-two I made audit evidence a routine. Each of the ten categories got an export routine, an owner, a refresh cadence and a manifest, and two missing reports were built as scheduled jobs. I receive the same reports monthly, so they are management tools first.",
+      "quiz": [
+        {"q": "Which four things does each evidence category get?", "options": ["Export routine, owner, refresh cadence, manifest", "Budget, sponsor, deadline, logo", "Risk, cause, effect, fix", "Folder, password, backup, archive"], "answer": 0, "why": "With these, fieldwork becomes a file-copy exercise instead of a fire drill."},
+        {"q": "For whom do you build an evidence report first?", "options": ["Yourself, as a management tool", "The auditor only", "The vendor", "Nobody, it is built on request"], "answer": 0, "why": "Dual-purpose evidence is honest evidence."},
+        {"q": "What does a report that lands in your inbox monthly let you do?", "options": ["Chase stale items early instead of finding them at audit", "Skip the audit", "Close tickets faster", "Reduce the team"], "answer": 0, "why": "Stale mitigations are chased at 45 days instead of discovered at audit."}
+      ]
+    },
+    {
+      "n": 33, "dow": "Wednesday", "title": "Check the accepted risks",
+      "goal": "Today you sample the mitigating controls behind accepted risks.",
+      "tasks": [
+        {
+          "title": "Sample twelve mitigating controls",
+          "do": "Pick twelve mitigating controls that sit behind open segregation of duties violations.",
+          "output": "A sample of twelve."
+        },
+        {
+          "title": "Ask three questions of each",
+          "do": "Check that each control is still alive.",
+          "how": ["Is the owner still active in that role?", "Is the evidence logged on time?", "Is the expiry date in the future?"],
+          "output": "Each control marked healthy or not."
+        },
+        {
+          "title": "Reassign controls whose executor has moved",
+          "do": "Where the person who performs the control has changed roles, reassign it and write a note explaining the gap.",
+          "output": "Reassigned controls with a documented note."
+        },
+        {
+          "title": "Take any expired control back to the risk owner",
+          "do": "If a control expired but the violation still shows as mitigated, present it again to the client Security Lead for a real decision.",
+          "how": ["She may remove the conflicting access, which is a better control than a paper one."],
+          "output": "A decision from the risk owner."
+        },
+        {
+          "title": "Keep the freshness report running and keep sampling",
+          "do": "Rely on the automated freshness report every month, and still sample every quarter.",
+          "output": "Both checks in the calendar."
+        }
+      ],
+      "describe": "On day thirty-three I sampled twelve mitigating controls and asked three things of each: is the owner active, is the evidence on time, is the expiry in the future. Two were reassigned, and one that had expired months earlier went back to the client risk owner for a real decision.",
+      "quiz": [
+        {"q": "Which three things show that a mitigating control is alive?", "options": ["Owner active, evidence on time, expiry in the future", "Cost, size, colour", "Name, number, date created", "Approved, printed, filed"], "answer": 0, "why": "These three are what the freshness monitor checks."},
+        {"q": "A control expired eight months ago but the violation still shows as mitigated. What do you do?", "options": ["Take it back to the risk owner for a real decision", "Leave it, nobody noticed", "Change the expiry date quietly", "Delete the violation"], "answer": 0, "why": "An accepted risk without monitoring is a deferred audit finding."},
+        {"q": "Why sample when an automated report exists?", "options": ["Automation shows what is stale; sampling shows what is not real", "Sampling is cheaper", "Auditors forbid automation", "The report is always wrong"], "answer": 0, "why": "The two checks catch different problems."}
+      ]
+    },
+    {
+      "n": 34, "dow": "Thursday", "title": "Rehearse and host the walkthrough",
+      "goal": "Today the auditors walk your processes end to end.",
+      "tasks": [
+        {
+          "title": "Walk the three processes end to end",
+          "do": "Take the auditors through each process from its trigger to its record.",
+          "how": ["The access request lifecycle: one real request from the HR trigger to the provisioning log.", "The emergency access drill, run live in the quality system.", "Change management: the transport board log and one transport's full evidence chain."],
+          "output": "Three completed walkthroughs."
+        },
+        {
+          "title": "Fix what you find before it is written up",
+          "do": "If a gap appears, fix it at once and record it as a management action.",
+          "how": ["In the journal an approval carried only the comment 'ok'. The form was changed so that the comment must contain real text."],
+          "output": "The gap fixed and logged as a management action."
+        },
+        {
+          "title": "Let a junior run the drill",
+          "do": "Have a junior consultant demonstrate the emergency access drill to the auditors.",
+          "output": "The junior has had an audit-facing moment."
+        },
+        {
+          "title": "Debrief with one praise and one correction",
+          "do": "Afterwards, tell the junior one thing done well and one thing to change.",
+          "how": ["In an audit, say the control's name, owner and frequency without being asked."],
+          "output": "A short debrief."
+        }
+      ],
+      "describe": "On day thirty-four the auditors walked three processes end to end: an access request, an emergency access drill and change management. We fixed one gap before it was written up and logged it as a management action. A junior ran the drill and I debriefed him with one praise and one correction.",
+      "quiz": [
+        {"q": "What is a gap you find and fix yourself recorded as?", "options": ["A management action", "A formal audit finding", "A security incident", "Nothing at all"], "answer": 0, "why": "A management action is a softer category than an audit finding. Find it first and fix it fast."},
+        {"q": "Who demonstrated the emergency access drill?", "options": ["A junior consultant", "The Delivery Lead", "The auditor", "The CIO"], "answer": 0, "why": "Audits are career stages. Let a junior demonstrate."},
+        {"q": "What should you say about a control in an audit without being asked?", "options": ["Its name, owner and frequency", "Its cost", "Who designed it", "Its weaknesses only"], "answer": 0, "why": "That was the correction given to the junior after the drill."}
+      ]
+    },
+    {
+      "n": 35, "dow": "Friday", "title": "Answer the first finding properly",
+      "goal": "Today you respond to a draft audit finding.",
+      "tasks": [
+        {
+          "title": "Acknowledge the fact without adjectives",
+          "do": "State what happened plainly. Do not argue about tone and do not defend.",
+          "how": ["In the journal: three log reviews for one controller were late, at 30 to 40 hours against a 24-hour target."],
+          "output": "A factual acknowledgement."
+        },
+        {
+          "title": "Evidence the absence of harm",
+          "do": "Show that nothing outside scope happened during the late period.",
+          "output": "Evidence that it was a timeliness lapse, not an integrity one."
+        },
+        {
+          "title": "Remediate with something automatic",
+          "do": "Fix the cause with a mechanism, not a promise.",
+          "how": ["A rota for the controller.", "A backup reviewer.", "An automatic alert when a review passes 24 hours."],
+          "output": "A remediation that does not depend on memory."
+        },
+        {
+          "title": "Propose the closure test yourself",
+          "do": "Tell the auditor how the fix should be tested. Example: re-review in 60 days, zero late reviews.",
+          "output": "A closure test agreed with the auditor."
+        }
+      ],
+      "describe": "On day thirty-five I answered a draft finding on three late log reviews. I acknowledged the fact without adjectives, evidenced that no harm occurred, remediated with a rota, a backup reviewer and an automatic alert, and proposed the closure test myself. The draft never became a final finding.",
+      "quiz": [
+        {"q": "What is the first step in responding to a finding?", "options": ["Own the fact, without adjectives", "Argue about the wording", "Blame the controller", "Ask for more time"], "answer": 0, "why": "Auditors respect speed and specificity. They punish spin."},
+        {"q": "What kind of remediation is preferred?", "options": ["An automatic mechanism", "A promise to try harder", "A reminder in a meeting", "A new policy document"], "answer": 0, "why": "Remediate with automation, not promises."},
+        {"q": "Who proposes the closure test?", "options": ["The Lead", "Nobody", "The vendor", "The junior consultant"], "answer": 0, "why": "You would rather the auditor verify your fix than hunt for what you hid."}
+      ]
+    },
+    {
+      "n": 36, "dow": "Saturday", "title": "Prove the fix works",
+      "goal": "Today you verify the remediation and protect the freeze.",
+      "tasks": [
+        {
+          "title": "Test the fix",
+          "do": "Do not treat the remediation as done because it shipped. Run a test.",
+          "how": ["Simulate a late review in the quality system.", "Confirm that the alert fires."],
+          "output": "A passing test."
+        },
+        {
+          "title": "File the evidence and schedule the closure test",
+          "do": "Save the test result, and put the closure test in the calendar with an owner.",
+          "output": "Filed evidence and a dated closure test."
+        },
+        {
+          "title": "Decline quick favours that break the freeze",
+          "do": "When a project team asks for a small change during the freeze, decline politely in writing and offer the date after the freeze.",
+          "output": "The freeze is intact."
+        }
+      ],
+      "describe": "On day thirty-six I verified the remediation by simulating a late review and confirming that the alert fired, then filed the evidence and scheduled the closure test. I also declined two quick favours that would have broken the freeze, in writing, with the post-freeze date offered.",
+      "quiz": [
+        {"q": "When is a remediation done?", "options": ["When the verification test passes", "When the fix ships", "When the auditor leaves", "When the email is sent"], "answer": 0, "why": "Fixes without closure tests reopen at the next audit."},
+        {"q": "How did the Lead test the late-review alert?", "options": ["By simulating a late review in the quality system", "By waiting for a real one", "By asking the vendor", "By reading the manual"], "answer": 0, "why": "A drill proves the mechanism works before it is needed."},
+        {"q": "How do you decline a small request during a freeze?", "options": ["Politely, in writing, with the post-freeze date", "By ignoring it", "By doing it quietly", "By escalating to the CIO"], "answer": 0, "why": "Freeze integrity is kept on the small asks, not the big ones."}
+      ]
+    },
+    {
+      "n": 37, "dow": "Sunday", "title": "Write the week-five review",
+      "goal": "Today you check that audit has become logistics, not drama.",
+      "tasks": [
+        {
+          "title": "Answer the five questions",
+          "do": "Write your answers to the same five questions.",
+          "output": "Ten written lines."
+        },
+        {
+          "title": "Test how audit feels",
+          "do": "Ask yourself whether the audit now feels like logistics. If it feels like drama, the evidence routine is not finished.",
+          "output": "An honest answer, and any gap in the evidence routine."
+        },
+        {
+          "title": "Choose the one big thing for week six",
+          "do": "Pick one priority. In the journal it was a full incident drill with the client.",
+          "output": "One sentence naming the priority."
+        }
+      ],
+      "describe": "On day thirty-seven I wrote the week-five review. The evidence routine was running, the walkthrough had passed, the first finding was closing and minutes were in place. I chose the incident drill as next week's one big thing.",
+      "quiz": [
+        {"q": "After five weeks, how should an audit feel?", "options": ["Like logistics", "Like a crisis", "Like a surprise", "Like a negotiation"], "answer": 0, "why": "If it feels like drama, the evidence routine is not built yet."},
+        {"q": "What was the one big thing chosen for week six?", "options": ["An incident drill with the client", "A new hire", "A price increase", "A holiday"], "answer": 0, "why": "It is the Lead's first time commanding a bridge in the account."},
+        {"q": "If audit still feels like drama, where do you look?", "options": ["At the evidence routine", "At the auditor's attitude", "At the team's morale", "At the contract"], "answer": 0, "why": "Go back and finish the export routines, owners and cadences."}
+      ]
+    }
+  ],
+  "interview": [
+    {"q": "Internal Audit tells you they will audit how you manage the workstream, not just the technical controls. What do you do?"},
+    {"q": "How do you make audit evidence a routine instead of a fire drill?"},
+    {"q": "How do you check that mitigating controls behind accepted risks are still working?"},
+    {"q": "An auditor raises a draft finding against your team. Walk me through your response."},
+    {"q": "How do you prepare your team for an audit walkthrough?"}
+  ]
+}

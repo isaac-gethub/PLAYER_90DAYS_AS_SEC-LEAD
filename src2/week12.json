@@ -1,0 +1,250 @@
+{
+  "n": 12,
+  "title": "Decisions, Deadlines and the Deliverable",
+  "area": "Consequence days, closing the quarter and starting the handover",
+  "summary": "The campaign reaches its deadline, fieldwork closes, the quarter's numbers are closed, and your successor starts shadowing while you complete the handover ledger.",
+  "goal": "By Sunday you can describe how a Lead handles a deadline with consequences, closes a quarter, and prepares a successor.",
+  "days": [
+    {
+      "n": 80, "dow": "Monday", "title": "Run deadline day",
+      "goal": "Today the access review campaign closes and the consequences are applied.",
+      "tasks": [
+        {
+          "title": "Apply the exemption list",
+          "do": "Before any action, remove the pre-approved exemptions from the list of unreviewed users.",
+          "output": "The final list for action."
+        },
+        {
+          "title": "Communicate before you act",
+          "do": "Send the notice two hours before any access is suspended.",
+          "output": "A notice sent ahead of the action."
+        },
+        {
+          "title": "Use a reversible action",
+          "do": "Suspend by a lock request. Do not delete.",
+          "how": ["In the journal three of the suspended users turned out to be managers on leave. Undoing a lock took minutes."],
+          "output": "Suspensions that can be undone."
+        },
+        {
+          "title": "Have the client Security Lead chair the decision",
+          "do": "The consequence is applied by published policy, with the client Security Lead visibly in the chair.",
+          "output": "The decision meeting chaired by the client."
+        },
+        {
+          "title": "Follow up and report the same day",
+          "do": "Unlock users as their reviews come in, send remaining data cases to HR operations, and report the result upward that day.",
+          "output": "A same-day report."
+        }
+      ],
+      "describe": "On day eighty the campaign closed at 96.4 percent. For the unreviewed users I applied the pre-agreed exemptions, sent notice two hours before acting, and suspended by reversible lock requests, with the client Security Lead chairing the decision. The remaining data cases went to HR operations.",
+      "quiz": [
+        {"q": "Why suspend and not delete?", "options": ["A suspension can be undone in minutes", "Deleting is slower", "Auditors forbid deletion", "It costs less"], "answer": 0, "why": "Three of the suspended users were managers on leave. Suspend, not delete, is the rule."},
+        {"q": "How long before the action is the notice sent?", "options": ["Two hours", "Two weeks", "No notice", "One minute"], "answer": 0, "why": "Communicate before you act."},
+        {"q": "Who chairs the decision meeting?", "options": ["The client Security Lead", "The Delivery Lead", "The auditor", "The junior consultant"], "answer": 0, "why": "When the client's own Security Lead applies the consequence, the policy becomes culture."}
+      ]
+    },
+    {
+      "n": 81, "dow": "Tuesday", "title": "Close the audit and pass the credit down",
+      "goal": "Today external fieldwork ends.",
+      "tasks": [
+        {
+          "title": "Record the outcome",
+          "do": "Write down the result: formal findings and management actions.",
+          "how": ["In the journal: zero formal findings and three management actions, all found by the team itself."],
+          "output": "The audit outcome on record."
+        },
+        {
+          "title": "Tell the team",
+          "do": "Post the auditor's closing comment in the team channel.",
+          "output": "The whole team has seen the result."
+        },
+        {
+          "title": "Credit people by name, in writing",
+          "do": "Write to the client naming who did what.",
+          "output": "Named credit in writing."
+        },
+        {
+          "title": "Tell your manager which mechanisms produced the result",
+          "do": "Say plainly which parts of the system earned the outcome: the transport board, the evidence routine, the rubric.",
+          "output": "Your manager knows what to keep funding."
+        }
+      ],
+      "describe": "On day eighty-one fieldwork closed with zero formal findings and three management actions, all self-identified. I passed the credit down: the auditor's comment went to the team, names went to the client in writing, and I told my manager which mechanisms produced the result.",
+      "quiz": [
+        {"q": "What does the Lead do with audit credit?", "options": ["Passes it down with specifics", "Keeps it personally", "Hides it", "Gives it to the vendor"], "answer": 0, "why": "Leaders who bank the credit find the team stops producing it."},
+        {"q": "What was the fieldwork outcome in the journal?", "options": ["Zero formal findings and three management actions", "Ten findings", "The audit was cancelled", "One major finding"], "answer": 0, "why": "All three management actions were self-identified."},
+        {"q": "What does the Lead tell the manager?", "options": ["Which mechanisms produced the result", "Only the score", "Nothing", "Who to blame"], "answer": 0, "why": "The mechanisms are what should be kept and funded."}
+      ]
+    },
+    {
+      "n": 82, "dow": "Wednesday", "title": "Schedule the recovery",
+      "goal": "Today you keep the recovery check you booked before the peak.",
+      "tasks": [
+        {
+          "title": "Keep the appointment",
+          "do": "Hold the residue check that was put in the diary before the peak.",
+          "output": "The check held on its date."
+        },
+        {
+          "title": "Give real rest and move deadlines",
+          "do": "Give recovery days to whoever carried most, and move their stretch deadlines.",
+          "output": "Rest days granted and deadlines moved."
+        },
+        {
+          "title": "Recognise people publicly, with specifics",
+          "do": "Name what each person did, in the standup and in the client review.",
+          "how": ["Example: your same-day verification of rejections kept the SLA at 100 percent during the peak."],
+          "output": "Specific recognition given in public."
+        },
+        {
+          "title": "Debrief the new joiner",
+          "do": "Talk through the first fortnight with the new consultant.",
+          "output": "A debrief held."
+        }
+      ],
+      "describe": "On day eighty-two I kept the recovery check I had booked before the peak. The person who carried most got two recovery days and a moved deadline, people were recognised in public with specifics, and I debriefed the new joiner on her first fortnight.",
+      "quiz": [
+        {"q": "How is recovery after a peak arranged?", "options": ["It is scheduled, like the peak was", "It is left to chance", "It is refused", "It is taken as unpaid leave"], "answer": 0, "why": "Rest days, moved deadlines and public recognition with specifics."},
+        {"q": "What makes recognition useful?", "options": ["It is specific and public", "It is private and general", "It is a form email", "It is delayed a year"], "answer": 0, "why": "Name what the person did and what it achieved."},
+        {"q": "What is the team's last impression of the quarter?", "options": ["The recovery week", "The deadline day", "The invoice", "The audit report"], "answer": 0, "why": "The residue week, not the deadline day."}
+      ]
+    },
+    {
+      "n": 83, "dow": "Thursday", "title": "Close the quarter's numbers",
+      "goal": "Today you close the books on the quarter.",
+      "tasks": [
+        {
+          "title": "Close every metric against the Day 5 baseline",
+          "do": "Record the quarter-end value and the change for each metric on the tree.",
+          "how": ["In the journal: tickets down 14 percent, first-response SLA at 99.1 percent, cost per ticket down 18 percent, violations down 21 percent."],
+          "output": "The quarter's scorecard."
+        },
+        {
+          "title": "Pick the three numbers for executives",
+          "do": "Choose one number each for risk, cost and people.",
+          "how": ["In the journal: zero findings, cost down, zero resignations."],
+          "output": "Three executive numbers."
+        },
+        {
+          "title": "Prepare three versions of the same data",
+          "do": "Give executives the three numbers, give management the full tree, and write the team their own story.",
+          "output": "Three versions."
+        },
+        {
+          "title": "Write the team's story yourself",
+          "do": "Write what the team did, in their own words. They did the work, and next quarter starts from what they believe about themselves.",
+          "output": "The internal story sent to the team."
+        }
+      ],
+      "describe": "On day eighty-three I closed the quarter's numbers against the Day 5 baseline and presented the same data in three ways: three numbers for executives, zero findings, cost down and zero resignations; the full KPI tree for management; and the team's own story, which I wrote myself.",
+      "quiz": [
+        {"q": "What are the three layers of quarterly numbers?", "options": ["Executive three, management tree, team story", "Past, present, future", "Gross, net, tax", "Plan, actual, forecast"], "answer": 0, "why": "Same data, three languages."},
+        {"q": "Which three numbers did executives hear?", "options": ["Zero findings, cost down, zero resignations", "Tickets, hours, emails", "Headcount, salary, bonus", "Roles, users, systems"], "answer": 0, "why": "One each for risk, cost and people."},
+        {"q": "Who writes the team's story?", "options": ["The Lead", "The client", "The auditor", "Nobody"], "answer": 0, "why": "Next quarter's bar starts with what the team believes it is."}
+      ]
+    },
+    {
+      "n": 84, "dow": "Friday", "title": "Start the handover rehearsal",
+      "goal": "Today your successor sits in on everything.",
+      "tasks": [
+        {
+          "title": "Have your successor sit in on every meeting",
+          "do": "Bring the successor into every meeting and review, with the bridge channel open.",
+          "output": "The successor has seen a full day."
+        },
+        {
+          "title": "Ask for a list of unanswered questions",
+          "do": "Give the successor one task: write down every question you could not answer from the room.",
+          "output": "A question list."
+        },
+        {
+          "title": "Sort the questions three ways",
+          "do": "Go through the list together and put each question in one of three groups.",
+          "how": ["Answered by existing documents: assign the reading, with dates.", "Answered by shadowing: schedule it.", "A real gap that nothing documents."],
+          "output": "Each question sorted and assigned."
+        },
+        {
+          "title": "Fill the real gaps in the ledger that night",
+          "do": "Write the undocumented answers into the handover ledger the same day.",
+          "how": ["In the journal: the plants' escalation preferences, and an unwritten rule that the offshore festival calendar drives the rota."],
+          "output": "The gaps written into the ledger."
+        }
+      ],
+      "describe": "On day eighty-four my successor sat in on everything and wrote down each question he could not answer from the room. We sorted them into reading, shadowing and real gaps, and I wrote the real gaps into the ledger that night. The gaps are the true scope of a handover.",
+      "quiz": [
+        {"q": "What single task does the shadowing successor have?", "options": ["Write down every question they could not answer", "Run the meetings", "Close tickets", "Stay silent"], "answer": 0, "why": "The question list drives the rest of the handover."},
+        {"q": "How are the questions sorted?", "options": ["Documentation, shadowing, or a real gap", "Easy, medium, hard", "Urgent, later, never", "By who asked"], "answer": 0, "why": "Each group has a different fix."},
+        {"q": "What is the real scope of a handover?", "options": ["The gaps the questions reveal", "The whole document library", "The contract", "The org chart"], "answer": 0, "why": "Everything else is paperwork."}
+      ]
+    },
+    {
+      "n": 85, "dow": "Saturday", "title": "Complete the handover ledger",
+      "goal": "Today you finish the ledger, section by section.",
+      "tasks": [
+        {
+          "title": "Complete the operating sections",
+          "do": "Write up how the workstream runs.",
+          "how": ["Recurring meetings: purpose, agenda, owner, frequency.", "The stakeholder map, with each person's preferences.", "The escalation ladder.", "The KPI tree, with where each number comes from.", "The calendar of controls: who runs what, when, with which runbook."],
+          "output": "Five sections complete."
+        },
+        {
+          "title": "Complete the planning sections",
+          "do": "Write up what the successor will need to plan with.",
+          "how": ["The risk register, with trigger signals.", "The roster rules.", "The campaign playbooks.", "The audit evidence inventory.", "The budget lines, each with the person who defends it."],
+          "output": "Five more sections complete."
+        },
+        {
+          "title": "Write the failure modes, yours first",
+          "do": "List every mistake of the quarter and what it taught, starting with your own.",
+          "output": "A failure-modes section."
+        },
+        {
+          "title": "Write for a smart reader with no memory of your context",
+          "do": "Read it back as someone clever who was not there.",
+          "output": "A ledger that needs no explanation from you."
+        }
+      ],
+      "describe": "On day eighty-five I completed the handover ledger: meetings, stakeholders, escalation ladder, KPI tree, calendar of controls, risks, roster rules, playbooks, evidence inventory, budget lines and failure modes, with my own mistakes listed first. I wrote it for a smart reader with no memory of my context.",
+      "quiz": [
+        {"q": "Which section makes the next leader faster than you were?", "options": ["Failure modes", "The org chart", "The glossary", "The cover page"], "answer": 0, "why": "It is the section leaders forget."},
+        {"q": "Whose mistakes are listed first?", "options": ["The Lead's own", "The juniors'", "The client's", "The vendor's"], "answer": 0, "why": "Mistakes first, credit freely given."},
+        {"q": "For whom is the ledger written?", "options": ["A smart successor with no memory of your context", "The auditor", "Yourself", "The CIO"], "answer": 0, "why": "It must let someone run the workstream with little or no help."}
+      ]
+    },
+    {
+      "n": 86, "dow": "Sunday", "title": "Write the week-twelve review",
+      "goal": "Today you set up the final week, in which your successor runs the workstream.",
+      "tasks": [
+        {
+          "title": "Answer the five questions",
+          "do": "Write your answers to the same five questions.",
+          "output": "Ten written lines."
+        },
+        {
+          "title": "Check the ledger's completeness",
+          "do": "Estimate how complete the ledger is and list what is missing.",
+          "output": "A percentage and a list."
+        },
+        {
+          "title": "Set the final week's one big thing",
+          "do": "Next week your successor runs it and you watch.",
+          "output": "One sentence naming the priority."
+        }
+      ],
+      "describe": "On day eighty-six I wrote the week-twelve review. The audit had closed clean, the campaign at 96.4 percent, the numbers were banked and the ledger was 95 percent complete. The final week's one big thing: my successor runs it and I watch.",
+      "quiz": [
+        {"q": "What is the quarter's final deliverable?", "options": ["Proof that someone else can run the workstream", "A longer report", "A new contract", "A bigger team"], "answer": 0, "why": "It is also the strongest budget and retention argument."},
+        {"q": "What is the final week's one big thing?", "options": ["The successor runs it and the Lead watches", "A second audit", "A holiday", "A reorganisation"], "answer": 0, "why": "The journal's last chapter is the handover."},
+        {"q": "How complete was the ledger on Day 86?", "options": ["About 95 percent", "Not started", "10 percent", "Abandoned"], "answer": 0, "why": "It had been built from daily deposits since Day 30."}
+      ]
+    }
+  ],
+  "interview": [
+    {"q": "A compliance deadline has passed and some managers have not completed their reviews. How do you apply the consequence?"},
+    {"q": "An audit closes with a clean result. What do you do next?"},
+    {"q": "How do you present end-of-quarter results to different audiences?"},
+    {"q": "You have one week to prepare a successor who is shadowing you. How do you structure it?"},
+    {"q": "What goes into a handover ledger, and which part matters most?"},
+    {"q": "How do you look after a team immediately after a peak period?"}
+  ]
+}

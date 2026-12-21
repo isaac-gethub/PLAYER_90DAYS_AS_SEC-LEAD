@@ -1,9 +1,12 @@
 /* Ninety Days at the Helm watch-along: offline support.
    Bump V (v1, v2, ...) whenever index.html or a data file changes, so phones refresh the app files. */
-var V = 'helm-shell-v1', AUD = 'helm-audio-v1';
+var V = 'helm-shell-v2', AUD = 'helm-audio-v1';
 var CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 var SHELL = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 for (var i = 1; i <= 13; i++) SHELL.push('data/week' + i + '.js');
+/* Module 2 (Advanced Course) */
+SHELL.push('advanced.html');
+for (var j = 1; j <= 13; j++) SHELL.push('data2/week' + j + '.js');
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
